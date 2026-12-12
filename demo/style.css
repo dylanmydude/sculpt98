@@ -1,0 +1,6 @@
+body{margin:0;padding:20px;background:#008080;color:#222;font-family:"Pixelated MS Sans Serif",Arial,sans-serif}
+main{max-width:880px;margin:auto}.window-body{margin:12px}p{line-height:1.5}
+#viewport{position:relative;height:min(65vh,620px);min-height:300px;background:#070810;margin:12px 0;box-shadow:inset 2px 2px #555}
+canvas,#fallback{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}canvas{visibility:hidden}#viewport.ready canvas{visibility:visible}#viewport.ready #fallback{visibility:hidden}
+a:focus-visible,input:focus-visible{outline:2px dotted #111;outline-offset:3px}
+@media(max-width:600px){body{padding:7px}#viewport{height:52vh}}

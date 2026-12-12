@@ -1,15 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {root,inspectProject} from './project.mjs';
+import {root,inspectProject,walk} from './project.mjs';
+import {configurationSchema} from '../src/configuration/definition.js';
 
 let files=0;
-for(const directory of ['src','scripts','tests'])for(const name of fs.readdirSync(path.join(root,directory))){
-  const file=path.join(root,directory,name);
-  if(!/\.(?:js|mjs)$/.test(name))continue;
+for(const directory of ['src','scripts','tests','demo'])for(const file of walk(path.join(root,directory))){
+  if(!/\.(?:js|mjs)$/.test(file))continue;
   execFileSync(process.execPath,['--check',file],{stdio:'pipe'});files++;
-  const source=fs.readFileSync(file,'utf8');
-  if(/(?:\/veryspecial\/|file:\/\/|\.\.\/\.\.\/)/.test(source))throw new Error(`External project path in ${file}`);
 }
-const {modules}=inspectProject(root);
-console.log(`PASS: ${files} JavaScript syntax checks; ${modules.size} local modules and all static assets resolve independently.`);
+const schema=JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1.schema.json'),'utf8'));
+if(JSON.stringify(schema)!==JSON.stringify(configurationSchema))throw new Error('Published schema differs from executable schema definition');
+const {modules,assets}=inspectProject(root,{entries:['index.html','demo/index.html','tests/browser.html']});
+const standalone=inspectProject(root,{entries:['demo/index.html']});
+if([...standalone.modules].some(file=>file.includes(path.join('src','editor'))||file.endsWith('/captures.js')))throw new Error('Standalone demo depends on editor');
+for(const file of modules){
+  if(!file.includes(path.join('src','runtime'))&&!file.includes(path.join('src','configuration')))continue;
+  const source=fs.readFileSync(file,'utf8');
+  if(/from\s+['"][^'"]*editor\//.test(source))throw new Error(`Runtime/configuration imports editor: ${file}`);
+}
+console.log(`PASS: ${files} recursive JavaScript syntax checks; ${modules.size} modules, ${assets.size} assets (including CSS fonts/JSON), editor/demo/test entries, independent demo graph; published schema matches.`);

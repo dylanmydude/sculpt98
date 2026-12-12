@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs --preview",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs",
+    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs",
     "test": "npm run check"
   },
-  "dependencies": { "three": "0.187.0" }
+  "dependencies": {
+    "three": "0.187.0"
+  }
 }

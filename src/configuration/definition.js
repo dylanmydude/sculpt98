@@ -1,0 +1,48 @@
+import {CONTROL_GROUPS} from '../settings.js';
+
+export const SCHEMA_VERSION='1.0.0';
+export const RUNTIME_VERSION='1.0.0';
+export const MAX_DOCUMENT_BYTES=1024*1024;
+export const MAX_DOCUMENT_DEPTH=32;
+const object=(properties,optional=[])=>({type:'object',properties,required:Object.keys(properties).filter(key=>!optional.includes(key)),additionalProperties:false});
+const number=(minimum,maximum)=>({type:'number',minimum,maximum});
+const positive=(maximum=1e6)=>({type:'number',exclusiveMinimum:0,maximum});
+const vector=(size,items=number(-1e6,1e6))=>({type:'array',minItems:size,maxItems:size,items});
+const empty={type:'array',maxItems:0,items:false};
+const color={type:'string',pattern:'^#[0-9a-fA-F]{6}$'};
+const constant=value=>({const:value});
+const params=group=>Object.fromEntries(CONTROL_GROUPS[group].map(([key,label,min,max,step,value,hint])=>[key,{...number(min,max),title:label,description:hint||label,default:value,'x-step':step}]));
+const lighting=params('lighting');
+const descriptor=(type,parameters)=>object({type:constant(type),version:constant(1),params:object(parameters)});
+
+// This published schema describes the executable M1 profile, not future capability.
+// Cross-field camera, quaternion and film constraints are checked by schema.js.
+export const configurationSchema={
+  $schema:'https://json-schema.org/draft/2020-12/schema',
+  $id:'urn:ribbon-sculpture:configuration:1.0.0:m1',
+  title:'Ribbon Sculpture configuration v1 — M1 legacy profile',
+  description:'Only the existing ribbon, film and studio algorithms are executable. Later milestone features are rejected, never silently dropped.',
+  ...object({
+    format:constant('ribbon-sculpture'),schemaVersion:constant(SCHEMA_VERSION),runtimeVersion:constant(RUNTIME_VERSION),
+    engine:object({name:constant('three'),version:constant('0.187.0')}),
+    metadata:object({name:{type:'string',maxLength:200},description:{type:'string',maxLength:4000},presetSource:{type:'string',maxLength:200}},['presetSource']),
+    random:object({algorithm:constant('mulberry32-v1'),seed:{type:'integer',minimum:0,maximum:4294967295}}),
+    sculpture:object({
+      generator:object({type:constant('ribbon'),version:constant(1),params:object({variation:{enum:['aperture','petal','orbit']},...params('shape')}),resolution:object({segments:constant(384),crossCount:constant(40)})}),
+      modifiers:empty,
+      material:descriptor('legacy-film',{...params('film'),baseTint:color}),
+      finish:descriptor('polished',{roughnessAdjustment:constant(0)}),
+      transform:object({position:vector(3),quaternion:vector(4,number(-1,1)),scale:vector(3,positive(1000))}),
+    }),
+    lighting:descriptor('legacy-studio',Object.fromEntries(['rim','environment','environmentRotation'].map(key=>[key,lighting[key]]))),
+    background:object({type:constant('solid'),color}),
+    camera:object({projection:constant('perspective'),framing:{enum:['fit','fixed']},position:vector(3),target:vector(3),up:vector(3),near:positive(),far:positive(),fov:{type:'number',exclusiveMinimum:0,exclusiveMaximum:180}}),
+    render:object({mode:constant('lit'),toneMapping:constant('agx'),exposure:positive(100),outputColorSpace:constant('srgb'),
+      bloom:object({enabled:{type:'boolean'},strength:lighting.bloom,threshold:lighting.bloomThreshold,radius:number(0,1)}),
+      quality:object({antialias:{type:'boolean'},samples:{enum:[0,1,2,4,8]},maxDpr:positive(4),maxPixels:{type:'integer',minimum:1,maximum:16777216}}),
+    }),
+    interaction:object({motion:{type:'boolean'},speed:params('motion').speed,turntable:{type:'boolean'}}),
+    animation:object({duration:positive(600),loop:{type:'boolean'},rate:positive(100),autoplay:constant(false),tracks:empty}),
+    assets:empty,
+  }),
+};

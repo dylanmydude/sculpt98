@@ -1,0 +1,148 @@
+{
+  "format": "ribbon-sculpture",
+  "schemaVersion": "1.0.0",
+  "runtimeVersion": "1.0.0",
+  "engine": {
+    "name": "three",
+    "version": "0.187.0"
+  },
+  "metadata": {
+    "name": "01 / Aperture",
+    "description": "A folded double orbit with a generous opening."
+  },
+  "random": {
+    "algorithm": "mulberry32-v1",
+    "seed": 1
+  },
+  "sculpture": {
+    "generator": {
+      "type": "ribbon",
+      "version": 1,
+      "params": {
+        "variation": "aperture",
+        "pinch": 0.12,
+        "bulge": 0.12,
+        "roundness": 0.85,
+        "thickness": 0.14,
+        "width": 0.78,
+        "twist": 0.8,
+        "fold": 1,
+        "bias": 0,
+        "spread": 1.06
+      },
+      "resolution": {
+        "segments": 384,
+        "crossCount": 40
+      }
+    },
+    "modifiers": [],
+    "material": {
+      "type": "legacy-film",
+      "version": 1,
+      "params": {
+        "iridescence": 1,
+        "filmIOR": 1.8,
+        "filmMin": 180,
+        "filmMax": 720,
+        "saturation": 2.05,
+        "contrast": 1.2,
+        "tintMix": 0.22,
+        "roughness": 0.18,
+        "clearcoat": 0.65,
+        "specular": 1,
+        "baseTint": "#9876cf"
+      }
+    },
+    "finish": {
+      "type": "polished",
+      "version": 1,
+      "params": {
+        "roughnessAdjustment": 0
+      }
+    },
+    "transform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0.05879343147007833,
+        -0.15587409985383965,
+        -0.06707238425353593,
+        0.9837417815063436
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "lighting": {
+    "type": "legacy-studio",
+    "version": 1,
+    "params": {
+      "rim": 4.5,
+      "environment": 0.85,
+      "environmentRotation": 20
+    }
+  },
+  "background": {
+    "type": "solid",
+    "color": "#070810"
+  },
+  "camera": {
+    "projection": "perspective",
+    "framing": "fit",
+    "position": [
+      0,
+      0,
+      8.8
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "near": 0.1,
+    "far": 100,
+    "fov": 36
+  },
+  "render": {
+    "mode": "lit",
+    "toneMapping": "agx",
+    "exposure": 1,
+    "outputColorSpace": "srgb",
+    "bloom": {
+      "enabled": true,
+      "strength": 0.16,
+      "threshold": 1.15,
+      "radius": 0.55
+    },
+    "quality": {
+      "antialias": true,
+      "samples": 4,
+      "maxDpr": 1.5,
+      "maxPixels": 1400000
+    }
+  },
+  "interaction": {
+    "motion": true,
+    "speed": 0.6,
+    "turntable": false
+  },
+  "animation": {
+    "duration": 10,
+    "loop": true,
+    "rate": 1,
+    "autoplay": false,
+    "tracks": []
+  },
+  "assets": []
+}

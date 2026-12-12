@@ -1,0 +1,238 @@
+{
+  "baseline": "5c849c7f282d7d40663d7f6c81239233550024d8",
+  "controls": {
+    "shape": [
+      [
+        "pinch",
+        "Inner pinch / concavity",
+        0,
+        1,
+        0.01,
+        0.12,
+        "Cups the broad faces into a hollow channel."
+      ],
+      [
+        "bulge",
+        "Outer bulge / convexity",
+        0,
+        1,
+        0.01,
+        0.12,
+        "Inflates the broad faces into fuller shoulders."
+      ],
+      [
+        "roundness",
+        "Ribbon edge roundness",
+        0,
+        1,
+        0.01,
+        0.85,
+        "Low values sharpen the edge; high values soften it."
+      ],
+      [
+        "thickness",
+        "Ribbon thickness",
+        0.07,
+        0.34,
+        0.01,
+        0.14
+      ],
+      [
+        "width",
+        "Ribbon width",
+        0.45,
+        1.15,
+        0.01,
+        0.78
+      ],
+      [
+        "twist",
+        "Twist amount",
+        0,
+        1.8,
+        0.05,
+        0.8
+      ],
+      [
+        "fold",
+        "Fold depth",
+        0.35,
+        1.8,
+        0.01,
+        1,
+        "Separates the folds in depth."
+      ],
+      [
+        "bias",
+        "Cross-section bias",
+        -1,
+        1,
+        0.01,
+        0,
+        "Shifts fullness toward either shoulder."
+      ],
+      [
+        "spread",
+        "Loop spread / opening",
+        0.78,
+        1.4,
+        0.01,
+        1.06,
+        "Spreads the curve without increasing ribbon width."
+      ]
+    ],
+    "film": [
+      [
+        "iridescence",
+        "Iridescence intensity",
+        0,
+        1,
+        0.01,
+        1
+      ],
+      [
+        "filmIOR",
+        "Iridescence IOR",
+        1,
+        2.33,
+        0.01,
+        1.8
+      ],
+      [
+        "filmMin",
+        "Film thickness min",
+        0,
+        1200,
+        10,
+        180,
+        "Film thickness in nanometres."
+      ],
+      [
+        "filmMax",
+        "Film thickness max",
+        0,
+        1200,
+        10,
+        720
+      ],
+      [
+        "saturation",
+        "Colour saturation",
+        0,
+        3,
+        0.05,
+        2.05,
+        "Artistic saturation of the thin-film reflection."
+      ],
+      [
+        "contrast",
+        "Colour contrast",
+        0.6,
+        1.8,
+        0.01,
+        1.2,
+        "Contrast of the thin-film reflection."
+      ],
+      [
+        "tintMix",
+        "Base tint amount",
+        0,
+        1,
+        0.01,
+        0.22,
+        "Zero uses neutral silver; one uses the chosen tint."
+      ],
+      [
+        "roughness",
+        "Roughness",
+        0.08,
+        0.6,
+        0.01,
+        0.18
+      ],
+      [
+        "clearcoat",
+        "Clearcoat",
+        0,
+        1,
+        0.01,
+        0.65
+      ],
+      [
+        "specular",
+        "Specular intensity",
+        0,
+        2,
+        0.01,
+        1,
+        "Reflection gain, including the metallic layer."
+      ]
+    ],
+    "lighting": [
+      [
+        "rim",
+        "Rim light intensity",
+        0,
+        12,
+        0.1,
+        4.5
+      ],
+      [
+        "environment",
+        "Environment intensity",
+        0,
+        2,
+        0.01,
+        0.85
+      ],
+      [
+        "environmentRotation",
+        "Environment rotation",
+        -180,
+        180,
+        1,
+        20
+      ],
+      [
+        "bloom",
+        "Bloom strength",
+        0,
+        0.8,
+        0.01,
+        0.16
+      ],
+      [
+        "bloomThreshold",
+        "Bloom threshold",
+        0.2,
+        3,
+        0.01,
+        1.15
+      ]
+    ],
+    "motion": [
+      [
+        "speed",
+        "Scroll / rotation speed",
+        0,
+        1.5,
+        0.05,
+        0.6
+      ]
+    ]
+  },
+  "geometry": {
+    "aperture/balanced": "8911ab5e7e9b436316390a72dccf5b3360adc3d18c7e3d29340bf624f87cd33b",
+    "aperture/inflated": "4cb80a8fe52903de0cf5807e1fb30bd194dd5144f3608dc487f316571a9c82fc",
+    "aperture/hollow": "d024ce478b2b9639b141b7be2744262af16bf0964876d9d7b77824ff1547e2c0",
+    "aperture/folded": "6013811e1c4166e1621cc0793b21fbf63dd0d7cd750d8d5221be6a85cdab8f07",
+    "petal/balanced": "ec9f0031faa14cab8d87fa9c10a980305b1dd9c2640018b9e1c59adac87e79ab",
+    "petal/inflated": "1b111229f2b82b360c933c1fb8b39810cdd6384dfd7a87a1cf4966b5cd749af2",
+    "petal/hollow": "15940baf3897e16c3d14fe088c1dc6138c9c8f67f8c78bf034ac485df93d6853",
+    "petal/folded": "373e3d578d6a97f0a512cd82c2fd1339f982850fcf7a8f34ccac699b35f50fb6",
+    "orbit/balanced": "03fc5934b3d30f11b633497d547c31992353ce0f6b6029cd6557e6fd02d92a80",
+    "orbit/inflated": "b231ed4384dc208d6310795a3ae8b19e8c1d2f5747c63e959cb0bfd1262272c8",
+    "orbit/hollow": "b4a465ff004e8af7ed660d8bb5c38523dafce856d1a5852407d468f529882c3c",
+    "orbit/folded": "a2b52fbcac107beda1033029c76dc006aa52080f65918b2adb09f357e0ef5f67"
+  }
+}

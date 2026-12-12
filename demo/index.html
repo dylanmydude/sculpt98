@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon Sculpture — Standalone runtime</title>
+<link rel="stylesheet" href="../src/vendor/98.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<main class="window">
+  <header class="title-bar"><div class="title-bar-text">Ribbon Sculpture — Standalone runtime</div></header>
+  <div class="window-body">
+    <p>This sculpture is reconstructed from a complete configuration. The editor is not loaded.</p>
+    <div id="viewport"><img id="fallback" src="../assets/captures/aperture.png" alt="Saved Aperture ribbon sculpture"><canvas id="scene" aria-label="Aperture sculpture reconstructed from configuration"></canvas></div>
+    <div class="field-row"><input id="animate" type="checkbox"><label for="animate">Inspect 360°</label></div>
+    <p><a href="sculpture.json">Configuration JSON</a> · <a href="../schemas/configuration-v1.schema.json">Version 1 schema</a> · <a href="../index.html">Open editor</a></p>
+    <p id="status" role="status">Loading configuration…</p>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

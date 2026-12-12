@@ -1,0 +1,176 @@
+import {CONTROL_GROUPS,CONTROLS,SHAPE_KEYS,DEFAULTS} from '../settings.js';
+import {VARIATIONS} from '../variations.js';
+import {createCaptureStore} from '../captures.js';
+import {createEditorState} from './state.js';
+import {createDefaultConfiguration,legacySettings,patchLegacySettings,applyLegacyPreset,selectLegacyVariation,poseQuaternion} from '../configuration/legacy.js';
+import {createRenderSession} from '../runtime/renderer.js';
+import {createLegacyMotion} from '../runtime/motion.js';
+
+/** DOM ownership stays here; renderer/sculpture modules never import this module. */
+export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFrame}={}){
+  const win=page.defaultView,$=id=>page.getElementById(id);
+  const reduced=reducedMotion??win.matchMedia('(prefers-reduced-motion: reduce)');
+  const hidden=isHidden??(()=>page.hidden),raf=requestFrame??win.requestAnimationFrame.bind(win),caf=cancelFrame??win.cancelAnimationFrame.bind(win);
+  const state=createEditorState(createDefaultConfiguration());
+  const captureStore=createCaptureStore(page);
+  const viewport=$('viewport'),canvas=$('scene');
+  const motion=createLegacyMotion(state.document),rotation=motion.rotation;
+  let config=legacySettings(state.document),variation='aperture',session,resizeObserver;
+  let frame=0,lastTime=0,capturing=false,dirty=false,disposed=false,graphicsLost=false;
+  let scrollProgress=0,pointerX=0,pointerY=0,dragPointer=null,dragX=0,dragY=0;
+  const events=new win.AbortController();
+  const listen=(element,event,fn,options={})=>element.addEventListener(event,fn,{...options,signal:events.signal});
+  const specs=new Map(CONTROLS.map(control=>[control[0],control]));
+  const unsubscribe=state.subscribe(next=>{config=legacySettings(next);variation=next.sculpture.generator.params.variation;dirty=true;requestDraw();});
+  for(const [group,controls] of Object.entries(CONTROL_GROUPS))for(const [key,label,min,max,step,value,hint] of controls){
+    const wrapper=page.createElement('div'),name=page.createElement('label'),output=page.createElement('output');
+    const input=page.createElement('input'),number=page.createElement('input');
+    wrapper.className='control-row';name.htmlFor=key;name.textContent=label;output.id=key+'-value';
+    input.id=key;input.type='range';input.className='has-box-indicator';number.id=key+'-number';number.type='number';number.setAttribute('aria-label',label+' value');
+    for(const element of [input,number]){element.min=min;element.max=max;element.step=step;element.value=value;}
+    if(hint){wrapper.title=hint;input.setAttribute('aria-description',hint);number.setAttribute('aria-description',hint);}
+    wrapper.append(name,number,input,output);$(group+'-controls').append(wrapper);
+  }
+  function updateLabels(){
+    for(const [key,,,,step] of CONTROLS){$(key).value=config[key];$(key+'-number').value=Number(config[key].toFixed(step>=1?0:2));$(key+'-value').value=config[key].toFixed(step>=1?0:2)+(key.startsWith('filmM')?' nm':key==='environmentRotation'?'°':'');}
+    $('baseTint').value=config.baseTint;$('motion').checked=state.document.interaction.motion;
+    $('turntable').setAttribute('aria-pressed',String(state.document.interaction.turntable));syncMenus();
+  }
+  function syncSelection(){
+    const spec=VARIATIONS[variation],ordinal=String(Object.keys(VARIATIONS).indexOf(variation)+1).padStart(2,'0');
+    $('variation').value=variation;$('sculpture-name').textContent=spec.name;$('shape-note').textContent=spec.note;
+    $('library-position').textContent=ordinal+' / 03';$('object-label').textContent='RIBBON '+ordinal;
+    $('poster').src=captureStore.url(variation);$('poster').alt=`${spec.name.slice(5)} ribbon sculpture. ${spec.note}`;
+    canvas.setAttribute('aria-label',`${spec.name.slice(5)} ribbon sculpture. Drag to rotate, or use arrow keys when focused.`);
+    for(const button of page.querySelectorAll('[data-shape]'))button.setAttribute('aria-pressed',String(button.dataset.shape===variation));
+  }
+  function syncMenus(){
+    for(const command of page.querySelectorAll('[data-menu-action]')){
+      const target=$(command.dataset.menuAction);command.disabled=target.disabled;
+      if(target.type==='checkbox')command.setAttribute('aria-pressed',String(target.checked));
+      else if(target.hasAttribute('aria-pressed'))command.setAttribute('aria-pressed',target.getAttribute('aria-pressed'));
+    }
+  }
+  function motionEnabled(){return state.document.interaction.motion&&!reduced.matches;}
+  function requestDraw(){if(!disposed&&!frame&&!capturing&&!hidden())frame=raf(render);}
+  function applyPending(){if(dirty){session.update(state.document);dirty=false;}}
+  function resize(){if(!session||disposed||capturing)return;applyPending();session.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),win.devicePixelRatio);requestDraw();}
+  function commitOrientation(){state.edit(d=>{d.sculpture.transform.quaternion=motion.orientation();});}
+  function render(now){
+    frame=0;if(disposed||hidden()||capturing)return;
+    if($('static').checked){viewport.classList.add('static');$('mode-label').textContent='STATIC PREVIEW';$('gesture').textContent='Saved view · Select a variation to compare';$('stats').textContent='Static image · GPU renderer idle';return;}
+    viewport.classList.remove('static');
+    const dt=lastTime?Math.min((now-lastTime)/1000,.05):1/60;lastTime=now;applyPending();
+    const enabled=motionEnabled(),moving=rotation.step(dt,{motion:enabled,turntable:state.document.interaction.turntable,speed:config.speed,pointerX,pointerY});
+    session.draw({orientation:rotation.current.toArray()});
+    $('mode-label').textContent=rotation.dragging?'DRAGGING':enabled?'LIVE 3D':'STILL 3D';
+    $('gesture').textContent=rotation.dragging?'Drag to rotate · Scroll paused':enabled?'Drag to rotate · Scroll to turn':'Drag or use arrow keys · No automatic motion';
+    const s=session.diagnostics;
+    $('stats').textContent=`${s.triangles.toLocaleString()} triangles · DPR ${s.dpr.toFixed(2)}\nCPU ${s.cpuMs===null?'—':s.cpuMs.toFixed(2)+'ms'} · GPU ${s.gpuMs===null?'not sampled':s.gpuMs.toFixed(2)+'ms'} · ${s.drawCalls} draw calls\nView ${s.view.join('° / ')}°\n${rotation.dragging?'Dragging · scroll paused':moving?'Motion active':'Idle · rendering on interaction'}`;
+    if(moving)requestDraw();
+  }
+  function setVariation(name){finishDrag();state.replace(selectLegacyVariation(state.document,name));motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;updateLabels();syncSelection();requestDraw();}
+  function updateScroll(){
+    if(!win.matchMedia('(max-width: 820px)').matches)return;
+    const playground=page.querySelector('.playground'),bounds=playground.getBoundingClientRect();
+    scrollProgress=Math.max(0,Math.min(1,-bounds.top/Math.max(1,playground.offsetHeight-win.innerHeight*.6)));
+    rotation.scroll(scrollProgress,config.speed,motionEnabled());commitOrientation();showProgress();
+  }
+  function showProgress(){$('progress').textContent=Math.round(scrollProgress*100)+'%';$('progress-bar').style.width=scrollProgress*100+'%';requestDraw();}
+  function wheelViewport(event){
+    if(!motionEnabled()||$('static').checked||rotation.dragging)return;
+    event.preventDefault();scrollProgress=Math.max(0,Math.min(1,scrollProgress+event.deltaY*.0008));rotation.scroll(scrollProgress,config.speed,true);commitOrientation();showProgress();
+  }
+  function reset(){
+    finishDrag();state.edit(d=>{patchLegacySettings(d,{...DEFAULTS,width:VARIATIONS[variation].width,twist:VARIATIONS[variation].twist});d.sculpture.transform.quaternion=poseQuaternion(VARIATIONS[variation].pose);d.interaction.turntable=false;});
+    $('shapePreset').value='balanced';$('materialPreset').value='oil';motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;updateLabels();requestDraw();
+  }
+  function staticMode(){
+    finishDrag();viewport.classList.toggle('static',$('static').checked);canvas.setAttribute('aria-hidden',String($('static').checked));canvas.tabIndex=$('static').checked?-1:0;
+    for(const input of page.querySelectorAll('.sliders input,#baseTint,#shapePreset,#materialPreset'))input.disabled=$('static').checked;
+    $('turntable').disabled=$('static').checked||reduced.matches;
+    $('status').textContent=$('static').checked?'Saved view. Select a variation to compare its static image.':'Ready · Drag the viewport to rotate.';syncMenus();requestDraw();
+  }
+  async function captureViews(){
+    if(capturing||disposed)return;finishDrag();capturing=true;caf(frame);frame=0;$('capture').disabled=true;syncMenus();
+    const previous=state.document,sheet=page.createElement('canvas');sheet.width=1800;sheet.height=740;const ctx=sheet.getContext('2d');ctx.fillStyle='#070810';ctx.fillRect(0,0,1800,740);
+    try{
+      session.resize(1024,1024,1);let col=0;
+      for(const [name,spec] of Object.entries(VARIATIONS)){
+        if(disposed)throw new Error('Capture cancelled');
+        $('status').textContent=`Saving ${name}…`;
+        const capture=selectLegacyVariation(previous,name);session.update(capture);session.draw();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(disposed)throw new Error('Capture cancelled');
+        const url=await captureStore.save(name,blob),bitmap=await win.createImageBitmap(blob);ctx.drawImage(bitmap,col*600,0,600,600);bitmap.close();
+        ctx.fillStyle='#e7e0f3';ctx.font='24px Arial';ctx.fillText(spec.name,col*600+32,650);ctx.fillStyle='#9791a9';ctx.font='16px Arial';ctx.fillText(spec.note,col*600+32,687,540);col++;
+        page.querySelector(`[data-shape="${name}"] img`).src=url;
+      }
+      const blob=await new Promise(resolve=>sheet.toBlob(resolve,'image/png'));if(disposed)throw new Error('Capture cancelled');await captureStore.save('comparison',blob);
+      $('status').textContent=captureStore.download?'Four PNG downloads requested. Allow multiple downloads if your browser asks.':'Three views and a comparison sheet saved in assets/captures/.';
+    }finally{
+      capturing=false;if(!disposed){session.update(state.document);dirty=false;$('capture').disabled=false;syncSelection();syncMenus();lastTime=0;resize();}
+    }
+  }
+  function dispose(){
+    if(disposed)return;disposed=true;finishDrag();events.abort();caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();captureStore.dispose();session?.dispose();state.dispose();
+  }
+  function onReduced(){
+    if(reduced.matches){finishDrag();rotation.freeze();state.edit(d=>{d.interaction.motion=false;d.interaction.turntable=false;d.sculpture.transform.quaternion=motion.orientation();});}
+    $('motion').disabled=reduced.matches||graphicsLost;$('turntable').disabled=reduced.matches||$('static').checked;updateLabels();requestDraw();
+  }
+  function finishDrag(){
+    if(dragPointer===null)return;const pointer=dragPointer;dragPointer=null;rotation.end();pointerX=pointerY=0;viewport.classList.remove('dragging');
+    if(canvas.hasPointerCapture(pointer))canvas.releasePointerCapture(pointer);
+    if(!disposed){commitOrientation();requestDraw();}
+  }
+  function startDrag(event){
+    if(event.button!==0||!event.isPrimary||$('static').checked||capturing||dragPointer!==null)return;
+    event.preventDefault();canvas.focus({preventScroll:true});dragPointer=event.pointerId;dragX=event.clientX;dragY=event.clientY;canvas.setPointerCapture(dragPointer);rotation.start();pointerX=pointerY=0;viewport.classList.add('dragging');requestDraw();
+  }
+  function movePointer(event){
+    if(dragPointer!==null){if(event.pointerId!==dragPointer)return;rotation.drag(event.clientX-dragX,event.clientY-dragY);dragX=event.clientX;dragY=event.clientY;requestDraw();return;}
+    if(event.pointerType==='touch'||!motionEnabled()||$('static').checked)return;const r=viewport.getBoundingClientRect();pointerX=(event.clientX-r.left)/r.width*2-1;pointerY=(event.clientY-r.top)/r.height*2-1;requestDraw();
+  }
+  try{
+    session=createRenderSession({canvas,configuration:state.document});viewport.classList.add('ready');resizeObserver=new win.ResizeObserver(resize);resizeObserver.observe(viewport);
+    function setControl(key,raw){
+      const [,,min,max,step]=specs.get(key);if(!Number.isFinite(raw))return;
+      const value=Number(Math.max(min,Math.min(max,Math.round((raw-min)/step)*step+min)).toFixed(3));
+      state.edit(d=>{
+        const patch={[key]:value};if(key==='filmMin')patch.filmMax=Math.max(value,config.filmMax);if(key==='filmMax')patch.filmMin=Math.min(value,config.filmMin);patchLegacySettings(d,patch);
+      });
+      if(SHAPE_KEYS.has(key))$('shapePreset').value='custom';else if(key!=='speed')$('materialPreset').value='custom';updateLabels();
+    }
+    for(const [key] of CONTROLS){listen($(key),'input',()=>setControl(key,Number($(key).value)));listen($(key+'-number'),'change',()=>{$(key+'-number').value===''?updateLabels():setControl(key,Number($(key+'-number').value));});}
+    listen($('baseTint'),'input',()=>{state.edit(d=>patchLegacySettings(d,{baseTint:$('baseTint').value}));$('materialPreset').value='custom';});
+    listen($('shapePreset'),'change',()=>{state.replace(applyLegacyPreset(state.document,'shape',$('shapePreset').value));updateLabels();});
+    listen($('materialPreset'),'change',()=>{state.replace(applyLegacyPreset(state.document,'material',$('materialPreset').value));updateLabels();});
+    listen($('variation'),'change',()=>setVariation($('variation').value));
+    for(const button of page.querySelectorAll('[data-shape]'))listen(button,'click',()=>{setVariation(button.dataset.shape);$('viewport-panel').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});});
+    for(const menu of page.querySelectorAll('.menu')){
+      listen(menu,'toggle',()=>{if(menu.open)for(const other of page.querySelectorAll('.menu'))if(other!==menu)other.open=false;});
+      listen(menu,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});
+    }
+    for(const command of page.querySelectorAll('[data-menu-action]'))listen(command,'click',()=>{const target=$(command.dataset.menuAction);if(!target.disabled)target.click();const menu=command.closest('.menu');menu.open=false;menu.querySelector('summary').focus();syncMenus();});
+    for(const link of page.querySelectorAll('.menu-popup a'))listen(link,'click',()=>{link.closest('.menu').open=false;page.querySelector(link.getAttribute('href'))?.focus({preventScroll:true});});
+    listen(page,'click',event=>{if(!event.target.closest('.menu'))for(const menu of page.querySelectorAll('.menu'))menu.open=false;});
+    listen($('reset'),'click',reset);listen($('static'),'change',staticMode);
+    listen($('motion'),'change',()=>{finishDrag();rotation.freeze();pointerX=pointerY=0;state.edit(d=>{d.interaction.motion=$('motion').checked;d.interaction.turntable=false;d.sculpture.transform.quaternion=motion.orientation();});updateLabels();});
+    listen($('turntable'),'click',()=>{state.edit(d=>{d.interaction.turntable=!d.interaction.turntable;d.interaction.motion=true;});updateLabels();});
+    listen($('capture'),'click',()=>captureViews().catch(error=>{if(!disposed)$('status').textContent=error.message;}));
+    listen(canvas,'pointerdown',startDrag);listen(canvas,'pointermove',movePointer);listen(viewport,'wheel',wheelViewport,{passive:false});
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])listen(canvas,event,e=>{if(e.pointerId===dragPointer)finishDrag();});
+    listen(canvas,'pointerleave',()=>{if(dragPointer===null){pointerX=pointerY=0;requestDraw();}});
+    listen(canvas,'keydown',e=>{const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!delta||$('static').checked||dragPointer!==null)return;e.preventDefault();rotation.start();rotation.drag(...delta);rotation.end();pointerX=pointerY=0;commitOrientation();requestDraw();});
+    listen(win,'blur',finishDrag);listen(win,'scroll',updateScroll,{passive:true});
+    listen(page,'visibilitychange',()=>{finishDrag();caf(frame);frame=0;lastTime=0;if(!hidden())requestDraw();});
+    listen(canvas,'webglcontextlost',e=>{e.preventDefault();graphicsLost=true;$('static').checked=true;$('static').disabled=true;$('capture').disabled=true;$('motion').disabled=true;staticMode();$('status').textContent='Graphics context unavailable. Showing the saved sculpture.';});
+    listen(reduced,'change',onReduced);listen(win,'pagehide',dispose,{once:true});
+    onReduced();updateLabels();syncSelection();resize();updateScroll();
+  }catch(error){
+    dispose();viewport.classList.add('static');$('mode-label').textContent='STATIC PREVIEW';$('status').textContent='Live 3D is unavailable. Saved sculpture previews are shown.';$('stats').textContent=error.message;
+    for(const control of page.querySelectorAll('input,button,select'))control.disabled=true;syncMenus();
+  }
+  return {state,get session(){return session;},get diagnostics(){return {disposed,capturing,pendingFrame:!!frame,...session?.diagnostics};},dispose};
+}

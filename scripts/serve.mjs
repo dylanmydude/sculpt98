@@ -9,11 +9,11 @@ const port=Number(portFlag?.split('=')[1]??(args.includes('--port')?args[args.in
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('PORT / --port must be an integer from 1 to 65535.');
 const base=preview?dist:root;
 if(!fs.existsSync(path.join(base,'index.html')))throw new Error('Run npm run build before npm run preview.');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'};
-const allowed=preview?['src/','assets/','vendor/three/']:['src/','assets/','node_modules/three/'];
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2'};
+const allowed=preview?['src/','assets/','demo/','schemas/','vendor/three/']:['src/','assets/','demo/','schemas/','tests/','node_modules/three/'];
 const server=http.createServer((req,res)=>{
   let url,relative;
-  try{url=new URL(req.url,`http://127.0.0.1:${port}`);relative=decodeURIComponent(url.pathname).slice(1)||'index.html';}
+  try{url=new URL(req.url,`http://127.0.0.1:${port}`);relative=decodeURIComponent(url.pathname).slice(1)||'index.html';if(relative.endsWith('/'))relative+='index.html';}
   catch{res.writeHead(400);return res.end('Invalid URL');}
   if(!preview&&req.method==='POST'&&url.pathname==='/capture'){
     const name=url.searchParams.get('name');

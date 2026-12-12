@@ -1,0 +1,94 @@
+import {configurationSchema,MAX_DOCUMENT_BYTES,MAX_DOCUMENT_DEPTH} from './definition.js';
+
+export class ConfigurationError extends Error {
+  constructor(issues){super(issues.map(({path,message})=>`${path||'/'}: ${message}`).join('\n'));this.name='ConfigurationError';this.issues=issues;}
+}
+const fail=(path,message)=>{throw new ConfigurationError([{path,message}]);};
+const escapePath=key=>String(key).replaceAll('~','~0').replaceAll('/','~1');
+const encoder=new TextEncoder();
+const bytes=value=>encoder.encode(value).length;
+
+function plainData(value,path='',depth=0,seen=new Set(),budget={nodes:0}){
+  if(depth>MAX_DOCUMENT_DEPTH)fail(path,'Document exceeds maximum nesting depth');
+  if(++budget.nodes>20000)fail(path,'Document exceeds node limit');
+  if(value===null||typeof value==='boolean')return;
+  if(typeof value==='number'){if(!Number.isFinite(value))fail(path,'Expected a finite number');return;}
+  if(typeof value==='string'){if(value.length>MAX_DOCUMENT_BYTES/3&&bytes(value)>MAX_DOCUMENT_BYTES)fail(path,'String exceeds document size limit');return;}
+  if(typeof value!=='object')fail(path,'Expected JSON data');
+  if(seen.has(value))fail(path,'Cyclic/shared object references are not document data');
+  if(!Array.isArray(value)&&![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail(path,'Expected a plain object');
+  if(Reflect.ownKeys(value).some(key=>typeof key==='symbol'))fail(path,'Symbol keys are not document data');
+  seen.add(value);
+  if(Array.isArray(value)&&value.length>2048)fail(path,'Array exceeds collection limit');
+  const keys=Object.keys(value);
+  if(Reflect.ownKeys(value).length!==keys.length+(Array.isArray(value)?1:0))fail(path,'Non-enumerable properties are not document data');
+  if(Array.isArray(value)&&(keys.length!==value.length||keys.some((key,i)=>key!==String(i))))fail(path,'Sparse or extended arrays are not document data');
+  for(const key of keys){
+    const child=path+'/'+escapePath(key);
+    if(['__proto__','prototype','constructor'].includes(key))fail(child,'Forbidden property name');
+    const property=Object.getOwnPropertyDescriptor(value,key);
+    if(!Object.hasOwn(property,'value'))fail(child,'Accessors are not document data');
+    plainData(property.value,child,depth+1,seen,budget);
+  }
+  seen.delete(value);
+}
+
+// Deliberately limited to the JSON Schema vocabulary used in definition.js.
+// The serialized public schema is generated from the same definition, avoiding drift.
+function inspect(value,schema,path,issues){
+  const issue=message=>issues.push({path,message});
+  if(Object.hasOwn(schema,'const')&&value!==schema.const){issue(`Expected ${JSON.stringify(schema.const)} (unsupported version/capability otherwise)`);return;}
+  if(schema.enum&&!schema.enum.includes(value)){issue(`Expected one of ${schema.enum.join(', ')}`);return;}
+  if(!schema.type)return;
+  const type=Array.isArray(value)?'array':value===null?'null':typeof value;
+  if(schema.type==='integer'?!Number.isInteger(value):type!==schema.type){issue(`Expected ${schema.type}`);return;}
+  if(type==='number'){
+    if(schema.minimum!==undefined&&value<schema.minimum)issue(`Must be >= ${schema.minimum}`);
+    if(schema.maximum!==undefined&&value>schema.maximum)issue(`Must be <= ${schema.maximum}`);
+    if(schema.exclusiveMinimum!==undefined&&value<=schema.exclusiveMinimum)issue(`Must be > ${schema.exclusiveMinimum}`);
+    if(schema.exclusiveMaximum!==undefined&&value>=schema.exclusiveMaximum)issue(`Must be < ${schema.exclusiveMaximum}`);
+  }else if(type==='string'){
+    if(schema.maxLength!==undefined&&[...value].length>schema.maxLength)issue('String is too long');
+    if(schema.pattern&&!new RegExp(schema.pattern).test(value))issue('Invalid string format');
+  }else if(type==='array'){
+    if(value.length<(schema.minItems??0)||value.length>(schema.maxItems??Infinity)){issue(`Expected ${schema.minItems??0}–${schema.maxItems??'unbounded'} items; this capability may not be available in M1`);return;}
+    if(schema.items!==false)value.forEach((item,i)=>inspect(item,schema.items,path+'/'+i,issues));
+  }else if(type==='object'){
+    for(const key of schema.required??[])if(!Object.hasOwn(value,key))issues.push({path:path+'/'+key,message:'Required field'});
+    for(const key of Object.keys(value)){
+      if(!Object.hasOwn(schema.properties,key))issues.push({path:path+'/'+escapePath(key),message:'Unknown field'});
+      else inspect(value[key],schema.properties[key],path+'/'+escapePath(key),issues);
+    }
+  }
+}
+export function validateConfiguration(value){
+  plainData(value);
+  if(bytes(JSON.stringify(value))>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
+  const issues=[];inspect(value,configurationSchema,'',issues);
+  if(!issues.length){
+    const film=value.sculpture.material.params;
+    if(film.filmMin>film.filmMax)issues.push({path:'/sculpture/material/params/filmMin',message:'Must not exceed filmMax'});
+    const q=value.sculpture.transform.quaternion;
+    if(Math.abs(q.reduce((sum,x)=>sum+x*x,0)-1)>1e-6)issues.push({path:'/sculpture/transform/quaternion',message:'Quaternion must be normalized'});
+    const c=value.camera,d=c.target.map((v,i)=>v-c.position[i]);
+    const cross=[d[1]*c.up[2]-d[2]*c.up[1],d[2]*c.up[0]-d[0]*c.up[2],d[0]*c.up[1]-d[1]*c.up[0]];
+    if(c.near>=c.far)issues.push({path:'/camera/near',message:'Must be less than far'});
+    if(Math.hypot(...d)<1e-9||Math.hypot(...c.up)<1e-9||Math.hypot(...cross)<1e-9)issues.push({path:'/camera',message:'Position, target and up must define a valid view'});
+  }
+  if(issues.length)throw new ConfigurationError(issues);
+  return value;
+}
+export function cloneConfiguration(value){validateConfiguration(value);return JSON.parse(JSON.stringify(value));}
+export function parseConfiguration(text){
+  if(typeof text!=='string')fail('','Expected JSON text');
+  if(bytes(text)>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
+  let value;try{value=JSON.parse(text);}catch{fail('','Invalid JSON');}
+  return cloneConfiguration(value);
+}
+export function serializeConfiguration(value){
+  validateConfiguration(value);
+  const sorted=value=>Array.isArray(value)?value.map(sorted):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,sorted(value[key])])):value;
+  return JSON.stringify(sorted(value),null,2)+'\n';
+}
+// There are no historic persisted formats. Never invent a lossy migration.
+export function migrateConfiguration(value){return cloneConfiguration(value);}

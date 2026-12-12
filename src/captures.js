@@ -1,6 +1,6 @@
 // Development writes local PNGs; a static export offers ordinary downloads.
 // No server endpoint is required by the exported playground.
-export function createCaptureStore(){
+export function createCaptureStore(document=globalThis.document){
   const download=document.querySelector('meta[name="capture-mode"]')?.content==='download';
   const urls=new Map();
   const url=name=>urls.get(name)||`assets/captures/${name}.png`;

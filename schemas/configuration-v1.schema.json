@@ -1,0 +1,756 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ribbon-sculpture:configuration:1.0.0:m1",
+  "title": "Ribbon Sculpture configuration v1 — M1 legacy profile",
+  "description": "Only the existing ribbon, film and studio algorithms are executable. Later milestone features are rejected, never silently dropped.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "ribbon-sculpture"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "runtimeVersion": {
+      "const": "1.0.0"
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "three"
+        },
+        "version": {
+          "const": "0.187.0"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "presetSource": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "random": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "mulberry32-v1"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "algorithm",
+        "seed"
+      ],
+      "additionalProperties": false
+    },
+    "sculpture": {
+      "type": "object",
+      "properties": {
+        "generator": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ribbon"
+            },
+            "version": {
+              "const": 1
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "variation": {
+                  "enum": [
+                    "aperture",
+                    "petal",
+                    "orbit"
+                  ]
+                },
+                "pinch": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Inner pinch / concavity",
+                  "description": "Cups the broad faces into a hollow channel.",
+                  "default": 0.12,
+                  "x-step": 0.01
+                },
+                "bulge": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Outer bulge / convexity",
+                  "description": "Inflates the broad faces into fuller shoulders.",
+                  "default": 0.12,
+                  "x-step": 0.01
+                },
+                "roundness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Ribbon edge roundness",
+                  "description": "Low values sharpen the edge; high values soften it.",
+                  "default": 0.85,
+                  "x-step": 0.01
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0.07,
+                  "maximum": 0.34,
+                  "title": "Ribbon thickness",
+                  "description": "Ribbon thickness",
+                  "default": 0.14,
+                  "x-step": 0.01
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0.45,
+                  "maximum": 1.15,
+                  "title": "Ribbon width",
+                  "description": "Ribbon width",
+                  "default": 0.78,
+                  "x-step": 0.01
+                },
+                "twist": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.8,
+                  "title": "Twist amount",
+                  "description": "Twist amount",
+                  "default": 0.8,
+                  "x-step": 0.05
+                },
+                "fold": {
+                  "type": "number",
+                  "minimum": 0.35,
+                  "maximum": 1.8,
+                  "title": "Fold depth",
+                  "description": "Separates the folds in depth.",
+                  "default": 1,
+                  "x-step": 0.01
+                },
+                "bias": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1,
+                  "title": "Cross-section bias",
+                  "description": "Shifts fullness toward either shoulder.",
+                  "default": 0,
+                  "x-step": 0.01
+                },
+                "spread": {
+                  "type": "number",
+                  "minimum": 0.78,
+                  "maximum": 1.4,
+                  "title": "Loop spread / opening",
+                  "description": "Spreads the curve without increasing ribbon width.",
+                  "default": 1.06,
+                  "x-step": 0.01
+                }
+              },
+              "required": [
+                "variation",
+                "pinch",
+                "bulge",
+                "roundness",
+                "thickness",
+                "width",
+                "twist",
+                "fold",
+                "bias",
+                "spread"
+              ],
+              "additionalProperties": false
+            },
+            "resolution": {
+              "type": "object",
+              "properties": {
+                "segments": {
+                  "const": 384
+                },
+                "crossCount": {
+                  "const": 40
+                }
+              },
+              "required": [
+                "segments",
+                "crossCount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "params",
+            "resolution"
+          ],
+          "additionalProperties": false
+        },
+        "modifiers": {
+          "type": "array",
+          "maxItems": 0,
+          "items": false
+        },
+        "material": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "legacy-film"
+            },
+            "version": {
+              "const": 1
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "iridescence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Iridescence intensity",
+                  "description": "Iridescence intensity",
+                  "default": 1,
+                  "x-step": 0.01
+                },
+                "filmIOR": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 2.33,
+                  "title": "Iridescence IOR",
+                  "description": "Iridescence IOR",
+                  "default": 1.8,
+                  "x-step": 0.01
+                },
+                "filmMin": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1200,
+                  "title": "Film thickness min",
+                  "description": "Film thickness in nanometres.",
+                  "default": 180,
+                  "x-step": 10
+                },
+                "filmMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1200,
+                  "title": "Film thickness max",
+                  "description": "Film thickness max",
+                  "default": 720,
+                  "x-step": 10
+                },
+                "saturation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "title": "Colour saturation",
+                  "description": "Artistic saturation of the thin-film reflection.",
+                  "default": 2.05,
+                  "x-step": 0.05
+                },
+                "contrast": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.8,
+                  "title": "Colour contrast",
+                  "description": "Contrast of the thin-film reflection.",
+                  "default": 1.2,
+                  "x-step": 0.01
+                },
+                "tintMix": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Base tint amount",
+                  "description": "Zero uses neutral silver; one uses the chosen tint.",
+                  "default": 0.22,
+                  "x-step": 0.01
+                },
+                "roughness": {
+                  "type": "number",
+                  "minimum": 0.08,
+                  "maximum": 0.6,
+                  "title": "Roughness",
+                  "description": "Roughness",
+                  "default": 0.18,
+                  "x-step": 0.01
+                },
+                "clearcoat": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Clearcoat",
+                  "description": "Clearcoat",
+                  "default": 0.65,
+                  "x-step": 0.01
+                },
+                "specular": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "title": "Specular intensity",
+                  "description": "Reflection gain, including the metallic layer.",
+                  "default": 1,
+                  "x-step": 0.01
+                },
+                "baseTint": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              },
+              "required": [
+                "iridescence",
+                "filmIOR",
+                "filmMin",
+                "filmMax",
+                "saturation",
+                "contrast",
+                "tintMix",
+                "roughness",
+                "clearcoat",
+                "specular",
+                "baseTint"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        "finish": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "polished"
+            },
+            "version": {
+              "const": 1
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "roughnessAdjustment": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "roughnessAdjustment"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "quaternion": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            },
+            "scale": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000
+              }
+            }
+          },
+          "required": [
+            "position",
+            "quaternion",
+            "scale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "generator",
+        "modifiers",
+        "material",
+        "finish",
+        "transform"
+      ],
+      "additionalProperties": false
+    },
+    "lighting": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "legacy-studio"
+        },
+        "version": {
+          "const": 1
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 12,
+              "title": "Rim light intensity",
+              "description": "Rim light intensity",
+              "default": 4.5,
+              "x-step": 0.1
+            },
+            "environment": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2,
+              "title": "Environment intensity",
+              "description": "Environment intensity",
+              "default": 0.85,
+              "x-step": 0.01
+            },
+            "environmentRotation": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "title": "Environment rotation",
+              "description": "Environment rotation",
+              "default": 20,
+              "x-step": 1
+            }
+          },
+          "required": [
+            "rim",
+            "environment",
+            "environmentRotation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "version",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "background": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "type",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "projection": {
+          "const": "perspective"
+        },
+        "framing": {
+          "enum": [
+            "fit",
+            "fixed"
+          ]
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        },
+        "target": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        },
+        "up": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        },
+        "near": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "far": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "fov": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180
+        }
+      },
+      "required": [
+        "projection",
+        "framing",
+        "position",
+        "target",
+        "up",
+        "near",
+        "far",
+        "fov"
+      ],
+      "additionalProperties": false
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "lit"
+        },
+        "toneMapping": {
+          "const": "agx"
+        },
+        "exposure": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "outputColorSpace": {
+          "const": "srgb"
+        },
+        "bloom": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8,
+              "title": "Bloom strength",
+              "description": "Bloom strength",
+              "default": 0.16,
+              "x-step": 0.01
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 3,
+              "title": "Bloom threshold",
+              "description": "Bloom threshold",
+              "default": 1.15,
+              "x-step": 0.01
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "strength",
+            "threshold",
+            "radius"
+          ],
+          "additionalProperties": false
+        },
+        "quality": {
+          "type": "object",
+          "properties": {
+            "antialias": {
+              "type": "boolean"
+            },
+            "samples": {
+              "enum": [
+                0,
+                1,
+                2,
+                4,
+                8
+              ]
+            },
+            "maxDpr": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 4
+            },
+            "maxPixels": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16777216
+            }
+          },
+          "required": [
+            "antialias",
+            "samples",
+            "maxDpr",
+            "maxPixels"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mode",
+        "toneMapping",
+        "exposure",
+        "outputColorSpace",
+        "bloom",
+        "quality"
+      ],
+      "additionalProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "properties": {
+        "motion": {
+          "type": "boolean"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5,
+          "title": "Scroll / rotation speed",
+          "description": "Scroll / rotation speed",
+          "default": 0.6,
+          "x-step": 0.05
+        },
+        "turntable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "motion",
+        "speed",
+        "turntable"
+      ],
+      "additionalProperties": false
+    },
+    "animation": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "autoplay": {
+          "const": false
+        },
+        "tracks": {
+          "type": "array",
+          "maxItems": 0,
+          "items": false
+        }
+      },
+      "required": [
+        "duration",
+        "loop",
+        "rate",
+        "autoplay",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 0,
+      "items": false
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "runtimeVersion",
+    "engine",
+    "metadata",
+    "random",
+    "sculpture",
+    "lighting",
+    "background",
+    "camera",
+    "render",
+    "interaction",
+    "animation",
+    "assets"
+  ],
+  "additionalProperties": false
+}

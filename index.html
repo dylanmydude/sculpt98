@@ -21,8 +21,8 @@
     <span class="menu-spacer"></span><span class="menu-caption">RIBBON.EXE</span>
   </nav>
   <div class="workspace playground">
-    <aside class="library panel" id="library" aria-label="Sculpture library">
-      <div class="panel-title">Sculpture library <span>01 / 03</span></div>
+    <aside class="library panel" id="library" tabindex="-1" aria-label="Sculpture library">
+      <div class="panel-title">Sculpture library <span id="library-position">01 / 03</span></div>
       <div class="library-body">
         <label class="field-label" for="variation">Geometry variation</label>
         <select id="variation"><option value="aperture">01 / Aperture</option><option value="petal">02 / Petal</option><option value="orbit">03 / Orbit</option></select>
@@ -47,15 +47,15 @@
       <div class="panel-foot">3 ORIGINAL VARIATIONS</div>
     </aside>
 
-    <section class="stage panel" id="viewport-panel" aria-label="Interactive ribbon sculpture">
+    <section class="stage panel" id="viewport-panel" tabindex="-1" aria-label="Interactive ribbon sculpture">
       <div class="panel-title stage-top"><span><span class="view-icon" aria-hidden="true"></span> Perspective / <span id="sculpture-name">01 / Aperture</span></span><span id="mode-label">LIVE 3D</span></div>
       <div id="viewport"><img id="poster" src="assets/captures/aperture.png" alt="An original lavender and cyan folded ribbon sculpture with an open centre."><canvas id="scene" tabindex="0" aria-label="Ribbon sculpture. Drag to rotate, or use arrow keys when focused." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas></div>
       <div class="stage-bottom"><span id="gesture">Drag to rotate · Scroll to turn</span><span>TURN <span id="progress">0%</span></span></div>
       <div class="progress-line" aria-hidden="true"><i id="progress-bar"></i></div>
     </section>
 
-    <aside class="controls panel" id="properties" aria-label="Sculpture settings">
-      <div class="panel-title"><span>Object properties</span><span>RIBBON 01</span></div>
+    <aside class="controls panel" id="properties" tabindex="-1" aria-label="Sculpture settings">
+      <div class="panel-title"><span>Object properties</span><span id="object-label">RIBBON 01</span></div>
       <div class="property-scroll">
         <details class="control-group" open><summary>Geometry <span>01</span></summary>
           <p class="hint">Cup the face, inflate the shoulders or open the loop. Extreme settings can make folds meet.</p>
