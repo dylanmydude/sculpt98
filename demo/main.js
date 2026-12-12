@@ -10,6 +10,8 @@ function dispose(){if(disposed)return;disposed=true;events.abort();cancelAnimati
 try{
   const response=await fetch(new URL('./sculpture.json',import.meta.url));if(!response.ok)throw new Error('Configuration could not be loaded');
   let configuration=parseConfiguration(await response.text());
+  const legacy=cloneConfiguration(configuration),examples=await (await fetch(new URL('./geometries.json',import.meta.url))).json();
+  const selector=document.getElementById('fixture');for(const [key,example] of Object.entries(examples)){const option=document.createElement('option');option.value=key;option.textContent=example.metadata.name;selector.append(option);}
   session=createRenderSession({canvas,configuration});const motion=createLegacyMotion(configuration);
   function requestDraw(){if(!disposed&&!frame&&!document.hidden)frame=requestAnimationFrame(render);}
   function render(now){
@@ -19,6 +21,7 @@ try{
     const s=session.diagnostics;status.textContent=`${s.triangles.toLocaleString()} triangles · Three.js r187 · ${moving?'Motion active':'Idle · configuration reconstructed'}${reduced.matches?' · Reduced motion':''}`;
     if(moving)requestDraw();
   }
+  listen(selector,'change',()=>{try{configuration=cloneConfiguration(selector.value==='legacy'?legacy:examples[selector.value]);session.update(configuration);motion.reset(configuration.sculpture.transform.quaternion);animate.checked=configuration.interaction.turntable;canvas.setAttribute('aria-label',configuration.metadata.name+' reconstructed from complete configuration');document.getElementById('fallback').hidden=selector.value!=='legacy';requestDraw();}catch(error){status.textContent=error.message;}});
   const resize=()=>{session.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),devicePixelRatio);requestDraw();};
   observer=new ResizeObserver(resize);observer.observe(viewport);
   animate.checked=configuration.interaction.turntable;

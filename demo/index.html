@@ -11,9 +11,10 @@
   <header class="title-bar"><div class="title-bar-text">Ribbon Sculpture — Standalone runtime</div></header>
   <div class="window-body">
     <p>This sculpture is reconstructed from a complete configuration. The editor is not loaded.</p>
+    <label for="fixture">Configuration example</label><select id="fixture"><option value="legacy">Legacy ribbon (v1.0)</option></select>
     <div id="viewport"><img id="fallback" src="../assets/captures/aperture.png" alt="Saved Aperture ribbon sculpture"><canvas id="scene" aria-label="Aperture sculpture reconstructed from configuration"></canvas></div>
     <div class="field-row"><input id="animate" type="checkbox"><label for="animate">Inspect 360°</label></div>
-    <p><a href="sculpture.json">Configuration JSON</a> · <a href="../schemas/configuration-v1.schema.json">Version 1 schema</a> · <a href="../index.html">Open editor</a></p>
+    <p><a id="configuration-link" href="sculpture.json">Legacy configuration JSON</a> · <a href="geometries.json">M3 complete configurations</a> · <a href="../schemas/configuration-v1.1.schema.json">Version 1.1 schema</a> · <a href="../schemas/configuration-v1.schema.json">Version 1 schema</a> · <a href="../index.html">Open editor</a></p>
     <p id="status" role="status">Loading configuration…</p>
   </div>
 </main>

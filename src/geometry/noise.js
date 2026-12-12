@@ -1,0 +1,3 @@
+// Frozen value-noise-v1: integer lattice hash and quintic interpolation, sampled by position.
+export function lattice(x,y,z,seed){let h=(seed^Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,2147483647))>>>0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296*2-1;}
+export function noise(x,y,z,seed){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fade=t=>t*t*t*(t*(t*6-15)+10),u=fade(x-ix),v=fade(y-iy),w=fade(z-iz),mix=(a,b,t)=>a+(b-a)*t;const plane=k=>mix(mix(lattice(ix,iy,k,seed),lattice(ix+1,iy,k,seed),u),mix(lattice(ix,iy+1,k,seed),lattice(ix+1,iy+1,k,seed),u),v);return mix(plane(iz),plane(iz+1),w);}

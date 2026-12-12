@@ -1,0 +1,60 @@
+{
+  "algorithm": "value-noise-v1",
+  "provenance": "Independent Python unsigned 32-bit integer reference; quintic trilinear interpolation",
+  "vectors": [
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": -1.0
+    },
+    {
+      "input": [
+        0.25,
+        0.5,
+        0.75,
+        42
+      ],
+      "expected": 0.3115599585353266
+    },
+    {
+      "input": [
+        -1.2,
+        3.4,
+        -5.6,
+        4294967295
+      ],
+      "expected": -0.07273990166288558
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "expected": 0.9755458454601467
+    },
+    {
+      "input": [
+        1e-05,
+        -1e-05,
+        0,
+        77
+      ],
+      "expected": 0.684941232670074
+    },
+    {
+      "input": [
+        10.3,
+        -9.8,
+        7.2,
+        123456
+      ],
+      "expected": -0.19390055848732005
+    }
+  ]
+}

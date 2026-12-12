@@ -77,7 +77,7 @@ For a walkthrough of the controls and captures, see [Using the playground](docs/
 
 The [specification index](docs/specification/README.md) describes the approved expansion into multiple geometry families, independent modifiers/materials/finishes, animation, local document management and code/asset/media exports. Start with the [baseline assessment](docs/specification/baseline.md), [technical architecture](docs/specification/architecture.md), [configuration contract](docs/specification/configuration.md) and [roadmap with approval decisions](docs/specification/roadmap.md).
 
-M0 and M1 are approved and complete. **M2 is approved and complete.** M3 has not started. The current application remains the ribbon playground with local document management; additional geometry, materials and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
+M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library now includes six basic shapes and five procedural families, with six ordered modifiers. Materials, complex geometry and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
 
 ## Configuration and reusable runtime (M1)
 
@@ -107,10 +107,22 @@ For GPU/browser checks, run the development server and open `/tests/browser.html
 - **File → Open configuration / Save configuration as:** validated versioned JSON, preserving all supported sculpture fields. Invalid files leave active work untouched.
 - **File → Custom presets:** save current, name/rename, load, duplicate and confirm deletion. Up to 100 full-document presets.
 - **Edit → Undo / Redo:** Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y outside text fields. A slider gesture is one entry; Escape cancels it. Numeric inputs commit on Enter or blur. History is bounded to 100 entries or 10 MiB.
-- **Edit → Seeded randomisation:** editable uint32 seeds, geometry/appearance/complete scopes, deterministic Mulberry32-v1/FNV-1a streams. Complete combines geometry and appearance while retaining view/motion settings.
+- **Edit → Seeded randomisation:** editable uint32 seeds, geometry/modifiers/appearance/complete scopes, deterministic Mulberry32-v1/FNV-1a streams. Complete combines geometry, modifiers and appearance while retaining view/motion settings. Geometry randomisation stays within the selected family.
 - Valid committed work saves automatically in this browser origin. The footer reports pending/saved/failed/conflicted state. **File → Local storage** offers explicit reload/keep-local, retry and original-data recovery. JSON downloads provide portable backups.
 - **File → Factory reset:** confirmation before clearing this application's local library and history. Other origin storage is retained.
 
 Local storage is not a backup or collaborative service; another tab's changes pause autosave for explicit resolution. Preset deletion and factory reset are not document-undoable. Text inputs keep native text-edit undo. Playback phase, OS motion preference, layout and history are not persisted.
 
 For M2 browser checks, open `/tests/documents.html` on the development server. Fixtures cover document transactions, presets, JSON files, quota/recovery/conflicts and responsive dialogs without replacing the user's saved library. See the local [document contract](docs/specification/configuration.md#m2-implemented-document-services) and [M2 evidence](docs/milestones/m2.md).
+
+## Geometry library and modifiers (M3)
+
+Choose **Basic Shapes** (star, tetrahedron, cube, sphere, octahedron, torus) or **Procedural Sculptures** (ribbons, torus knots, Möbius strips, helices, interlocking rings) from the library. Every new family has three built-in presets and bounded context-sensitive parameters/resolution. Aperture, Petal and Orbit retain all original shape presets and controls.
+
+Open **Modifiers** to add up to eight ordered twist, bend, taper, inflate, stretch or seeded-distortion entries. Enable, reorder, reset or remove each entry. Sliders use the existing transaction/history system; all geometry and modifiers persist in JSON and custom presets. Incompatible Möbius inflation is explicitly rejected. Extreme combinations may intersect; this is an artistic studio, not a manufacturing validator.
+
+The [v1.1 JSON Schema](schemas/configuration-v1.1.schema.json) adds these capabilities. Existing v1.0 documents remain valid and retain their original profile. Selecting a new family or adding a modifier explicitly promotes a copy; undo can restore v1.0. No dependency was added and the original ribbon geometry, shader, lighting and rotation engines remain unchanged.
+
+The standalone `/demo/` offers 33 complete M3 configurations in addition to the legacy example. It reconstructs named mesh parts and ordered modifiers without editor imports. The [local M3 review package](docs/milestones/m3.md) contains the full [parameter and compatibility reference](docs/milestones/m3-reference.md), screenshots, acceptance evidence and limitations.
+
+Verification: `npm run check`, `npm run build`, `/tests/browser.html`, `/tests/documents.html` and `/tests/geometry.html` on the development server. `/tests/gallery.html` displays all new presets and three modifier combinations. `node tests/measure-geometry.mjs` records base and modifier timings separately. GLB fixtures verify geometry only using a neutral test material; full appearance export remains a later milestone.

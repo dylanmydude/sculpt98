@@ -28,7 +28,7 @@ export function createDefaultConfiguration(variation='aperture'){
   };
 }
 export function legacySettings(document){
-  return {...document.sculpture.generator.params,...document.sculpture.material.params,...document.lighting.params,bloom:document.render.bloom.strength,bloomThreshold:document.render.bloom.threshold,speed:document.interaction.speed};
+  return {...DEFAULTS,...document.sculpture.generator.params,...document.sculpture.material.params,...document.lighting.params,bloom:document.render.bloom.strength,bloomThreshold:document.render.bloom.threshold,speed:document.interaction.speed};
 }
 // Mutates a caller-owned draft, never the live editor document.
 export function patchLegacySettings(draft,patch){
@@ -58,6 +58,7 @@ export function applyLegacyPreset(document,kind,name){
 export function selectLegacyVariation(document,name){
   if(!Object.hasOwn(VARIATIONS,name))throw new Error('Unknown ribbon variation');
   const d=cloneConfiguration(document),spec=VARIATIONS[name];
+  if(d.sculpture.generator.type!=='ribbon')d.sculpture.generator=createDefaultConfiguration(name).sculpture.generator;
   Object.assign(d.sculpture.generator.params,{variation:name,width:spec.width,twist:spec.twist});
   d.sculpture.transform.quaternion=poseQuaternion(spec.pose);d.metadata={name:spec.name,description:spec.note};return d;
 }

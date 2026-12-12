@@ -1,3 +1,6 @@
+import {mountGeometry} from './geometry.js';
+import {GEOMETRIES} from '../geometry/descriptors.js';
+import {selectGeometry} from '../configuration/geometry.js';
 import {CONTROL_GROUPS,CONTROLS,SHAPE_KEYS,DEFAULTS} from '../settings.js';
 import {VARIATIONS} from '../variations.js';
 import {createCaptureStore} from '../captures.js';
@@ -14,7 +17,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
   const hidden=isHidden??(()=>page.hidden),raf=requestFrame??win.requestAnimationFrame.bind(win),caf=cancelFrame??win.cancelAnimationFrame.bind(win);
   const state=createEditorState(createDefaultConfiguration(),{prepare:prepareSession});
   const captureStore=createCaptureStore(page);
-  const viewport=$('viewport');let canvas=$('scene'),canvasEvents,documents,wheelTimer=0;
+  const viewport=$('viewport');let canvas=$('scene'),canvasEvents,documents,geometryUI,wheelTimer=0;
   const motion=createLegacyMotion(state.document),rotation=motion.rotation;
   let config=legacySettings(state.document),variation='aperture',session,resizeObserver;
   let frame=0,lastTime=0,capturing=false,dirty=false,disposed=false,graphicsLost=false;
@@ -22,7 +25,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
   const events=new win.AbortController();
   const listen=(element,event,fn,options={})=>element.addEventListener(event,fn,{...options,signal:events.signal});
   const specs=new Map(CONTROLS.map(control=>[control[0],control]));
-  const unsubscribe=state.subscribe(next=>{config=legacySettings(next);variation=next.sculpture.generator.params.variation;dirty=true;requestDraw();});
+  const unsubscribe=state.subscribe(next=>{config=legacySettings(next);variation=next.sculpture.generator.params.variation??'aperture';dirty=true;requestDraw();});
   for(const [group,controls] of Object.entries(CONTROL_GROUPS))for(const [key,label,min,max,step,value,hint] of controls){
     const wrapper=page.createElement('div'),name=page.createElement('label'),output=page.createElement('output');
     const input=page.createElement('input'),number=page.createElement('input');
@@ -38,6 +41,9 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     $('turntable').setAttribute('aria-pressed',String(state.document.interaction.turntable&&!reduced.matches));syncMenus();
   }
   function syncSelection(){
+    const type=state.document.sculpture.generator.type;
+    $('capture').disabled=type!=='ribbon'||capturing||graphicsLost;
+    if(type!=='ribbon'){$('sculpture-name').textContent=GEOMETRIES[type].label;$('library-position').textContent='LIBRARY';$('object-label').textContent=type.toUpperCase();canvas.setAttribute('aria-label',GEOMETRIES[type].label+' sculpture. Drag to rotate, or use arrow keys when focused.');$('poster').alt='No saved preview for this configuration';$('poster').removeAttribute('src');syncMenus();return;}
     const spec=VARIATIONS[variation],ordinal=String(Object.keys(VARIATIONS).indexOf(variation)+1).padStart(2,'0');
     $('variation').value=variation;$('sculpture-name').textContent=spec.name;$('shape-note').textContent=spec.note;
     $('library-position').textContent=ordinal+' / 03';$('object-label').textContent='RIBBON '+ordinal;
@@ -83,10 +89,12 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     event.preventDefault();beginWheel();scrollProgress=Math.max(0,Math.min(1,scrollProgress+event.deltaY*.0008));rotation.scroll(scrollProgress,config.speed,true);commitOrientation();showProgress();
   }
   function reset(){
+    if(state.document.sculpture.generator.type!=='ribbon'){state.commit();state.replace(selectGeometry(createDefaultConfiguration(),state.document.sculpture.generator.type),'Reset study');restoreDocumentView();return;}
     finishDrag();state.commit();state.edit(d=>{patchLegacySettings(d,{...DEFAULTS,width:VARIATIONS[variation].width,twist:VARIATIONS[variation].twist});d.sculpture.transform.quaternion=poseQuaternion(VARIATIONS[variation].pose);d.interaction.turntable=false;},'Reset study');
     $('shapePreset').value='balanced';$('materialPreset').value='oil';motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;updateLabels();requestDraw();
   }
   function staticMode(){
+    if($('static').checked&&(state.document.sculpture.generator.type!=='ribbon'||state.document.sculpture.modifiers.some(m=>m.enabled))&&!graphicsLost){applyPending();session.draw({orientation:rotation.current.toArray()});$('poster').src=canvas.toDataURL('image/png');$('poster').alt='Saved view of '+(GEOMETRIES[state.document.sculpture.generator.type]?.label??'Ribbon');}
     finishDrag();viewport.classList.toggle('static',$('static').checked);canvas.setAttribute('aria-hidden',String($('static').checked));canvas.tabIndex=$('static').checked?-1:0;
     for(const input of page.querySelectorAll('.sliders input,#baseTint,#shapePreset,#materialPreset'))input.disabled=$('static').checked;
     $('turntable').disabled=$('static').checked||reduced.matches;
@@ -114,7 +122,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     }
   }
   function dispose(){
-    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();captureStore.dispose();session?.dispose();state.dispose();
+    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();geometryUI?.dispose();captureStore.dispose();session?.dispose();state.dispose();
   }
   function onReduced(){
     if(reduced.matches){finishDrag();rotation.freeze();pointerX=pointerY=0;}
@@ -136,7 +144,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
 
   function beginWheel(){if(!state.inTransaction)state.begin('Rotate');win.clearTimeout(wheelTimer);wheelTimer=win.setTimeout(()=>state.commit(),180);}
   function beforeDocumentAction(){if(capturing)throw new Error('Wait for the current capture to finish.');finishDrag();win.clearTimeout(wheelTimer);}
-  function restoreDocumentView(){motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;scrollProgress=0;$('shapePreset').value='custom';$('materialPreset').value='custom';updateLabels();syncSelection();showProgress();requestDraw();}
+  function restoreDocumentView(){if($('static').checked&&(state.document.sculpture.generator.type!=='ribbon'||state.document.sculpture.modifiers.some(m=>m.enabled))&&!graphicsLost){$('static').checked=false;staticMode();}motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;scrollProgress=0;$('shapePreset').value='custom';$('materialPreset').value='custom';updateLabels();syncSelection();showProgress();requestDraw();}
   function bindCanvas(){
     canvasEvents?.abort();canvasEvents=new win.AbortController();
     const on=(event,fn)=>canvas.addEventListener(event,fn,{signal:canvasEvents.signal});
@@ -158,6 +166,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     const old=session;canvasEvents?.abort();canvas.replaceWith(candidate);canvas=candidate;session=replacement;bindCanvas();old.dispose();
   }
   documents=mountDocuments(page,state,{listen,beforeAction:beforeDocumentAction,restored:restoreDocumentView,storage,persistence});
+  geometryUI=mountGeometry(page,state,{listen,beforeAction:beforeDocumentAction,changed:()=>{if($('static').checked){$('static').checked=false;staticMode();}restoreDocumentView();}});
   try{
     session=createRenderSession({canvas,configuration:state.document});viewport.classList.add('ready');resizeObserver=new win.ResizeObserver(resize);resizeObserver.observe(viewport);
     function setControl(key,raw){

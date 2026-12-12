@@ -109,3 +109,9 @@ button:disabled,input:disabled,select:disabled{cursor:default}
 .dialog-actions button{min-width:75px}
 #preset-message:empty,#random-message:empty{display:none}
 @media(max-width:600px){#save-status{flex:auto}.menu summary{padding:5px 8px}.menu-popup{min-width:165px}.menu-popup button{padding:3px 8px}}
+
+[hidden]{display:none!important}
+#geometry-family{margin-bottom:10px}#library-presets{width:100%;margin:8px 0}#ribbon-library{margin-top:12px}
+.modifier-toolbar{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px}.modifier-toolbar label{grid-column:1/-1}.modifier-toolbar select{min-width:0;width:100%}.modifier-toolbar button{min-width:45px}
+.modifier-card{margin:8px;padding:8px;min-width:0}.modifier-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}.modifier-actions button{min-width:26px;padding:0 5px}.modifier-actions label{margin-right:auto}.modifier-card select,.control-row select{width:100%;min-width:0}
+#geometry-message:empty{display:none}#geometry-message{color:#8a1010;overflow-wrap:anywhere}
