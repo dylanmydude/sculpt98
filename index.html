@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon Sculpture — Studio</title>
+<meta name="capture-mode" content="server">
+<link rel="stylesheet" href="src/vendor/98.css">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<main class="window app-window" id="top">
+  <header class="title-bar">
+    <div class="title-bar-text"><span class="app-icon" aria-hidden="true"></span> Ribbon Sculpture <span class="title-suffix">— 3D Material Studio</span></div>
+    <span class="title-version">FORM STUDY 004 · THREE.JS R187</span>
+  </header>
+  <nav class="menu-bar" aria-label="Application menu">
+    <details class="menu"><summary>File</summary><div class="menu-popup"><button type="button" data-menu-action="capture">Save three views...</button></div></details>
+    <details class="menu"><summary>View</summary><div class="menu-popup"><button type="button" data-menu-action="turntable">Inspect 360°</button><button type="button" data-menu-action="static">Toggle static preview</button><button type="button" data-menu-action="motion">Toggle motion</button></div></details>
+    <details class="menu"><summary>Window</summary><div class="menu-popup"><a href="#library">Sculptures</a><a href="#viewport-panel">Viewport</a><a href="#properties">Properties</a></div></details>
+    <span class="menu-spacer"></span><span class="menu-caption">RIBBON.EXE</span>
+  </nav>
+  <div class="workspace playground">
+    <aside class="library panel" id="library" aria-label="Sculpture library">
+      <div class="panel-title">Sculpture library <span>01 / 03</span></div>
+      <div class="library-body">
+        <label class="field-label" for="variation">Geometry variation</label>
+        <select id="variation"><option value="aperture">01 / Aperture</option><option value="petal">02 / Petal</option><option value="orbit">03 / Orbit</option></select>
+        <p class="note" id="shape-note">A folded double orbit with a generous opening.</p>
+        <div class="section-caption">AVAILABLE SCULPTURES</div>
+        <div class="cards" aria-label="Sculpture views">
+          <button type="button" data-shape="aperture"><img src="assets/captures/aperture.png" alt=""><span><b>01</b> Aperture</span></button>
+          <button type="button" data-shape="petal"><img src="assets/captures/petal.png" alt=""><span><b>02</b> Petal</span></button>
+          <button type="button" data-shape="orbit"><img src="assets/captures/orbit.png" alt=""><span><b>03</b> Orbit</span></button>
+        </div>
+        <div class="section-caption presets-caption">STARTING POINTS</div>
+        <fieldset class="preset-box"><legend>Shape preset</legend>
+          <label class="field-label" for="shapePreset">Shape starting point</label>
+          <select id="shapePreset"><option value="balanced">Balanced</option><option value="inflated">Soft / inflated</option><option value="hollow">Hollow / concave</option><option value="folded">Sharp / folded</option><option value="custom" disabled>Custom</option></select>
+        </fieldset>
+        <fieldset class="preset-box"><legend>Material preset</legend>
+          <label class="field-label" for="materialPreset">Material starting point</label>
+          <select id="materialPreset"><option value="oil">Oil slick</option><option value="pearl">Soft pearl</option><option value="neutral">Neutral silver</option><option value="custom" disabled>Custom</option></select>
+        </fieldset>
+        <button type="button" id="reset" class="reset-button">Reset current study</button>
+      </div>
+      <div class="panel-foot">3 ORIGINAL VARIATIONS</div>
+    </aside>
+
+    <section class="stage panel" id="viewport-panel" aria-label="Interactive ribbon sculpture">
+      <div class="panel-title stage-top"><span><span class="view-icon" aria-hidden="true"></span> Perspective / <span id="sculpture-name">01 / Aperture</span></span><span id="mode-label">LIVE 3D</span></div>
+      <div id="viewport"><img id="poster" src="assets/captures/aperture.png" alt="An original lavender and cyan folded ribbon sculpture with an open centre."><canvas id="scene" tabindex="0" aria-label="Ribbon sculpture. Drag to rotate, or use arrow keys when focused." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas></div>
+      <div class="stage-bottom"><span id="gesture">Drag to rotate · Scroll to turn</span><span>TURN <span id="progress">0%</span></span></div>
+      <div class="progress-line" aria-hidden="true"><i id="progress-bar"></i></div>
+    </section>
+
+    <aside class="controls panel" id="properties" aria-label="Sculpture settings">
+      <div class="panel-title"><span>Object properties</span><span>RIBBON 01</span></div>
+      <div class="property-scroll">
+        <details class="control-group" open><summary>Geometry <span>01</span></summary>
+          <p class="hint">Cup the face, inflate the shoulders or open the loop. Extreme settings can make folds meet.</p>
+          <div class="sliders" id="shape-controls"></div>
+        </details>
+        <details class="control-group" open><summary>Material &amp; film <span>02</span></summary>
+          <p class="hint">View-dependent thin-film colour and surface finish.</p>
+          <div class="tint-row"><label for="baseTint">Base tint</label><input id="baseTint" type="color" value="#9876cf"></div>
+          <div class="sliders" id="film-controls"></div>
+        </details>
+        <details class="control-group"><summary>Studio &amp; glow <span>03</span></summary><div class="sliders" id="lighting-controls"></div></details>
+        <details class="control-group"><summary>Movement <span>04</span></summary><div class="sliders" id="motion-controls"></div></details>
+      </div>
+      <div class="property-actions">
+        <div class="toggles"><div class="field-row"><input id="motion" type="checkbox" checked><label for="motion">Enable motion</label></div><div class="field-row"><input id="static" type="checkbox"><label for="static">Static preview</label></div></div>
+        <div class="actions"><button type="button" id="turntable" aria-pressed="false">Inspect 360°</button><button type="button" id="capture">Save three views...</button></div>
+      </div>
+    </aside>
+  </div>
+  <footer class="status-bar" id="status-bar"><p class="status-bar-field" id="status" role="status">Ready · Drag the viewport to rotate.</p><output class="status-bar-field stats" id="stats">Preparing the studio…</output></footer>
+</main>
+<noscript><p class="noscript">Static sculpture previews are shown. Enable JavaScript to explore the live material.</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {root,dist,inspectProject} from './project.mjs';
+
+const {html,modules}=inspectProject(root);
+await fs.rm(dist,{recursive:true,force:true});
+await fs.mkdir(dist,{recursive:true});
+for(const folder of ['src','assets'])await fs.cp(path.join(root,folder),path.join(dist,folder),{recursive:true});
+for(const file of modules){
+  const relative=path.relative(root,file);
+  if(!relative.startsWith('node_modules/three/'))continue;
+  const destination=path.join(dist,relative.replace('node_modules/','vendor/'));
+  await fs.mkdir(path.dirname(destination),{recursive:true});await fs.copyFile(file,destination);
+}
+await fs.copyFile(path.join(root,'THREE-LICENSE.txt'),path.join(dist,'THREE-LICENSE.txt'));
+await fs.writeFile(path.join(dist,'index.html'),html
+  .replaceAll('./node_modules/three/','./vendor/three/')
+  .replace('name="capture-mode" content="server"','name="capture-mode" content="download"'));
+const exported=inspectProject(dist);
+console.log(`Static export: dist/ — ${exported.modules.size} self-contained ES modules, all assets resolved.`);
