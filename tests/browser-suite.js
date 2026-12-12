@@ -56,7 +56,7 @@ try{
     const iframe=document.createElement('iframe');iframe.title='Editor verification fixture';const loaded=new Promise(resolve=>iframe.onload=resolve);iframe.srcdoc=html;document.getElementById('editor').append(iframe);await loaded;
     const page=iframe.contentDocument,win=iframe.contentWindow,queue=new Map();let id=0,now=0,hidden=false;
     const media=new win.EventTarget();media.matches=initialReduced;media.media='(prefers-reduced-motion: reduce)';
-    const editor=mountEditor(page,{reducedMotion:media,isHidden:()=>hidden,requestFrame:fn=>{queue.set(++id,fn);return id;},cancelFrame:id=>queue.delete(id)});
+    const editor=mountEditor(page,{persistence:false,reducedMotion:media,isHidden:()=>hidden,requestFrame:fn=>{queue.set(++id,fn);return id;},cancelFrame:id=>queue.delete(id)});
     resources.push(editor);
     const flush=(limit=300)=>{let count=0;while(queue.size&&count++<limit){const callbacks=[...queue.values()];queue.clear();now+=1000/60;for(const fn of callbacks)fn(now);}return count;};
     const $=id=>page.getElementById(id),event=(id,type)=>$(id).dispatchEvent(new win.Event(type,{bubbles:true}));

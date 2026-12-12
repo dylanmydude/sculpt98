@@ -92,3 +92,20 @@ button:disabled,input:disabled,select:disabled{cursor:default}
 @media(max-width:600px){.workspace{display:flex;flex-direction:column}.stage{order:0;width:100%;height:52svh;min-height:330px}.library{order:1}.controls{order:2}.library-body{max-height:none}.property-scroll{max-height:56svh}.status-bar{flex-direction:column;min-height:0}.title-suffix{display:none}.menu-caption{display:none}.stage-bottom{font-size:10px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards button{display:block;min-height:0;padding:4px;text-align:center}.cards button img{width:100%;height:68px}.cards button span{margin-top:5px;white-space:normal}.cards button b{display:none}.note{min-height:0}}
 @media(max-width:390px){.cards button img{height:54px}.title-bar-text{font-size:11px}.stage-bottom{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Document commands share the existing desktop menus and native modal focus handling. */
+.menu-popup hr{border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:3px}
+.menu-popup button:disabled{color:#777;text-shadow:1px 1px #fff;background:transparent}
+#save-status{flex:0 1 190px;overflow-wrap:anywhere}
+.studio-dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:3px;border:0;color:var(--ink);overflow:auto}
+.studio-dialog::backdrop{background:rgba(0,0,0,.3)}
+.studio-dialog .title-bar button{min-width:20px;min-height:18px;padding:0;color:#111}
+.dialog-body{padding:12px;display:grid;gap:8px}
+.dialog-body p{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.dialog-body input,.dialog-body select{width:100%;min-width:0}
+.dialog-body input{height:25px}
+.dialog-body select[size]{height:110px;background:#fff}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:5px}
+.dialog-actions button{min-width:75px}
+#preset-message:empty,#random-message:empty{display:none}
+@media(max-width:600px){#save-status{flex:auto}.menu summary{padding:5px 8px}.menu-popup{min-width:165px}.menu-popup button{padding:3px 8px}}

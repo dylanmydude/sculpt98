@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createDefaultConfiguration} from '../src/configuration/legacy.js';
+import {cloneConfiguration,serializeConfiguration,parseConfiguration} from '../src/configuration/schema.js';
+import {createEditorState} from '../src/editor/state.js';
+import {fnv1a,mulberry32,seedStream,randomizeConfiguration} from '../src/random/seed.js';
+import {createLocalStore,parseLibrary,presetName,STORAGE_KEY,RECOVERY_KEY,MAX_STORAGE_BYTES} from '../src/editor/storage.js';
+const vectors=JSON.parse(fs.readFileSync(new URL('./fixtures/random-v1.json',import.meta.url)));
+for(const vector of vectors.prng){const rng=mulberry32(vector.seed);assert.deepEqual(vector.uint32.map(()=>rng()*4294967296),vector.uint32);}
+for(const vector of vectors.hash)assert.equal(fnv1a(vector.text),vector.uint32);
+for(const seed of [-1,2**32,1.1,NaN,Infinity,'1'])assert.throws(()=>mulberry32(seed));
+const initial=createDefaultConfiguration();
+for(const seed of [0,1,4294967295,...Array.from({length:100},(_,i)=>i*1234567)]){
+ const geometry=randomizeConfiguration(initial,'geometry',seed),appearance=randomizeConfiguration(initial,'appearance',seed),full=randomizeConfiguration(initial,'complete',seed);
+ assert.deepEqual(randomizeConfiguration(initial,'complete',seed),full);assert.deepEqual(parseConfiguration(serializeConfiguration(full)),full);
+ assert.deepEqual(geometry.sculpture.material,initial.sculpture.material);assert.deepEqual(geometry.lighting,initial.lighting);assert.deepEqual(geometry.render,initial.render);
+ assert.deepEqual(appearance.sculpture.generator,initial.sculpture.generator);assert.deepEqual(appearance.sculpture.transform,initial.sculpture.transform);
+ assert.deepEqual(full.sculpture.generator,geometry.sculpture.generator);assert.deepEqual(full.sculpture.material,appearance.sculpture.material);assert.deepEqual(full.lighting,appearance.lighting);
+ for(const field of ['metadata','camera','interaction','animation','assets'])assert.deepEqual(full[field],initial[field]);
+ assert.deepEqual(randomizeConfiguration(full,'complete',seed),full);
+ const first=seedStream(seed,'geometry','width')();seedStream(seed,'finish','new-finish')();assert.equal(first,seedStream(seed,'geometry','width')());
+}
+assert.throws(()=>randomizeConfiguration(initial,'unknown'));
+const state=createEditorState(initial);let commits=0;state.subscribeEvents((n,p,e)=>{if(e.committed)commits++;});
+state.begin('Slide');for(const value of [.2,.3,.4])state.edit(d=>{d.sculpture.generator.params.pinch=value;});assert.equal(state.history.undo,0);assert.equal(commits,0);state.commit();assert.equal(commits,1);assert.equal(state.history.undo,1);
+state.undo();assert.deepEqual(state.document,initial);state.redo();assert.equal(state.document.sculpture.generator.params.pinch,.4);
+state.begin('Cancel');state.edit(d=>{d.sculpture.generator.params.pinch=.7;});state.cancel();assert.equal(state.document.sculpture.generator.params.pinch,.4);assert.equal(state.history.undo,1);
+state.begin('No-op');state.commit();assert.equal(state.history.undo,1);
+state.undo();const before=state.document;assert.throws(()=>state.edit(d=>{d.schemaVersion='9.0.0';}));assert.equal(state.document,before);assert.equal(state.history.redo,1);
+state.edit(d=>{d.random.seed=17;},'Seed');assert.equal(state.history.redo,0);state.reset(initial);assert.equal(state.history.undo,0);
+state.begin('Cancelled by undo');state.edit(d=>{d.random.seed=2;});state.undo();assert.deepEqual(state.document,initial);assert.equal(state.history.redo,0);
+const bounded=createEditorState(initial,{maxEntries:3});for(let i=2;i<10;i++)bounded.edit(d=>{d.random.seed=i;});assert.equal(bounded.history.undo,3);
+const byteBound=createEditorState(initial,{maxBytes:1});byteBound.edit(d=>{d.random.seed=2;});assert.equal(byteBound.history.undo,0);
+const blocked=createEditorState(initial,{prepare:()=>{throw new Error('Renderer refused');}});assert.throws(()=>blocked.replace(randomizeConfiguration(initial,'geometry')));assert.deepEqual(blocked.document,initial);assert.equal(blocked.history.undo,0);assert.equal(blocked.inTransaction,false);
+const data=new Map();let fail=false;
+const storage={getItem:key=>data.get(key)??null,setItem:(key,value)=>{if(fail)throw new Error('QuotaExceededError');data.set(key,value);},removeItem:key=>data.delete(key)};
+let id=0;const store=()=>createLocalStore(storage,{id:()=>String(++id)});
+const a=store();assert.equal(a.load().value,null);assert.equal(a.save(initial,[]).ok,true);const saved=data.get(STORAGE_KEY);
+const preset={id:'preset-1',name:'My study',document:initial};const changed=randomizeConfiguration(initial,'complete',77);assert.equal(a.save(changed,[preset]).ok,true);assert.equal(data.get(RECOVERY_KEY),saved);
+const b=store();assert.deepEqual(b.load().value.document,changed);assert.deepEqual(b.load().value.presets,[preset]);assert.equal(b.save(initial,[]).ok,true);assert.equal(a.save(changed,[preset]).conflict,true);assert.equal(a.blocked,true);a.keepLocal();assert.equal(a.save(changed,[preset]).ok,true);assert.equal(b.notice(),true);
+fail=true;const prior=data.get(STORAGE_KEY);assert.equal(a.save(initial,[]).ok,false);assert.equal(data.get(STORAGE_KEY),prior);fail=false;assert.equal(a.save(initial,[]).ok,true);
+data.set(STORAGE_KEY,'{broken');const corrupt=store(),recovered=corrupt.load();assert.equal(recovered.blocked,true);assert.ok(recovered.value);assert.equal(corrupt.recovery,'{broken');assert.equal(corrupt.save(initial,[]).ok,false);corrupt.keepLocal();assert.equal(corrupt.save(initial,[]).ok,true);assert.equal(corrupt.recovery,'{broken');
+data.set(STORAGE_KEY,'invalid');data.set(RECOVERY_KEY,'invalid');const invalid=store();assert.equal(invalid.load().value,null);assert.equal(data.get(STORAGE_KEY),'invalid');
+const disabled=createLocalStore(null);assert.equal(disabled.load().blocked,true);assert.equal(disabled.save(initial,[]).ok,false);
+const envelope={format:'ribbon-sculpture-local',storageVersion:1,revision:'1',document:initial,presets:[preset]};
+for(const mutate of [e=>e.storageVersion=2,e=>e.extra=1,e=>e.document.schemaVersion='99',e=>e.presets.push(e.presets[0]),e=>e.presets[0].name='',e=>e.presets[0].id='__proto__']){const copy=JSON.parse(JSON.stringify(envelope));mutate(copy);assert.throws(()=>parseLibrary(JSON.stringify(copy)));}
+assert.throws(()=>parseLibrary(' '.repeat(MAX_STORAGE_BYTES+1)));assert.throws(()=>presetName(' '));assert.throws(()=>presetName('x'.repeat(81)));assert.equal(presetName('  Name  '),'Name');
+data.delete(STORAGE_KEY);data.set(RECOVERY_KEY,JSON.stringify(envelope));const missing=store();assert.deepEqual(missing.load().value.document,initial);assert.equal(missing.blocked,true);
+data.set('unrelated','keep');invalid.factoryReset();assert.equal(data.has(STORAGE_KEY),false);assert.equal(data.has(RECOVERY_KEY),false);assert.equal(data.get('unrelated'),'keep');
+console.log('PASS: frozen PRNG/UTF-8 hash vectors; 103 seeds × 3 scopes, stream independence and JSON round trips; transaction commit/cancel/no-op/branching/bounds/atomic rejection; storage restore/recovery/quota/disabled/conflicts/reset.');

@@ -15,7 +15,8 @@
     <span class="title-version">FORM STUDY 004 · THREE.JS R187</span>
   </header>
   <nav class="menu-bar" aria-label="Application menu">
-    <details class="menu"><summary>File</summary><div class="menu-popup"><button type="button" data-menu-action="capture">Save three views...</button></div></details>
+    <details class="menu"><summary>File</summary><div class="menu-popup"><button type="button" id="import-json">Open configuration...</button><button type="button" id="export-json">Save configuration as...</button><hr><button type="button" id="preset-manager">Custom presets...</button><button type="button" data-menu-action="capture">Save three views...</button><hr><button type="button" id="storage-manager">Local storage...</button><button type="button" id="factory-reset">Factory reset...</button></div></details>
+    <details class="menu"><summary>Edit</summary><div class="menu-popup"><button type="button" id="undo" disabled>Undo · Ctrl+Z</button><button type="button" id="redo" disabled>Redo · Ctrl+Shift+Z</button><hr><button type="button" id="random-dialog-open">Seeded randomisation...</button></div></details>
     <details class="menu"><summary>View</summary><div class="menu-popup"><button type="button" data-menu-action="turntable">Inspect 360°</button><button type="button" data-menu-action="static">Toggle static preview</button><button type="button" data-menu-action="motion">Toggle motion</button></div></details>
     <details class="menu"><summary>Window</summary><div class="menu-popup"><a href="#library">Sculptures</a><a href="#viewport-panel">Viewport</a><a href="#properties">Properties</a></div></details>
     <span class="menu-spacer"></span><span class="menu-caption">RIBBON.EXE</span>
@@ -75,8 +76,29 @@
       </div>
     </aside>
   </div>
-  <footer class="status-bar" id="status-bar"><p class="status-bar-field" id="status" role="status">Ready · Drag the viewport to rotate.</p><output class="status-bar-field stats" id="stats">Preparing the studio…</output></footer>
+  <footer class="status-bar" id="status-bar"><p class="status-bar-field" id="status" role="status">Ready · Drag the viewport to rotate.</p><p class="status-bar-field" id="save-status" role="status">Local save loading…</p><output class="status-bar-field stats" id="stats">Preparing the studio…</output></footer>
 </main>
+<input type="file" id="configuration-file" accept=".json,application/json" hidden>
+<dialog class="window studio-dialog" id="presets-dialog" aria-labelledby="presets-title">
+  <div class="title-bar"><div class="title-bar-text" id="presets-title">Custom presets</div><button type="button" data-close-dialog aria-label="Close custom presets">×</button></div>
+  <div class="dialog-body"><p>Full sculpture configurations saved in this browser.</p><label for="custom-presets">Saved presets</label><select id="custom-presets" size="6"></select>
+  <label for="preset-name">Preset name (1–80 characters)</label><input id="preset-name" type="text" maxlength="80" autocomplete="off">
+  <p id="preset-message" role="status"></p><div class="dialog-actions"><button type="button" id="preset-create">Save current</button><button type="button" id="preset-load">Load</button><button type="button" id="preset-rename">Rename</button><button type="button" id="preset-duplicate">Duplicate</button><button type="button" id="preset-delete">Delete...</button></div></div>
+</dialog>
+<dialog class="window studio-dialog" id="random-dialog" aria-labelledby="random-title">
+  <div class="title-bar"><div class="title-bar-text" id="random-title">Seeded randomisation</div><button type="button" data-close-dialog aria-label="Close randomisation">×</button></div>
+  <form class="dialog-body" id="random-form"><label for="random-seed">Seed (0–4294967295)</label><input id="random-seed" type="number" min="0" max="4294967295" step="1" required>
+  <label for="random-scope">Randomise</label><select id="random-scope"><option value="geometry">Geometry</option><option value="appearance">Appearance</option><option value="complete">Complete configuration</option></select>
+  <p>Same seed, same result. Complete combines geometry and appearance; your view and motion settings stay in place. Extreme geometry may intersect.</p><p id="random-message" role="status"></p><div class="dialog-actions"><button type="button" id="seed-apply">Set seed only</button><button type="submit">Randomise</button></div></form>
+</dialog>
+<dialog class="window studio-dialog" id="storage-dialog" aria-labelledby="storage-title">
+  <div class="title-bar"><div class="title-bar-text" id="storage-title">Local storage</div><button type="button" data-close-dialog aria-label="Close local storage">×</button></div>
+  <div class="dialog-body"><p id="storage-message" role="status"></p><p>Reload replaces this tab’s document and presets and clears undo history. Keep local replaces the saved library with this tab’s work. Export JSON to keep a portable copy first.</p><div class="dialog-actions"><button type="button" id="storage-reload">Reload saved</button><button type="button" id="storage-keep">Keep local</button><button type="button" id="storage-retry">Retry save</button><button type="button" id="storage-recovery">Download original data</button></div></div>
+</dialog>
+<dialog class="window studio-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="title-bar"><div class="title-bar-text" id="confirm-title">Confirm</div><button type="button" data-close-dialog aria-label="Close confirmation">×</button></div>
+  <form method="dialog" class="dialog-body"><p id="confirm-message"></p><div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button value="confirm" id="confirm-action">Confirm</button></div></form>
+</dialog>
 <noscript><p class="noscript">Static sculpture previews are shown. Enable JavaScript to explore the live material.</p></noscript>
 <script type="module" src="src/app.js"></script>
 </body>

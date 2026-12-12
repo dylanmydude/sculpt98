@@ -11,7 +11,7 @@ for(const directory of ['src','scripts','tests','demo'])for(const file of walk(p
 }
 const schema=JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1.schema.json'),'utf8'));
 if(JSON.stringify(schema)!==JSON.stringify(configurationSchema))throw new Error('Published schema differs from executable schema definition');
-const {modules,assets}=inspectProject(root,{entries:['index.html','demo/index.html','tests/browser.html']});
+const {modules,assets}=inspectProject(root,{entries:['index.html','demo/index.html','tests/browser.html','tests/documents.html']});
 const standalone=inspectProject(root,{entries:['demo/index.html']});
 if([...standalone.modules].some(file=>file.includes(path.join('src','editor'))||file.endsWith('/captures.js')))throw new Error('Standalone demo depends on editor');
 for(const file of modules){

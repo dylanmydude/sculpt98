@@ -15,7 +15,7 @@ npm run dev -- --port 3010     # optional custom port; PORT=3010 also works
 ## Build, preview and check
 
 ```sh
-npm run check                 # recursive syntax/import/assets, configuration, runtime and legacy tests
+npm run check                 # recursive syntax/import/assets, configuration, history/storage/randomisation, runtime and legacy tests
 npm run build                 # self-contained static export in dist/
 npm run preview               # http://127.0.0.1:3006
 npm run preview -- --port 3011
@@ -47,7 +47,8 @@ src/
   app.js               Minimal editor entry
   configuration/       Versioned schema, strict validation and legacy adapters
   runtime/             Sculpture, renderer lifecycle and legacy motion adapter
-  editor/              Immutable document state, controls and frame scheduling
+  editor/              Document history, local storage, presets, controls and scheduling
+  random/              Versioned PRNG/hash and scoped legacy randomisation
   variations.js        Original control polygons and default views
   geometry.js          Three custom ribbon variations
   studio.js            Material, film shader and lighting
@@ -60,7 +61,7 @@ assets/captures/       Three fallback views and comparison PNG
 scripts/               Local server, module checks and static exporter
 demo/                  Independent configuration-driven runtime demonstration
 schemas/               Published JSON Schema (v1 legacy profile)
-tests/                 Legacy/config/runtime checks and browser regression page
+tests/                 Legacy/config/runtime/document tests and browser verification pages
 docs/                  Local guides and specifications (Git-ignored)
 THREE-LICENSE.txt      Preserved Three.js MIT notice
 AGENTS.md              Local development rules (Git-ignored)
@@ -76,7 +77,7 @@ For a walkthrough of the controls and captures, see [Using the playground](docs/
 
 The [specification index](docs/specification/README.md) describes the approved expansion into multiple geometry families, independent modifiers/materials/finishes, animation, local document management and code/asset/media exports. Start with the [baseline assessment](docs/specification/baseline.md), [technical architecture](docs/specification/architecture.md), [configuration contract](docs/specification/configuration.md) and [roadmap with approval decisions](docs/specification/roadmap.md).
 
-M0 is approved. **M1 is approved and complete.** M2 has not started. The current application remains the ribbon playground; additional geometry, materials, persistence and export adapters are later milestones. No new dependencies were added in M1. See the local [M1 review package](docs/milestones/m1.md).
+M0 and M1 are approved and complete. **M2 is approved and complete.** M3 has not started. The current application remains the ribbon playground with local document management; additional geometry, materials and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
 
 ## Configuration and reusable runtime (M1)
 
@@ -97,6 +98,19 @@ session.draw({time: 0});
 // session.dispose();
 ```
 
-Supply the Three.js import map used in `demo/index.html`. All runtime assets are local. This is a reusable-runtime proof, not the M5 code-export packager. No JSON import UI, persistence or authored animation is included yet.
+Supply the Three.js import map used in `demo/index.html`. All runtime assets are local. This is a reusable-runtime proof, not the M5 code-export packager. M2 adds editor JSON import/export and local persistence; authored animation remains a later milestone.
 
 For GPU/browser checks, run the development server and open `/tests/browser.html`. Its visible JSON report covers fixed-view legacy parity, all controls/presets, capture recovery, scheduling, reduced-motion events and disposal. Tests are excluded from the production build. The test intercepts download anchors and never writes fallback images; the normal development editor's capture action does overwrite those files.
+
+## Documents, presets and history (M2)
+
+- **File → Open configuration / Save configuration as:** validated versioned JSON, preserving all supported sculpture fields. Invalid files leave active work untouched.
+- **File → Custom presets:** save current, name/rename, load, duplicate and confirm deletion. Up to 100 full-document presets.
+- **Edit → Undo / Redo:** Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y outside text fields. A slider gesture is one entry; Escape cancels it. Numeric inputs commit on Enter or blur. History is bounded to 100 entries or 10 MiB.
+- **Edit → Seeded randomisation:** editable uint32 seeds, geometry/appearance/complete scopes, deterministic Mulberry32-v1/FNV-1a streams. Complete combines geometry and appearance while retaining view/motion settings.
+- Valid committed work saves automatically in this browser origin. The footer reports pending/saved/failed/conflicted state. **File → Local storage** offers explicit reload/keep-local, retry and original-data recovery. JSON downloads provide portable backups.
+- **File → Factory reset:** confirmation before clearing this application's local library and history. Other origin storage is retained.
+
+Local storage is not a backup or collaborative service; another tab's changes pause autosave for explicit resolution. Preset deletion and factory reset are not document-undoable. Text inputs keep native text-edit undo. Playback phase, OS motion preference, layout and history are not persisted.
+
+For M2 browser checks, open `/tests/documents.html` on the development server. Fixtures cover document transactions, presets, JSON files, quota/recovery/conflicts and responsive dialogs without replacing the user's saved library. See the local [document contract](docs/specification/configuration.md#m2-implemented-document-services) and [M2 evidence](docs/milestones/m2.md).
