@@ -1,0 +1,6 @@
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {createSculpture} from '../src/runtime/sculpture.js';
+import {appearanceExamples} from '../demo/appearance-examples.js';
+import {bakeMaterial} from './material-bake.js';
+const exporter=new GLTFExporter(),examples=appearanceExamples();
+try{for(const key of ['finish-polished','finish-brushed','finish-hammered','finish-ribbed','material-titanium-0','material-glass-1']){const runtime=createSculpture(examples[key]),baked=bakeMaterial(runtime.baseMaterial),object=runtime.object.clone();object.traverse(o=>{if(o.isMesh)o.material=baked.material;});const bytes=new Uint8Array(await exporter.parseAsync(object,{binary:true}));let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));const link=document.createElement('a');link.textContent=key+'.glb';link.download=key+'.glb';link.href='data:model/gltf-binary;base64,'+btoa(binary);document.getElementById('files').append(link,document.createElement('br'));baked.dispose();runtime.dispose();}document.getElementById('status').textContent='Ready — six baked mesh/material fixtures';}catch(e){document.getElementById('status').textContent=e.stack;}

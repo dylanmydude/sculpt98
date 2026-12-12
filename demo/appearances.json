@@ -1,0 +1,6051 @@
+{
+  "material-chrome-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Polished chrome / Mirror",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-chrome-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Polished chrome / Satin",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.24,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-aluminium-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Aluminium / Machined",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "aluminium",
+        "version": 1,
+        "params": {
+          "color": "#d8dde4",
+          "roughness": 0.22,
+          "metalness": 1,
+          "anisotropy": 0.55,
+          "anisotropyRotation": 0
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-aluminium-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Aluminium / Soft silver",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "aluminium",
+        "version": 1,
+        "params": {
+          "color": "#d8dde4",
+          "roughness": 0.38,
+          "metalness": 1,
+          "anisotropy": 0.2,
+          "anisotropyRotation": 0
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-gold-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Gold / 24 carat",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "gold",
+        "version": 1,
+        "params": {
+          "color": "#ffd278",
+          "roughness": 0.16,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-gold-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Gold / Rose alloy",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "gold",
+        "version": 1,
+        "params": {
+          "color": "#edab98",
+          "roughness": 0.24,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-titanium-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Anodised titanium / Spectrum",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.21,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 180,
+          "filmMax": 480,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-titanium-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Anodised titanium / Violet oxide",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.13,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 320,
+          "filmMax": 370,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-glass-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Glass / Clear",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-glass-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Glass / Frosted",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.38,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.8,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-glass-2": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Glass / Amber",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#fff2dd",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#d28b31",
+          "attenuationDistance": 1.2,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-ceramic-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Ceramic / Porcelain",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "ceramic",
+        "version": 1,
+        "params": {
+          "color": "#f0ece3",
+          "roughness": 0.2,
+          "metalness": 0,
+          "clearcoat": 0.85,
+          "clearcoatRoughness": 0.08,
+          "specularIntensity": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-ceramic-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Ceramic / Celadon",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "ceramic",
+        "version": 1,
+        "params": {
+          "color": "#699e8b",
+          "roughness": 0.28,
+          "metalness": 0,
+          "clearcoat": 0.85,
+          "clearcoatRoughness": 0.08,
+          "specularIntensity": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-ceramic-2": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Ceramic / Unglazed",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "ceramic",
+        "version": 1,
+        "params": {
+          "color": "#b77751",
+          "roughness": 0.78,
+          "metalness": 0,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.08,
+          "specularIntensity": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-rubber-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Rubber / Graphite",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "rubber",
+        "version": 1,
+        "params": {
+          "color": "#272a30",
+          "roughness": 0.85,
+          "metalness": 0,
+          "specularIntensity": 0.35
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-rubber-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Rubber / Vermilion",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "rubber",
+        "version": 1,
+        "params": {
+          "color": "#a22f21",
+          "roughness": 0.7,
+          "metalness": 0,
+          "specularIntensity": 0.35
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-pearlescent-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Pearlescent / Nacre",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "pearlescent",
+        "version": 1,
+        "params": {
+          "color": "#ede2ee",
+          "roughness": 0.27,
+          "metalness": 0.08,
+          "iridescence": 0.85,
+          "iridescenceIOR": 1.35,
+          "filmMin": 220,
+          "filmMax": 650,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.12,
+          "specularIntensity": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-pearlescent-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Pearlescent / Lavender",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "pearlescent",
+        "version": 1,
+        "params": {
+          "color": "#b6a6d9",
+          "roughness": 0.27,
+          "metalness": 0.08,
+          "iridescence": 0.85,
+          "iridescenceIOR": 1.35,
+          "filmMin": 350,
+          "filmMax": 800,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.12,
+          "specularIntensity": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-emissive-0": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Emissive / Ice light",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "emissive",
+        "version": 1,
+        "params": {
+          "color": "#20252a",
+          "roughness": 0.3,
+          "metalness": 0,
+          "emissive": "#4fe8ff",
+          "emissiveIntensity": 3
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "material-emissive-1": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Emissive / Hot coral",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "emissive",
+        "version": 1,
+        "params": {
+          "color": "#20252a",
+          "roughness": 0.3,
+          "metalness": 0,
+          "emissive": "#ff4824",
+          "emissiveIntensity": 4
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "legacy-oil": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Oil slick / exact legacy recipe",
+      "description": "A folded double orbit with a generous opening."
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "ribbon",
+        "version": 1,
+        "params": {
+          "variation": "aperture",
+          "pinch": 0.12,
+          "bulge": 0.12,
+          "roundness": 0.85,
+          "thickness": 0.14,
+          "width": 0.78,
+          "twist": 0.8,
+          "fold": 1,
+          "bias": 0,
+          "spread": 1.06
+        },
+        "resolution": {
+          "segments": 384,
+          "crossCount": 40
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "legacy-film",
+        "version": 1,
+        "params": {
+          "iridescence": 1,
+          "filmIOR": 1.8,
+          "filmMin": 180,
+          "filmMax": 720,
+          "saturation": 2.05,
+          "contrast": 1.2,
+          "tintMix": 0.22,
+          "roughness": 0.18,
+          "clearcoat": 0.65,
+          "specular": 1,
+          "baseTint": "#9876cf"
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.05879343147007833,
+          -0.15587409985383965,
+          -0.06707238425353593,
+          0.9837417815063436
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "legacy-studio",
+      "version": 1,
+      "params": {
+        "rim": 4.5,
+        "environment": 0.85,
+        "environmentRotation": 20
+      }
+    },
+    "background": {
+      "type": "solid",
+      "color": "#070810"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": true,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "legacy-pearl": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Soft pearl / exact legacy recipe",
+      "description": "A folded double orbit with a generous opening."
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "ribbon",
+        "version": 1,
+        "params": {
+          "variation": "aperture",
+          "pinch": 0.12,
+          "bulge": 0.12,
+          "roundness": 0.85,
+          "thickness": 0.14,
+          "width": 0.78,
+          "twist": 0.8,
+          "fold": 1,
+          "bias": 0,
+          "spread": 1.06
+        },
+        "resolution": {
+          "segments": 384,
+          "crossCount": 40
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "legacy-film",
+        "version": 1,
+        "params": {
+          "iridescence": 0.7,
+          "filmIOR": 1.34,
+          "filmMin": 180,
+          "filmMax": 780,
+          "saturation": 1,
+          "contrast": 1,
+          "tintMix": 0.65,
+          "roughness": 0.26,
+          "clearcoat": 0.9,
+          "specular": 1,
+          "baseTint": "#bda9df"
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.05879343147007833,
+          -0.15587409985383965,
+          -0.06707238425353593,
+          0.9837417815063436
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "legacy-studio",
+      "version": 1,
+      "params": {
+        "rim": 3,
+        "environment": 1.1,
+        "environmentRotation": 0
+      }
+    },
+    "background": {
+      "type": "solid",
+      "color": "#070810"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.18,
+        "threshold": 1.1,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": true,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "legacy-neutral": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Neutral silver / exact legacy recipe",
+      "description": "A folded double orbit with a generous opening."
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "ribbon",
+        "version": 1,
+        "params": {
+          "variation": "aperture",
+          "pinch": 0.12,
+          "bulge": 0.12,
+          "roundness": 0.85,
+          "thickness": 0.14,
+          "width": 0.78,
+          "twist": 0.8,
+          "fold": 1,
+          "bias": 0,
+          "spread": 1.06
+        },
+        "resolution": {
+          "segments": 384,
+          "crossCount": 40
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "legacy-film",
+        "version": 1,
+        "params": {
+          "iridescence": 0,
+          "filmIOR": 1.8,
+          "filmMin": 180,
+          "filmMax": 720,
+          "saturation": 1,
+          "contrast": 1,
+          "tintMix": 0,
+          "roughness": 0.2,
+          "clearcoat": 0.5,
+          "specular": 1,
+          "baseTint": "#9876cf"
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.05879343147007833,
+          -0.15587409985383965,
+          -0.06707238425353593,
+          0.9837417815063436
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "legacy-studio",
+      "version": 1,
+      "params": {
+        "rim": 2,
+        "environment": 0.9,
+        "environmentRotation": 20
+      }
+    },
+    "background": {
+      "type": "solid",
+      "color": "#070810"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.08,
+        "threshold": 1.3,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": true,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-polished": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Polished",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-brushed": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Brushed",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "brushed",
+        "version": 1,
+        "params": {
+          "intensity": 0.5,
+          "scale": 3,
+          "orientation": 0,
+          "seed": 1
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-hammered": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Hammered",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "hammered",
+        "version": 1,
+        "params": {
+          "intensity": 0.55,
+          "scale": 2,
+          "seed": 1
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-scratched": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Scratched",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "scratched",
+        "version": 1,
+        "params": {
+          "intensity": 0.5,
+          "scale": 2,
+          "orientation": 0,
+          "seed": 1,
+          "density": 24,
+          "length": 0.35
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-sandblasted": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Sandblasted",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "sandblasted",
+        "version": 1,
+        "params": {
+          "intensity": 0.55,
+          "scale": 4,
+          "seed": 1
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "finish-ribbed": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Chrome / Ribbed",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "ribbed",
+        "version": 1,
+        "params": {
+          "intensity": 0.5,
+          "scale": 3,
+          "orientation": 0,
+          "seed": 1
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "lighting-legacy-studio": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Legacy coloured studio / Chrome",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "legacy-studio",
+      "version": 1,
+      "params": {
+        "rim": 4.5,
+        "environment": 0.85,
+        "environmentRotation": 20
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "lighting-softbox": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Neutral softbox / Chrome",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "lighting-rim": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Hard rim / Chrome",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "rim",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 1,
+        "rim": 7,
+        "fill": 5
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "lighting-gallery": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Warm gallery / Chrome",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "gallery",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 4,
+        "rim": 2,
+        "fill": 0.6
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "lighting-product": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Dark product studio / Chrome",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "chrome",
+        "version": 1,
+        "params": {
+          "color": "#f0f1f5",
+          "roughness": 0.07,
+          "metalness": 1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "product",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 2,
+        "rim": 3,
+        "fill": 0.2
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "mode-lit": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Titanium / lit",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.21,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 180,
+          "filmMax": 480,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "mode-clay": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Titanium / clay",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.21,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 180,
+          "filmMax": 480,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "clay",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "mode-wireframe": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Titanium / wireframe",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.21,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 180,
+          "filmMax": 480,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "wireframe",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "mode-normals": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Titanium / normals",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "titanium",
+        "version": 1,
+        "params": {
+          "color": "#b9bdc8",
+          "roughness": 0.21,
+          "metalness": 1,
+          "iridescence": 1,
+          "iridescenceIOR": 1.45,
+          "filmMin": 180,
+          "filmMax": 480,
+          "clearcoat": 0.25
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "normals",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "background-solid": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Clear glass / solid",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "solid",
+      "color": "#070810"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "background-gradient": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Clear glass / gradient",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "background-environment": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Clear glass / environment",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "environment"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "background-transparent": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Clear glass / transparent",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "glass",
+        "version": 1,
+        "params": {
+          "color": "#ffffff",
+          "roughness": 0.03,
+          "metalness": 0,
+          "transmission": 1,
+          "ior": 1.5,
+          "thickness": 0.5,
+          "attenuationColor": "#ddf5ed",
+          "attenuationDistance": 4,
+          "specularIntensity": 1,
+          "clearcoat": 0.1
+        }
+      },
+      "finish": {
+        "type": "polished",
+        "version": 1,
+        "params": {
+          "roughnessAdjustment": 0
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "transparent"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  },
+  "recipe-brushed": {
+    "format": "ribbon-sculpture",
+    "schemaVersion": "1.2.0",
+    "runtimeVersion": "1.2.0",
+    "engine": {
+      "name": "three",
+      "version": "0.187.0"
+    },
+    "metadata": {
+      "name": "Brushed aluminium / combined recipe",
+      "description": "Procedural Sphere sculpture"
+    },
+    "random": {
+      "algorithm": "mulberry32-v1",
+      "seed": 1
+    },
+    "sculpture": {
+      "generator": {
+        "type": "sphere",
+        "version": 1,
+        "params": {
+          "radius": 1.6,
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "resolution": {
+          "segments": 48,
+          "rings": 32
+        }
+      },
+      "modifiers": [],
+      "material": {
+        "type": "aluminium",
+        "version": 1,
+        "params": {
+          "color": "#d8dde4",
+          "roughness": 0.22,
+          "metalness": 1,
+          "anisotropy": 0.55,
+          "anisotropyRotation": 0
+        }
+      },
+      "finish": {
+        "type": "brushed",
+        "version": 1,
+        "params": {
+          "intensity": 0.5,
+          "scale": 3,
+          "orientation": 0,
+          "seed": 1
+        }
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0.1405011466241764,
+          -0.2007432182083946,
+          -0.0006079308093853882,
+          0.9695159712767807
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "lighting": {
+      "type": "softbox",
+      "version": 1,
+      "params": {
+        "intensity": 1,
+        "rotation": 0,
+        "key": 3,
+        "rim": 2,
+        "fill": 1
+      }
+    },
+    "background": {
+      "type": "gradient",
+      "top": "#424b60",
+      "bottom": "#090c14"
+    },
+    "camera": {
+      "projection": "perspective",
+      "framing": "fit",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "near": 0.1,
+      "far": 100,
+      "fov": 36
+    },
+    "render": {
+      "mode": "lit",
+      "toneMapping": "agx",
+      "exposure": 1,
+      "outputColorSpace": "srgb",
+      "bloom": {
+        "enabled": true,
+        "strength": 0.16,
+        "threshold": 1.15,
+        "radius": 0.55
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "maxDpr": 1.5,
+        "maxPixels": 1400000
+      }
+    },
+    "interaction": {
+      "motion": false,
+      "speed": 0.6,
+      "turntable": false
+    },
+    "animation": {
+      "duration": 10,
+      "loop": true,
+      "rate": 1,
+      "autoplay": false,
+      "tracks": []
+    },
+    "assets": []
+  }
+}

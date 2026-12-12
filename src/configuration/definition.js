@@ -1,3 +1,4 @@
+import {MATERIALS,FINISHES,ENVIRONMENTS} from '../appearance/descriptors.js';
 import {GEOMETRIES,MODIFIERS} from '../geometry/descriptors.js';
 import {CONTROL_GROUPS} from '../settings.js';
 
@@ -50,7 +51,7 @@ export const configurationSchema={
 
 export const CURRENT_SCHEMA_VERSION='1.1.0';
 export const CURRENT_RUNTIME_VERSION='1.1.0';
-export const descriptorSchema=d=>d.enum?{enum:d.enum,default:d.default,title:d.label}:({type:d.type,minimum:d.min,maximum:d.max,default:d.default,title:d.label,'x-step':d.step});
+export const descriptorSchema=d=>d.format==='color'?{type:'string',pattern:'^#[0-9a-fA-F]{6}$',default:d.default,title:d.label}:d.enum?{enum:d.enum,default:d.default,title:d.label}:({type:d.type,minimum:d.min,maximum:d.max,default:d.default,title:d.label,'x-step':d.step});
 const fields=descriptors=>Object.fromEntries(Object.entries(descriptors).map(([key,d])=>[key,descriptorSchema(d)]));
 export const studioSchema=JSON.parse(JSON.stringify(configurationSchema));
 studioSchema.$id='urn:ribbon-sculpture:configuration:1.1.0:m3';
@@ -60,3 +61,15 @@ studioSchema.properties.schemaVersion=constant(CURRENT_SCHEMA_VERSION);
 studioSchema.properties.runtimeVersion=constant(CURRENT_RUNTIME_VERSION);
 studioSchema.properties.sculpture.properties.generator={oneOf:[configurationSchema.properties.sculpture.properties.generator,...Object.entries(GEOMETRIES).map(([type,d])=>object({type:constant(type),version:constant(d.version),params:object(fields(d.params)),resolution:object(fields(d.resolution))}))]};
 studioSchema.properties.sculpture.properties.modifiers={type:'array',maxItems:8,items:{oneOf:Object.entries(MODIFIERS).map(([type,d])=>object({id:{type:'string',pattern:'^[a-zA-Z][a-zA-Z0-9_-]{0,63}$'},type:constant(type),version:constant(1),enabled:{type:'boolean'},extent:constant('base-bounds'),params:object(fields(d.params))}))}};
+
+// Additive M4 profile. Prior machine schemas remain byte-for-byte unchanged.
+export const appearanceSchema=JSON.parse(JSON.stringify(studioSchema));
+appearanceSchema.$id='urn:ribbon-sculpture:configuration:1.2.0:m4';
+appearanceSchema.title='Ribbon Sculpture configuration v1.2 — M4 appearance profile';
+appearanceSchema.description='Independent physical materials, procedural UV finishes, environments, backgrounds and diagnostic modes.';
+appearanceSchema.properties.schemaVersion=constant('1.2.0');appearanceSchema.properties.runtimeVersion=constant('1.2.0');
+appearanceSchema.properties.sculpture.properties.material={oneOf:[configurationSchema.properties.sculpture.properties.material,...Object.entries(MATERIALS).map(([type,d])=>descriptor(type,fields(d.params)))]};
+appearanceSchema.properties.sculpture.properties.finish={oneOf:Object.entries(FINISHES).map(([type,d])=>descriptor(type,fields(d.params)))};
+appearanceSchema.properties.lighting={oneOf:[configurationSchema.properties.lighting,...Object.entries(ENVIRONMENTS).map(([type,d])=>descriptor(type,fields(d.params)))]};
+appearanceSchema.properties.background={oneOf:[object({type:constant('solid'),color}),object({type:constant('gradient'),top:color,bottom:color}),object({type:constant('environment')}),object({type:constant('transparent')})]};
+appearanceSchema.properties.render.properties.mode={enum:['lit','clay','wireframe','normals']};

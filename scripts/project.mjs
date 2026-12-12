@@ -15,7 +15,7 @@ export function importsOf(source){
   ])for(const match of source.matchAll(pattern))imports.push(match[1]);
   return [...new Set(imports)];
 }
-export function inspectProject(directory,{entries=['index.html','demo/index.html']}={}){
+export function inspectProject(directory,{entries=['index.html','demo/index.html','demo/gallery.html']}={}){
   directory=path.resolve(directory);const modules=new Set(),assets=new Set(),pages=new Map();
   function local(file){
     const resolved=path.resolve(file);

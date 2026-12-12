@@ -42,10 +42,11 @@
           <label class="field-label" for="shapePreset">Shape starting point</label>
           <select id="shapePreset"><option value="balanced">Balanced</option><option value="inflated">Soft / inflated</option><option value="hollow">Hollow / concave</option><option value="folded">Sharp / folded</option><option value="custom" disabled>Custom</option></select>
         </fieldset>
-        <fieldset class="preset-box"><legend>Material preset</legend>
+        <fieldset class="preset-box"><legend>Legacy appearance recipe</legend>
           <label class="field-label" for="materialPreset">Material starting point</label>
           <select id="materialPreset"><option value="oil">Oil slick</option><option value="pearl">Soft pearl</option><option value="neutral">Neutral silver</option><option value="custom" disabled>Custom</option></select>
         </fieldset>
+        <fieldset class="preset-box"><legend>Material library</legend><label for="material-family">Optical material</label><select id="material-family"></select><label for="material-preset">Material preset</label><select id="material-preset"></select><button type="button" id="brushed-aluminium">Brushed aluminium recipe</button><a class="appearance-gallery-link" href="demo/gallery.html" target="_blank" rel="noopener">Material &amp; lighting gallery</a></fieldset>
         <button type="button" id="reset" class="reset-button">Reset current study</button>
       </div>
       <div class="panel-foot">11 GEOMETRY FAMILIES</div>
@@ -66,13 +67,15 @@
           <div class="sliders" id="shape-controls"></div><div class="sliders" id="family-controls" hidden></div>
         </details>
         <details class="control-group" id="modifiers-panel"><summary>Modifiers <span id="modifier-count">0 / 8</span></summary><div class="modifier-toolbar"><label for="modifier-type">Add modifier</label><select id="modifier-type"></select><button type="button" id="modifier-add">Add</button></div><div id="modifier-stack"></div></details>
-        <details class="control-group" open><summary>Material &amp; film <span>02</span></summary>
+        <details class="control-group" open><summary>Material &amp; film <span>02</span></summary><p id="appearance-message" role="status" class="hint"></p><div id="material-controls" class="sliders"></div><div id="legacy-material-controls">
           <p class="hint">View-dependent thin-film colour and surface finish.</p>
           <div class="tint-row"><label for="baseTint">Base tint</label><input id="baseTint" type="color" value="#9876cf"></div>
-          <div class="sliders" id="film-controls"></div>
+          <div class="sliders" id="film-controls"></div></div>
         </details>
-        <details class="control-group"><summary>Studio &amp; glow <span>03</span></summary><div class="sliders" id="lighting-controls"></div></details>
-        <details class="control-group"><summary>Movement <span>04</span></summary><div class="sliders" id="motion-controls"></div></details>
+        <details class="control-group" id="finish-panel"><summary>Surface finish <span>03</span></summary><div class="appearance-select"><label for="finish-family">Independent finish</label><select id="finish-family"></select></div><div id="finish-controls" class="sliders"></div></details>
+        <details class="control-group"><summary>Studio &amp; glow <span>04</span></summary><div class="appearance-select"><label for="environment-family">Lighting environment</label><select id="environment-family"></select></div><div id="environment-controls" class="sliders"></div><div class="sliders" id="lighting-controls"></div><div id="presentation-controls" class="sliders"></div></details>
+        <details class="control-group" id="background-panel"><summary>Background &amp; mode <span>05</span></summary><div class="appearance-select"><label for="background-type">Background</label><select id="background-type"><option value="solid">Solid colour</option><option value="gradient">Gradient</option><option value="environment">Environment</option><option value="transparent">Transparent (bloom-free)</option></select><label for="render-mode">Render mode</label><select id="render-mode"><option value="lit">Lit</option><option value="clay">Clay</option><option value="wireframe">Wireframe</option><option value="normals">Normals</option></select></div><div id="background-controls" class="sliders"></div><p id="appearance-capability" class="hint" role="status"></p></details>
+        <details class="control-group"><summary>Movement <span>06</span></summary><div class="sliders" id="motion-controls"></div></details>
       </div>
       <div class="property-actions">
         <div class="toggles"><div class="field-row"><input id="motion" type="checkbox" checked><label for="motion">Enable motion</label></div><div class="field-row"><input id="static" type="checkbox"><label for="static">Static preview</label></div></div>
@@ -92,7 +95,7 @@
 <dialog class="window studio-dialog" id="random-dialog" aria-labelledby="random-title">
   <div class="title-bar"><div class="title-bar-text" id="random-title">Seeded randomisation</div><button type="button" data-close-dialog aria-label="Close randomisation">×</button></div>
   <form class="dialog-body" id="random-form"><label for="random-seed">Seed (0–4294967295)</label><input id="random-seed" type="number" min="0" max="4294967295" step="1" required>
-  <label for="random-scope">Randomise</label><select id="random-scope"><option value="geometry">Geometry</option><option value="modifiers">Modifiers</option><option value="appearance">Appearance</option><option value="complete">Complete configuration</option></select>
+  <label for="random-scope">Randomise</label><select id="random-scope"><option value="geometry">Geometry</option><option value="modifiers">Modifiers</option><option value="material">Material</option><option value="finish">Finish</option><option value="lighting">Lighting</option><option value="appearance">Appearance</option><option value="complete">Complete configuration</option></select>
   <p>Same seed, same result. Complete combines geometry, modifiers and appearance; geometry stays in the selected family, your view and motion settings stay in place. Extreme geometry may intersect.</p><p id="random-message" role="status"></p><div class="dialog-actions"><button type="button" id="seed-apply">Set seed only</button><button type="submit">Randomise</button></div></form>
 </dialog>
 <dialog class="window studio-dialog" id="storage-dialog" aria-labelledby="storage-title">

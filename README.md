@@ -1,6 +1,6 @@
 # Ribbon Sculpture
 
-An independent Three.js playground for shaping and lighting glossy iridescent ribbons. Vanilla JavaScript, native ES modules, custom closed ribbon meshes and `MeshPhysicalMaterial`. The interface uses a locally bundled 98.css stylesheet; there is no UI framework or external runtime asset.
+A local procedural sculpture studio with eleven geometry families, ordered modifiers, physical materials and independent surface finishes. Vanilla JavaScript, native ES modules, custom geometry and `MeshPhysicalMaterial`. The interface uses a locally bundled 98.css stylesheet; there is no UI framework or external runtime asset.
 
 ## Install and run
 
@@ -46,6 +46,8 @@ index.html             Playground shell and import map
 src/
   app.js               Minimal editor entry
   configuration/       Versioned schema, strict validation and legacy adapters
+  appearance/          Material/finish/environment registries and owned GPU resources
+  geometry/            Geometry families, modifiers and deterministic lattice noise
   runtime/             Sculpture, renderer lifecycle and legacy motion adapter
   editor/              Document history, local storage, presets, controls and scheduling
   random/              Versioned PRNG/hash and scoped legacy randomisation
@@ -60,7 +62,7 @@ src/
 assets/captures/       Three fallback views and comparison PNG
 scripts/               Local server, module checks and static exporter
 demo/                  Independent configuration-driven runtime demonstration
-schemas/               Published JSON Schema (v1 legacy profile)
+schemas/               Published JSON Schemas (1.0 legacy, 1.1 geometry, 1.2 appearance)
 tests/                 Legacy/config/runtime/document tests and browser verification pages
 docs/                  Local guides and specifications (Git-ignored)
 THREE-LICENSE.txt      Preserved Three.js MIT notice
@@ -77,7 +79,7 @@ For a walkthrough of the controls and captures, see [Using the playground](docs/
 
 The [specification index](docs/specification/README.md) describes the approved expansion into multiple geometry families, independent modifiers/materials/finishes, animation, local document management and code/asset/media exports. Start with the [baseline assessment](docs/specification/baseline.md), [technical architecture](docs/specification/architecture.md), [configuration contract](docs/specification/configuration.md) and [roadmap with approval decisions](docs/specification/roadmap.md).
 
-M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library now includes six basic shapes and five procedural families, with six ordered modifiers. Materials, complex geometry and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
+M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library includes six basic shapes and five procedural families, with six ordered modifiers. **M4 is approved and complete:** physical materials, independent finishes, lighting, backgrounds and diagnostic modes. Complex geometry and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
 
 ## Configuration and reusable runtime (M1)
 
@@ -126,3 +128,20 @@ The [v1.1 JSON Schema](schemas/configuration-v1.1.schema.json) adds these capabi
 The standalone `/demo/` offers 33 complete M3 configurations in addition to the legacy example. It reconstructs named mesh parts and ordered modifiers without editor imports. The [local M3 review package](docs/milestones/m3.md) contains the full [parameter and compatibility reference](docs/milestones/m3-reference.md), screenshots, acceptance evidence and limitations.
 
 Verification: `npm run check`, `npm run build`, `/tests/browser.html`, `/tests/documents.html` and `/tests/geometry.html` on the development server. `/tests/gallery.html` displays all new presets and three modifier combinations. `node tests/measure-geometry.mjs` records base and modifier timings separately. GLB fixtures verify geometry only using a neutral test material; full appearance export remains a later milestone.
+
+## Materials, finishes and lighting (M4 — approved and complete)
+
+The library adds **polished chrome, aluminium, gold, anodised titanium, glass (clear/frosted/amber), ceramic, rubber, pearlescent and emissive**, with 20 physical presets. Oil slick, Soft pearl and Neutral silver retain their original appearance. Material selection preserves the independent finish and lighting; **Brushed aluminium recipe** explicitly changes both material and finish as one undoable action.
+
+- **Surface finish:** polished, brushed, hammered, scratched, sandblasted or ribbed. Context-sensitive intensity, scale, orientation and seed controls generate deterministic 256px normal/roughness maps on the geometry's existing UVs.
+- **Studio & glow:** legacy coloured studio, neutral softbox, hard rim, warm gallery or dark product studio. Environment intensity, rotation, light powers and exposure are independent.
+- **Background & mode:** solid colour, gradient, environment or **Transparent (bloom-free)**; lit, clay, wireframe and normals. Diagnostic modes retain the underlying material, and returning to an opaque lit view restores saved bloom settings.
+- Appearance edits work with custom presets, autosave, JSON and undo/redo. Material, finish and lighting randomisation use independent frozen seed streams in the new profile. Geometry is not regenerated for appearance edits.
+
+The [v1.2 JSON Schema](schemas/configuration-v1.2.schema.json) adds these domains; 1.0/1.1 documents retain their profiles until an explicit appearance edit. The shared runtime reconstructs all three profiles without editor dependencies.
+
+Open **[/demo/gallery.html](demo/gallery.html)** for fixed-camera material, finish, lighting, background and mode comparisons, or **[/demo/](demo/)** for interactive reconstruction of 43 appearance examples alongside the existing geometry examples. Both pages ship in the static build.
+
+Glass is raster transmission, not a ray tracer: no caustics, nested-solid guarantee or refraction of an unknown web-page backdrop. Transmissive glass is rejected on the zero-thickness Möbius strip. UV seams/poles and fractional directional repeats can be visible; finishes do not displace silhouettes. Full-scene GLB fidelity remains unsupported; M4 contains test-only material/map feasibility fixtures, not export adapters.
+
+Verification adds `/tests/appearance.html` and `/tests/appearance-lifecycle.html` to all earlier suites, plus `node tests/measure-appearance.mjs`. The local [M4 review package](docs/milestones/m4.md) links the complete reference, compatibility matrix, screenshots, timings and export findings. M4 is approved and complete; M5 requires separate explicit approval.

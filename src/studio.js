@@ -3,7 +3,7 @@ import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniform
 
 // Entirely procedural illumination. No HDR photograph or reference-image texture.
 export function createStudio(renderer,scene) {
-  RectAreaLightUniformsLib.init();
+  if(!THREE.UniformsLib.LTC_FLOAT_1)RectAreaLightUniformsLib.init();
   const room=new THREE.Scene();room.background=new THREE.Color(0.018,0.015,0.026);
   const panels=[
     {p:[-4,3,5],s:[2.0,5],c:'#eee7ff',power:5},

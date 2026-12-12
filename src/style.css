@@ -115,3 +115,5 @@ button:disabled,input:disabled,select:disabled{cursor:default}
 .modifier-toolbar{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px}.modifier-toolbar label{grid-column:1/-1}.modifier-toolbar select{min-width:0;width:100%}.modifier-toolbar button{min-width:45px}
 .modifier-card{margin:8px;padding:8px;min-width:0}.modifier-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}.modifier-actions button{min-width:26px;padding:0 5px}.modifier-actions label{margin-right:auto}.modifier-card select,.control-row select{width:100%;min-width:0}
 #geometry-message:empty{display:none}#geometry-message{color:#8a1010;overflow-wrap:anywhere}
+
+.appearance-select{display:grid;gap:5px;padding:8px}.appearance-select select{width:100%;min-width:0}.appearance-gallery-link{display:block;margin-top:8px}#material-family,#material-preset{width:100%;margin:5px 0}#brushed-aluminium{width:100%;margin-top:6px}.transparent-background{background:repeating-conic-gradient(#b8b8b8 0% 25%,#e1e1e1 0% 50%) 0/20px 20px!important}#appearance-message:empty,#appearance-capability:empty{display:none}#appearance-message{color:#8a1010;overflow-wrap:anywhere}

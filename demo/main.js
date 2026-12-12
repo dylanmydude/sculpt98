@@ -10,7 +10,7 @@ function dispose(){if(disposed)return;disposed=true;events.abort();cancelAnimati
 try{
   const response=await fetch(new URL('./sculpture.json',import.meta.url));if(!response.ok)throw new Error('Configuration could not be loaded');
   let configuration=parseConfiguration(await response.text());
-  const legacy=cloneConfiguration(configuration),examples=await (await fetch(new URL('./geometries.json',import.meta.url))).json();
+  const legacy=cloneConfiguration(configuration),examples={...await (await fetch(new URL('./geometries.json',import.meta.url))).json(),...await (await fetch(new URL('./appearances.json',import.meta.url))).json()};
   const selector=document.getElementById('fixture');for(const [key,example] of Object.entries(examples)){const option=document.createElement('option');option.value=key;option.textContent=example.metadata.name;selector.append(option);}
   session=createRenderSession({canvas,configuration});const motion=createLegacyMotion(configuration);
   function requestDraw(){if(!disposed&&!frame&&!document.hidden)frame=requestAnimationFrame(render);}

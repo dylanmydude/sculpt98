@@ -1,0 +1,22 @@
+{
+  "brushed": {
+    "normal": "80ca3018e284799fe1687ed236d6a4e9a5d19b2789add73e743f1f0917fd7f79",
+    "roughness": "eb0fb6dc9985baf1e25659edf9658ef6a87426de5aa1e81f52ecdb60a53d0b77"
+  },
+  "hammered": {
+    "normal": "e1e01ae46f1c1c12031ac5b6efe7952b5bcf956faf4201d462b699a1a0fa38c7",
+    "roughness": "a245101aa6f9f25f948e7b3a9d8d04cf43f8830c0f045360c5a8a1758bb794ef"
+  },
+  "scratched": {
+    "normal": "fe60e4976265e65e5fd2d1d45f992f78979de32eeb699b5fa5e9730b53d61d3a",
+    "roughness": "237d01ffb778db5169a9c10abe480c11d87408978a8ac404d4aa7996d4ddfc06"
+  },
+  "sandblasted": {
+    "normal": "b98d962683aac35c0b99ec47e82f915022ffabcd0491aa14a24d8e134b5bee26",
+    "roughness": "1bc301d53b56fe30ffc1062db7d165a74a0882ce36780ce330ade16971ee135e"
+  },
+  "ribbed": {
+    "normal": "a963f7069222b6d0b490857dcffa585eb37bb3e882145e15f75ec686512db4b5",
+    "roughness": "eea3985dfbf13363a0318f50c36ef7d6c09ed4760787a02ef17da1eb497f8aa3"
+  }
+}
