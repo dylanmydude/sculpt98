@@ -1,3 +1,1 @@
-import {CanvasTexture,Source} from 'three';
-// Feasibility fixture only: lossless RGBA copy for r187 metal/roughness packing.
-export const bakeMaterial=source=>{const material=source.clone(),textures=[];for(const [key,t] of Object.entries(source))if(t?.isDataTexture){const canvas=document.createElement('canvas');canvas.width=t.image.width;canvas.height=t.image.height;canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(t.image.data),canvas.width,canvas.height),0,0);const texture=new CanvasTexture(canvas);texture.copy(t);texture.source=new Source(canvas);texture.updateMatrix();const matrix=texture.matrix.elements;texture.offset.set(matrix[6],matrix[7]);texture.center.set(0,0);texture.updateMatrix();texture.needsUpdate=true;material[key]=texture;textures.push(texture);}return {material,dispose(){material.dispose();for(const t of textures)t.dispose();}};};
+export {bakeMaterial} from '../src/exports/bake.js';

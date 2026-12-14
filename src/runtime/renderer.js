@@ -10,7 +10,8 @@ import {cloneConfiguration} from '../configuration/schema.js';
 import {legacySettings} from '../configuration/legacy.js';
 
 /** An explicit render session. Host supplies a canvas, dimensions, time and scheduling. */
-export function createRenderSession({canvas,configuration}){
+export function createRenderSession({canvas,configuration,renderer:hostRenderer}){
+  const hostState=hostRenderer?{toneMapping:hostRenderer.toneMapping,exposure:hostRenderer.toneMappingExposure,colorSpace:hostRenderer.outputColorSpace,autoReset:hostRenderer.info.autoReset,clear:hostRenderer.getClearColor(new THREE.Color()),alpha:hostRenderer.getClearAlpha()}:null;
   let document=cloneConfiguration(configuration),renderer,composer,studio,sculpture,bloom,disposed=false;
   let width=1,height=1,dpr=1,requestedDpr=1,frames=0,pendingQuery=null,queryActive=false,gpuExt;
   let cpuTotal=0,gpuTotal=0,gpuSamples=0,updateMs=0;
@@ -47,10 +48,10 @@ export function createRenderSession({canvas,configuration}){
     if(pendingQuery){renderer.getContext().deleteQuery(pendingQuery);pendingQuery=null;}
     sculpture?.dispose();studio?.dispose();backgroundTexture?.dispose();scene.environment=null;scene.background=null;
     if(composer){for(const pass of composer.passes)pass.dispose?.();composer.dispose();}
-    renderer?.dispose();renderer?.forceContextLoss();
+    if(hostRenderer){renderer.toneMapping=hostState.toneMapping;renderer.toneMappingExposure=hostState.exposure;renderer.outputColorSpace=hostState.colorSpace;renderer.info.autoReset=hostState.autoReset;renderer.setClearColor(hostState.clear,hostState.alpha);}else{renderer?.dispose();renderer?.forceContextLoss();}
   }
   try{
-    renderer=new THREE.WebGLRenderer({canvas,antialias:document.render.quality.antialias,alpha:true,premultipliedAlpha:false,powerPreference:'high-performance'});
+    renderer=hostRenderer??new THREE.WebGLRenderer({canvas,antialias:document.render.quality.antialias,alpha:true,premultipliedAlpha:false,powerPreference:'high-performance'});
     renderer.info.autoReset=false;
     studio=createEnvironment(renderer,scene);sculpture=createSculpture(document);scene.add(sculpture.object);
     const target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:Math.min(document.render.quality.samples,renderer.capabilities.maxSamples)});

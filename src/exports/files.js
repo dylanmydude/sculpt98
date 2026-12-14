@@ -1,0 +1,18 @@
+import {THREE_LICENSE} from './notices.js';
+import {abort,checkpoint} from './job.js';
+export const bytes=value=>typeof value==='string'?new TextEncoder().encode(value):value instanceof Uint8Array?value:new Uint8Array(value);
+export function safePath(path){if(typeof path!=='string'||!path||path.startsWith('/')||path.includes('\\')||path.split('/').some(p=>!p||p==='.'||p==='..')||/[:\x00-\x1f]/.test(path))throw new Error('Invalid package path');return path;}
+export async function fileManifest(files,context={}){
+ const result=[];for(const [path,data] of Object.entries(files)){safePath(path);abort(context.signal);const value=bytes(data),hash=await crypto.subtle.digest('SHA-256',value);result.push({path,bytes:value.byteLength,sha256:[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join(''),mime:path.endsWith('.html')?'text/html':/\.(js|jsx)$/.test(path)?'text/javascript':path.endsWith('.json')||path.endsWith('.gltf')?'application/json':path.endsWith('.glb')?'model/gltf-binary':path.endsWith('.png')?'image/png':'text/plain'});}return result;
+}
+const table=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+function crc(data){let c=0xffffffff;for(const v of data)c=table[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+/** ZIP STORE only: predictable bounded memory, UTF-8 filenames, no compression dependency. */
+export async function zipFiles(files,context={}){
+ const chunks=[],central=[];let offset=0,total=0;const names=Object.keys(files);if(names.length>1000)throw new Error('Package has too many files');
+ for(const path of names){await checkpoint(context,'Packaging '+path);safePath(path);const name=bytes(path),data=bytes(files[path]);total+=data.length;if(total>96*1024*1024)throw new Error('Package exceeds 96 MiB safety limit');const checksum=crc(data),header=new Uint8Array(30+name.length),h=new DataView(header.buffer);h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,33,true);h.setUint32(14,checksum,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);header.set(name,30);chunks.push(header,data);
+ const entry=new Uint8Array(46+name.length),v=new DataView(entry.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint16(14,33,true);v.setUint32(16,checksum,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,name.length,true);v.setUint32(42,offset,true);entry.set(name,46);central.push(entry);offset+=header.length+data.length;
+ }
+ const size=central.reduce((n,b)=>n+b.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,names.length,true);v.setUint16(10,names.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);abort(context.signal);return new Blob([...chunks,...central,end],{type:'application/zip'});
+}
+export async function finishPackage(files,report,dependencies,context={}){files['THREE-LICENSE.txt']=THREE_LICENSE;files['fidelity.json']=JSON.stringify(report,null,2);files['manifest.json']=JSON.stringify({formatVersion:1,dependencies,licenceNotices:Object.keys(files).filter(p=>p.startsWith('licenses/')||p==='THREE-LICENSE.txt'),requirements:report.target==='png'?['PNG RGBA decoder; sRGB output']:['glb','gltf'].includes(report.target)?['glTF 2.0 viewer',...(report.extensionsRequired??[]).map(e=>'Required extension: '+e)]:['WebGL 2','ES2022','Compatible CSP for the selected entry'],files:await fileManifest(files,context)},null,2);return {files,report,blob:await zipFiles(files,context)};}

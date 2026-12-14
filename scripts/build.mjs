@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {prepareExports} from './prepare-exports.mjs';
 import {root,dist,inspectProject} from './project.mjs';
 
+await prepareExports();
 const {pages,modules}=inspectProject(root);
 await fs.rm(dist,{recursive:true,force:true});
 await fs.mkdir(dist,{recursive:true});

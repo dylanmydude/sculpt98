@@ -1,3 +1,5 @@
+import {mountExports} from './exports.js';
+import {cloneConfiguration} from '../configuration/schema.js';
 import {mountAppearance} from './appearance.js';
 import {mountGeometry} from './geometry.js';
 import {GEOMETRIES} from '../geometry/descriptors.js';
@@ -18,7 +20,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
   const hidden=isHidden??(()=>page.hidden),raf=requestFrame??win.requestAnimationFrame.bind(win),caf=cancelFrame??win.cancelAnimationFrame.bind(win);
   const state=createEditorState(createDefaultConfiguration(),{prepare:prepareSession});
   const captureStore=createCaptureStore(page);
-  const viewport=$('viewport');let canvas=$('scene'),canvasEvents,documents,geometryUI,appearanceUI,wheelTimer=0;
+  const viewport=$('viewport');let canvas=$('scene'),canvasEvents,documents,geometryUI,appearanceUI,exportsUI,wheelTimer=0;
   const motion=createLegacyMotion(state.document),rotation=motion.rotation;
   let config=legacySettings(state.document),variation='aperture',session,resizeObserver;
   let frame=0,lastTime=0,capturing=false,dirty=false,disposed=false,graphicsLost=false;
@@ -123,7 +125,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     }
   }
   function dispose(){
-    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();geometryUI?.dispose();appearanceUI?.dispose();captureStore.dispose();session?.dispose();state.dispose();
+    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();geometryUI?.dispose();appearanceUI?.dispose();exportsUI?.dispose();captureStore.dispose();session?.dispose();state.dispose();
   }
   function onReduced(){
     if(reduced.matches){finishDrag();rotation.freeze();pointerX=pointerY=0;}
@@ -209,6 +211,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     listen($('motion'),'change',()=>{finishDrag();state.commit();rotation.freeze();pointerX=pointerY=0;state.edit(d=>{d.interaction.motion=$('motion').checked;d.interaction.turntable=false;d.sculpture.transform.quaternion=motion.orientation();});updateLabels();});
     listen($('turntable'),'click',()=>{state.commit();state.edit(d=>{d.interaction.turntable=!d.interaction.turntable;d.interaction.motion=true;});updateLabels();});
     listen($('capture'),'click',()=>captureViews().catch(error=>{if(!disposed)$('status').textContent=error.message;}));
+    exportsUI=mountExports(page,{listen,getConfiguration:()=>{beforeDocumentAction();state.commit();applyPending();const snapshot=cloneConfiguration(state.document);snapshot.sculpture.transform.quaternion=rotation.current.toArray();snapshot.camera.position=session.camera.position.toArray();snapshot.camera.framing='fixed';return snapshot;}});
     bindCanvas();listen(viewport,'wheel',wheelViewport,{passive:false});
     listen(win,'pointerup',()=>state.commit());
     listen(win,'blur',()=>{finishDrag();state.commit();});listen(win,'scroll',updateScroll,{passive:true});

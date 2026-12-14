@@ -10,10 +10,17 @@
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs --preview",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs",
+    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs && node tests/verify-exports.mjs",
     "test": "npm run check"
   },
   "dependencies": {
     "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@react-three/fiber": "9.8.2",
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

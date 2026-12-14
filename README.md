@@ -79,7 +79,7 @@ For a walkthrough of the controls and captures, see [Using the playground](docs/
 
 The [specification index](docs/specification/README.md) describes the approved expansion into multiple geometry families, independent modifiers/materials/finishes, animation, local document management and code/asset/media exports. Start with the [baseline assessment](docs/specification/baseline.md), [technical architecture](docs/specification/architecture.md), [configuration contract](docs/specification/configuration.md) and [roadmap with approval decisions](docs/specification/roadmap.md).
 
-M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library includes six basic shapes and five procedural families, with six ordered modifiers. **M4 is approved and complete:** physical materials, independent finishes, lighting, backgrounds and diagnostic modes. Complex geometry and code/asset/media export adapters remain later milestones. No dependencies were added. See the local [M2 review package](docs/milestones/m2.md).
+M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library includes six basic shapes and five procedural families, with six ordered modifiers. **M4 is approved and complete:** physical materials, independent finishes, lighting, backgrounds and diagnostic modes. M5 code, mesh and current-view PNG exports are approved and complete. Complex geometry, authored animation and video remain later milestones. Three.js remains the sole editor runtime dependency. See the local [M2 review package](docs/milestones/m2.md).
 
 ## Configuration and reusable runtime (M1)
 
@@ -144,4 +144,15 @@ Open **[/demo/gallery.html](demo/gallery.html)** for fixed-camera material, fini
 
 Glass is raster transmission, not a ray tracer: no caustics, nested-solid guarantee or refraction of an unknown web-page backdrop. Transmissive glass is rejected on the zero-thickness Möbius strip. UV seams/poles and fractional directional repeats can be visible; finishes do not displace silhouettes. Full-scene GLB fidelity remains unsupported; M4 contains test-only material/map feasibility fixtures, not export adapters.
 
-Verification adds `/tests/appearance.html` and `/tests/appearance-lifecycle.html` to all earlier suites, plus `node tests/measure-appearance.mjs`. The local [M4 review package](docs/milestones/m4.md) links the complete reference, compatibility matrix, screenshots, timings and export findings. M4 is approved and complete; M5 requires separate explicit approval.
+Verification adds `/tests/appearance.html` and `/tests/appearance-lifecycle.html` to all earlier suites, plus `node tests/measure-appearance.mjs`. The local [M4 review package](docs/milestones/m4.md) links the complete reference, compatibility matrix, screenshots, timings and export findings. M4 is approved and complete; M5 is covered below.
+
+
+## Code, mesh and current-view image exports (M5 — approved and complete)
+
+Choose **File → Export sculpture…** for Three.js, React Three Fiber, interactive HTML, single-file HTML, web component, GLB/glTF and current-view PNG output. Code exports include the shared runtime, pinned local dependencies, licences and examples. The preview is labelled when it requires package files; **Copy self-contained HTML** and **Save HTML** provide complete inline documents. React remains export consumer tooling only.
+
+Mesh exports default to strict fidelity checks. Explicit approximations require acknowledging every loss; geometry-only output is labelled. PNG export uses a separate renderer, selectable dimensions/framing and an image preview; transparent output retains reflections through the documented bloom-free path. **Save three views** and versioned JSON commands remain available.
+
+Use `npm ci` with development dependencies to build export bundles. esbuild prepares the ignored `assets/export-runtime.json` during development startup, checks and build. The production build contains that local asset; no editor server or CDN is needed to export. Consumer React projects include a lockfile and a prebuilt offline example. Single-file HTML is verified over static HTTP; direct file opening is not certified.
+
+See the local [export guide](docs/exports.md) and [M5 acceptance package](docs/milestones/m5.md). Browser verification adds `/tests/exports.html`, `/tests/export-image.html` and `/tests/export-ui.html`; `node tests/export-server.mjs` supplies the isolated local fixture origin at port 3024. M6 requires separate approval.

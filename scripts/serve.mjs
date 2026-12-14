@@ -1,12 +1,14 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import {prepareExports} from './prepare-exports.mjs';
 import {root,dist} from './project.mjs';
 
 const args=process.argv.slice(2),preview=args.includes('--preview');
 const portFlag=args.find(value=>value.startsWith('--port='));
 const port=Number(portFlag?.split('=')[1]??(args.includes('--port')?args[args.indexOf('--port')+1]:process.env.PORT)??(preview?3006:3005));
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('PORT / --port must be an integer from 1 to 65535.');
+if(!preview)await prepareExports();
 const base=preview?dist:root;
 if(!fs.existsSync(path.join(base,'index.html')))throw new Error('Run npm run build before npm run preview.');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2'};

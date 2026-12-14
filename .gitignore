@@ -107,3 +107,6 @@ $RECYCLE.BIN/
 *.sublime-workspace
 *.swp
 *.swo
+
+# Rebuilt offline export runtime catalog
+/assets/export-runtime.json
