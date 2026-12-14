@@ -30,3 +30,15 @@ await fs.writeFile(path.join(dest,'motion.html'),`<!doctype html><html lang="en"
 <p>Drag to pause and rotate. Select a format above to restart. Autoplay respects reduced motion.</p>
 <p>Mesh packages · ${['mixed','vertex','rings','hover'].flatMap(k=>['glb','gltf'].map(ext=>'<a href="m6-'+k+'-'+ext+'/package.zip">'+k+' '+ext+'</a>')).join(' · ')}</p>
 <p><a href="verification/animated.html">Run code checks</a> · <a href="verification/viewer.html?animated">Independent viewer</a> · <a href="m6-png-0/sculpture.png">0 s PNG</a> · <a href="m6-png-4/sculpture.png">4 s PNG</a></p></main></html>`);
+
+await fs.copyFile(path.join(root,'tests/studio-consumers.js'),path.join(dest,'verification/studio.js'));
+await fs.writeFile(path.join(dest,'verification/studio.html'),`<!doctype html><meta charset="utf-8"><title>M7 independent code verification</title>
+<h1>Advanced surfaces</h1><pre id="results">Running…</pre><script type="module" src="studio.js"></script>`);
+await fs.writeFile(path.join(dest,'studio.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>M7 sculpture studies</title>
+<style>body{background:#008080;font:14px Arial;padding:12px}main{background:silver;border:3px outset white;max-width:1024px;margin:auto;padding:5px}h1{background:navy;color:white;font-size:16px;padding:6px;margin:0}iframe{display:block;width:100%;height:55vh;border:0}nav,p{padding:6px}a{color:navy}nav{line-height:2}</style>
+<main><h1>Ribbon Sculpture — Advanced surfaces</h1>
+<nav>${formats.map(f=>'<a href="m7-'+f+'/" target="example">'+f+'</a> &nbsp; <a download href="m7-'+f+'/package.zip">[ZIP]</a>').join(' &nbsp; | &nbsp; ')}</nav>
+<iframe title="Animated sculpture" name="example" src="m7-three/"></iframe>
+<p>Drag to pause and rotate. Select a format above to restart. Autoplay respects reduced motion.</p>
+<p>Approximate assets · No shader diffraction, studio lighting or animated shape keys. See fidelity.json in each ZIP.<br> ${['liquid','inflated','shell','gyroid','origami'].flatMap(k=>['glb','gltf'].map(ext=>'<a href="m7-'+k+'-'+ext+'/package.zip">'+k+' '+ext+'</a>')).join(' · ')}</p>
+<p><a href="verification/studio.html">Run code checks</a> · <a href="verification/viewer.html?advanced">Independent viewer</a> · <a href="m7-liquid-png-0/sculpture.png">0 s PNG</a> · <a href="m7-liquid-png-3/sculpture.png">3 s PNG</a></p></main></html>`);

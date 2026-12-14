@@ -1,4 +1,4 @@
-import {GEOMETRIES,MODIFIERS,defaults} from '../geometry/descriptors.js';
+import {GEOMETRIES,MODIFIERS,defaults,inflationConflict} from '../geometry/descriptors.js';
 import {selectGeometry,addModifier} from '../configuration/geometry.js';
 /** Descriptor-driven controls; only this module knows DOM. Dynamic listeners have bounded lifetime. */
 export function mountGeometry(page,state,{listen,beforeAction,changed}){
@@ -10,6 +10,12 @@ export function mountGeometry(page,state,{listen,beforeAction,changed}){
  function action(fn){try{beforeAction();state.commit();fn();$('geometry-message').textContent='';changed();sync();}catch(e){error(e);}}
  listen(family,'change',()=>action(()=>state.replace(selectGeometry(state.document,family.value),'Geometry family')));
  listen($('geometry-preset'),'change',()=>action(()=>state.replace(selectGeometry(state.document,state.document.sculpture.generator.type,Number($('geometry-preset').value)),'Geometry preset')));
+ const quality=$('geometry-quality'),source=$('geometry-source');
+ listen(source,'change',sync);
+ listen(quality,'change',()=>action(()=>state.edit(d=>{
+   const g=d.sculpture.generator;
+   g.resolution={...GEOMETRIES[g.type].quality[quality.value]};
+ },'Mesh quality')));
  listen($('modifier-add'),'click',()=>action(()=>state.replace(addModifier(state.document,$('modifier-type').value),'Add modifier')));
  listen($('library-presets'),'click',()=>$('preset-manager').click());
  const on=(node,type,fn)=>node.addEventListener(type,fn,{signal:events.signal});
@@ -34,16 +40,45 @@ export function mountGeometry(page,state,{listen,beforeAction,changed}){
    button('↑',`Move ${m.id} up`,d=>{const a=d.sculpture.modifiers;[a[index-1],a[index]]=[a[index],a[index-1]];},index===0);
    button('↓',`Move ${m.id} down`,d=>{const a=d.sculpture.modifiers;[a[index],a[index+1]]=[a[index+1],a[index]];},index===d.sculpture.modifiers.length-1);
    button('Reset',`Reset ${m.id}`,d=>{d.sculpture.modifiers[index].params=defaults(MODIFIERS[m.type].params);});button('×',`Remove ${m.id}`,d=>{d.sculpture.modifiers.splice(index,1);});card.append(bar);
-   if(g.type==='mobius'&&m.type==='inflate'){const warning=page.createElement('p');warning.textContent='Incompatible: Möbius has no outward normal. Keep disabled or remove.';card.append(warning);}
+   if(inflationConflict(g.type)&&m.type==='inflate'){const warning=page.createElement('p');warning.textContent=inflationConflict(g.type)+'. Keep disabled or remove.';card.append(warning);}
    for(const [key,descriptor] of Object.entries(MODIFIERS[m.type].params))field(card,key,descriptor,['sculpture','modifiers',index,'params',key],m.id);$('modifier-stack').append(card);
   });
  }
  function sync(){const d=state.document,g=d.sculpture.generator,next=JSON.stringify([g.type,d.sculpture.modifiers.map(m=>[m.id,m.type,m.enabled])]);if(next!==signature){const active=page.activeElement,activeId=active?.id,activeLabel=active?.getAttribute('aria-label'),inStack=$('modifier-stack').contains(active);signature=next;build();if(inStack){const target=(activeId&&$(activeId))||(activeLabel&&[...$('modifier-stack').querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===activeLabel));(target??$('modifier-add')).focus();}}family.value=g.type;const ribbon=g.type==='ribbon';$('family-controls').hidden=ribbon;$('geometry-preset-box').hidden=ribbon;$('shape-controls').hidden=!ribbon;$('shapePreset').closest('fieldset').hidden=!ribbon;$('ribbon-library').hidden=!ribbon;
-  if(!ribbon){const descriptor=GEOMETRIES[g.type],match=descriptor.presets.findIndex(p=>JSON.stringify({...defaults(descriptor.params),...p.params})===JSON.stringify(g.params));$('geometry-preset').value=match<0?'custom':String(match);}
+  const descriptor=GEOMETRIES[g.type],levels=descriptor?.quality;
+  if(descriptor){
+   const match=descriptor.presets.findIndex(p=>Object.entries({...defaults(descriptor.params),...p.params}).every(([key,value])=>g.params[key]===value));
+   $('geometry-preset').value=match<0?'custom':String(match);
+  }
+  if(g.type==='shell'){
+   const ridge=$('geometry-params-ridgeDepth');
+   ridge.disabled=$(ridge.id+'-range').disabled=g.params.ridges===0;
+  }
+  $('quality-row').hidden=!levels;
+  if(levels)quality.value=Object.keys(levels).find(level=>Object.entries(levels[level]).every(([k,v])=>v===g.resolution[k]))??'custom';
+  $('source-row').hidden=g.type!=='liquid';
+  if(g.type==='liquid'){
+   if(source.length!==g.params.count){
+    const selected=Math.min(Number(source.value)||1,g.params.count);
+    source.replaceChildren(...Array.from({length:g.params.count},(_,i)=>option(i+1,'Source '+(i+1))));
+    source.value=selected;
+   }
+   for(const [key,field] of Object.entries(descriptor.params))if(field.source)$('geometry-params-'+key).parentNode.hidden=field.source!==Number(source.value);
+  }
   for(const [input,path] of fields){if(page.activeElement!==input||input.type!=='number')input.value=get(d,path);}
   for(const m of d.sculpture.modifiers)$(m.id+'-enabled').checked=m.enabled;
   $('modifier-add').disabled=d.sculpture.modifiers.length>=8;$('modifier-count').textContent=`${d.sculpture.modifiers.length} / 8`;
   $('geometry-capability').textContent=ribbon?'Ribbon sweep · Closed surface':`${GEOMETRIES[g.type].capabilities.topology} · ${g.type==='rings'?g.params.count+' named parts':'UV mapped'} · Extreme shapes or modifiers can intersect.`;
+  if(levels){
+   const warnings={
+    liquid:'Blobs can split or merge. Shape keys are unavailable.',
+    gyroid:'Thin webs can merge. Shape keys and Inflate are unavailable.',
+    shell:'Hollow shell with a sealed rim. Inflate is unavailable.',
+    origami:'Open panels. No Inflate or transmissive glass.',
+    inflated:'Closed surface. Strong offsets may cross the seam.'
+   };
+   $('geometry-capability').textContent=warnings[g.type]+' '+(quality.value==='export'?'Dense mesh. Use Preview for faster edits.':'Quality is saved and used for exports.');
+  }
  }
  const unsubscribe=state.subscribe(sync);sync();return {sync,dispose(){unsubscribe();events.abort();}};
 }

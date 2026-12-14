@@ -1,5 +1,5 @@
 import {MATERIALS,FINISHES,ENVIRONMENTS} from '../appearance/descriptors.js';
-import {GEOMETRIES,MODIFIERS,gcd} from '../geometry/descriptors.js';
+import {GEOMETRIES,MODIFIERS,gcd,openSurface} from '../geometry/descriptors.js';
 import {cloneConfiguration,validateConfiguration} from '../configuration/schema.js';
 import {CONTROL_GROUPS} from '../settings.js';
 import {patchLegacySettings} from '../configuration/legacy.js';
@@ -38,6 +38,7 @@ export function randomizeConfiguration(document,scope,seed=document.random.seed)
     if(all||scope==='material'){
       if(m.type==='legacy-film'){for(const key of Object.keys(m.params)){if(key==='baseTint')m.params[key]='#'+Math.floor(seedStream(seed,'appearance',key)()*0x1000000).toString(16).padStart(6,'0');else{const [,,min,max,step]=controls.get(key);m.params[key]=Number(Math.min(max,min+Math.floor(seedStream(seed,'appearance',key)()*(Math.floor((max-min)/step+1e-8)+1))*step).toFixed(6));}}}
       else m.params=sampleParams(MATERIALS[m.type].params,'material',m.type+'@1:');
+      if(m.type==='glass'&&openSurface(next.sculpture.generator.type))m.params.transmission=0;
       if(m.params.filmMin!==undefined)[m.params.filmMin,m.params.filmMax]=[Math.min(m.params.filmMin,m.params.filmMax),Math.max(m.params.filmMin,m.params.filmMax)];
     }
     if(all||scope==='finish'){const f=next.sculpture.finish;f.params=sampleParams(FINISHES[f.type].params,'finish',f.type+'@1:');}

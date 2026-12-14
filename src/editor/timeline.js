@@ -92,7 +92,9 @@ export function mountTimeline(page,state,{listen,requestDraw,reduced,beforeActio
     const family=state.document.sculpture.generator.type;
     if(tab==='keys')note((track?'Editing track. ':'Set a key to add a track. ')+(field.size===4?'Unit quaternion XYZW':field.size===3?'Comma-separated XYZ':'Range')+' · '+field.min+' to '+field.max);
     if(tab==='presets')note('Apply replaces tracks. Drag pauses playback. Frame numbers use 30 fps.'+(reduced.matches?' Reduced motion blocks autoplay.':''));
-    if(tab==='morph')note('Store the end shape, edit the base, then choose a morph. '+(vertexFamilies.includes(family)?'Vertex mode requires matching grids and no modifiers.':'Vertex mode supports spheres, tori and rings only.'));
+    const implicit=geometryCapabilities(state.document.sculpture.generator).implicit;
+    $('store').disabled=$('parameter').disabled=$('vertex').disabled=!!implicit;
+    if(tab==='morph')note(implicit?'Field changes can alter topology. Animate transforms, modifiers, lighting or optics instead.':'Store the end shape, edit the base, then choose a morph. '+(vertexFamilies.includes(family)?'Vertex mode requires matching grids and no modifiers.':'Vertex mode supports spheres, tori and rings only.'));
   }
   function sync(d,previous,event){
     const a=d.animation,reset=!previous||event?.kind==='reset'||['Load preset','Import','Animation preset','Vertex morph','Parameter morph'].includes(event?.label);

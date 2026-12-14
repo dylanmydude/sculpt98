@@ -1,3 +1,4 @@
+import {meshJobs} from './mesh-jobs.js';
 import {mountTimeline} from './timeline.js';
 import {buildParts} from '../animation/morph.js';
 import {mountExports} from './exports.js';
@@ -16,7 +17,7 @@ import {createRenderSession} from '../runtime/renderer.js';
 import {createLegacyMotion} from '../runtime/motion.js';
 
 /** DOM ownership stays here; renderer/sculpture modules never import this module. */
-export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFrame,storage,persistence=true}={}){
+export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFrame,workers=!requestFrame,storage,persistence=true}={}){
   const win=page.defaultView,$=id=>page.getElementById(id);
   const reduced=reducedMotion??win.matchMedia('(prefers-reduced-motion: reduce)');
   const hidden=isHidden??(()=>page.hidden),raf=requestFrame??win.requestAnimationFrame.bind(win),caf=cancelFrame??win.cancelAnimationFrame.bind(win);
@@ -30,6 +31,8 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
   const events=new win.AbortController();
   const listen=(element,event,fn,options={})=>element.addEventListener(event,fn,{...options,signal:events.signal});
   const specs=new Map(CONTROLS.map(control=>[control[0],control]));
+  const jobs=meshJobs(workers&&win.Worker,requestDraw);
+  let installed=state.document.sculpture;
   const unsubscribe=state.subscribe(next=>{config=legacySettings(next);variation=next.sculpture.generator.params.variation??'aperture';dirty=true;requestDraw();});
   for(const [group,controls] of Object.entries(CONTROL_GROUPS))for(const [key,label,min,max,step,value,hint] of controls){
     const wrapper=page.createElement('div'),name=page.createElement('label'),output=page.createElement('output');
@@ -69,8 +72,19 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
   }
   function motionEnabled(){return !timeline?.active()&&state.document.interaction.motion&&!reduced.matches;}
   function requestDraw(){if(!disposed&&!frame&&!capturing&&!hidden())frame=raf(render);}
-  function applyPending(){if(dirty){session.update(state.document);dirty=false;}}
-  function resize(){if(!session||disposed||capturing)return;applyPending();session.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),win.devicePixelRatio);requestDraw();}
+  function applyPending(force=true){
+    if(!dirty)return true;
+    const build=jobs.prepare(state.document.sculpture,installed,force);
+    if(build===null){$('mode-label').textContent='MESHING…';return false;}
+    try{session.update(state.document,build);}
+    catch(error){
+      $('mode-label').textContent='MESH ERROR';$('geometry-message').textContent=error.message+' Reduce quality or undo the last edit.';
+      if(force)throw error;
+      return false;
+    }
+    installed=state.document.sculpture;dirty=false;return true;
+  }
+  function resize(){if(!session||disposed||capturing)return;applyPending(false);session.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),win.devicePixelRatio);requestDraw();}
   function beginRotation(){
     if(timeline?.active()){
       timeline.pause();applyPending();
@@ -84,7 +98,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     frame=0;if(disposed||hidden()||capturing)return;
     if($('static').checked){viewport.classList.add('static');$('mode-label').textContent='STATIC PREVIEW';$('gesture').textContent='Saved view · Select a variation to compare';$('stats').textContent='Static image · GPU renderer idle';return;}
     viewport.classList.remove('static');
-    const elapsed=lastTime?Math.max(0,(now-lastTime)/1000):0,dt=lastTime?Math.min(elapsed,.05):1/60;lastTime=now;applyPending();
+    const elapsed=lastTime?Math.max(0,(now-lastTime)/1000):0,dt=lastTime?Math.min(elapsed,.05):1/60;lastTime=now;if(!applyPending(false))return;
     const enabled=motionEnabled(),animated=timeline.active(),moving=animated?timeline.draw(session,elapsed,rotation):rotation.step(dt,{motion:enabled,turntable:state.document.interaction.turntable&&!reduced.matches,speed:config.speed,pointerX,pointerY});
     if(!animated)session.draw({orientation:rotation.current.toArray()});
     $('mode-label').textContent=rotation.dragging?'DRAGGING':animated?(moving?'PLAYING':'PAUSED'):enabled?'LIVE 3D':'STILL 3D';
@@ -123,7 +137,7 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     $('status').textContent=$('static').checked?'Saved view. Select a variation to compare its static image.':'Ready · Drag the viewport to rotate.';syncMenus();requestDraw();
   }
   async function captureViews(){
-    if(capturing||disposed)return;finishDrag();state.commit();timeline.pause();capturing=true;caf(frame);frame=0;$('capture').disabled=true;syncMenus();
+    if(capturing||disposed)return;finishDrag();state.commit();timeline.pause();jobs.dispose();capturing=true;caf(frame);frame=0;$('capture').disabled=true;syncMenus();
     const previous=state.document,sheet=page.createElement('canvas');sheet.width=1800;sheet.height=740;const ctx=sheet.getContext('2d');ctx.fillStyle='#070810';ctx.fillRect(0,0,1800,740);
     try{
       session.resize(1024,1024,1);let col=0;
@@ -140,11 +154,11 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
       const blob=await new Promise(resolve=>sheet.toBlob(resolve,'image/png'));if(disposed)throw new Error('Capture cancelled');await captureStore.save('comparison',blob);
       $('status').textContent=captureStore.download?'Four PNG downloads requested. Allow multiple downloads if your browser asks.':'Three views and a comparison sheet saved in assets/captures/.';
     }finally{
-      capturing=false;if(!disposed){session.update(state.document);dirty=false;$('capture').disabled=false;syncSelection();syncMenus();lastTime=0;resize();}
+      capturing=false;if(!disposed){session.update(state.document);installed=state.document.sculpture;dirty=false;$('capture').disabled=false;syncSelection();syncMenus();lastTime=0;resize();}
     }
   }
   function dispose(){
-    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();geometryUI?.dispose();appearanceUI?.dispose();timeline?.dispose();exportsUI?.dispose();captureStore.dispose();session?.dispose();state.dispose();
+    if(disposed)return;finishDrag();documents?.dispose();disposed=true;events.abort();canvasEvents?.abort();win.clearTimeout(wheelTimer);caf(frame);frame=0;resizeObserver?.disconnect();unsubscribe();geometryUI?.dispose();appearanceUI?.dispose();timeline?.dispose();exportsUI?.dispose();jobs.dispose();captureStore.dispose();session?.dispose();state.dispose();
   }
   function onReduced(){
     if(reduced.matches){timeline?.pause();finishDrag();rotation.freeze();pointerX=pointerY=0;}
@@ -188,13 +202,13 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     const candidate=canvas.cloneNode(false);let replacement;
     try{replacement=createRenderSession({canvas:candidate,configuration:next});replacement.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),win.devicePixelRatio);}
     catch(error){replacement?.dispose();throw error;}
-    const old=session;canvasEvents?.abort();canvas.replaceWith(candidate);canvas=candidate;session=replacement;bindCanvas();old.dispose();
+    const old=session;canvasEvents?.abort();canvas.replaceWith(candidate);canvas=candidate;jobs.dispose();session=replacement;installed=next.sculpture;bindCanvas();old.dispose();
   }
   documents=mountDocuments(page,state,{listen,beforeAction:beforeDocumentAction,restored:restoreDocumentView,storage,persistence});
   geometryUI=mountGeometry(page,state,{listen,beforeAction:beforeDocumentAction,changed:()=>{if($('static').checked){$('static').checked=false;staticMode();}restoreDocumentView();}});
   appearanceUI=mountAppearance(page,state,{listen,beforeAction:beforeDocumentAction,changed:()=>{if($('static').checked){$('static').checked=false;staticMode();}restoreDocumentView();}});
   try{
-    session=createRenderSession({canvas,configuration:state.document});viewport.classList.add('ready');resizeObserver=new win.ResizeObserver(resize);resizeObserver.observe(viewport);
+    session=createRenderSession({canvas,configuration:state.document});installed=state.document.sculpture;viewport.classList.add('ready');resizeObserver=new win.ResizeObserver(resize);resizeObserver.observe(viewport);
     function setControl(key,raw){
       const [,,min,max,step]=specs.get(key);if(!Number.isFinite(raw))return;
       const value=Number(Math.max(min,Math.min(max,Math.round((raw-min)/step)*step+min)).toFixed(3));
@@ -255,5 +269,5 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     dispose();viewport.classList.add('static');$('mode-label').textContent='STATIC PREVIEW';$('status').textContent='Live 3D is unavailable. Saved sculpture previews are shown.';$('stats').textContent=error.message;
     for(const control of page.querySelectorAll('input,button,select'))control.disabled=true;syncMenus();
   }
-  return {state,documents,timeline,get session(){return session;},get diagnostics(){return {disposed,capturing,pendingFrame:!!frame,...session?.diagnostics};},dispose};
+  return {state,documents,timeline,get session(){return session;},get diagnostics(){return {disposed,capturing,pendingFrame:!!frame,meshJobs:jobs.diagnostics,...session?.diagnostics};},dispose};
 }

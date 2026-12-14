@@ -10,7 +10,7 @@
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs --preview",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs && node tests/verify-exports.mjs && node tests/verify-animation.mjs",
+    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs && node tests/verify-exports.mjs && node tests/verify-animation.mjs && node tests/verify-implicit.mjs && node tests/verify-folded.mjs && node tests/verify-optics.mjs && node tests/verify-advanced.mjs",
     "test": "npm run check"
   },
   "dependencies": {

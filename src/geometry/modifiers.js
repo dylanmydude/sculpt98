@@ -9,11 +9,7 @@ export function baseBounds(parts){
 export function modifierSource(parts){
  const bounds=baseBounds(parts);
  const buffers=parts.map(({geometry:g})=>{
-   const ids=new Map();
-   const groups=normalGroups(g,g.userData.hard).map(key=>{
-     if(!ids.has(key))ids.set(key,ids.size);
-     return ids.get(key);
-   });
+   const groups=normalGroups(g,g.userData.hard);
    return {groups,position:g.attributes.position.array.slice(),normal:g.attributes.normal.array.slice()};
  });
  return (output,stack)=>{
@@ -28,7 +24,7 @@ export function modifierSource(parts){
 }
 export function applyModifiers(parts,stack,bounds=baseBounds(parts),source){
  const size=bounds.getSize(new Vector3()),center=bounds.getCenter(new Vector3());
- const identities=m=>m.type==='twist'||m.type==='bend'?m.params.angle===0:m.type==='taper'?m.params.start===1&&m.params.end===1:m.type==='inflate'?m.params.distance===0:m.type==='stretch'?['x','y','z'].every(k=>m.params[k]===1):m.params.amplitude===0;
+ const identities=m=>m.type==='bend'?Math.abs(m.params.angle)<1e-12:m.type==='twist'?m.params.angle===0:m.type==='taper'?m.params.start===1&&m.params.end===1:m.type==='inflate'?m.params.distance===0:m.type==='stretch'?['x','y','z'].every(k=>m.params[k]===1):m.params.amplitude===0;
  const active=stack.filter(m=>m.enabled&&!identities(m));
  for(const [index,{geometry:g}] of parts.entries()){
   const pos=g.attributes.position,groups=source?.[index].groups??normalGroups(g,g.userData.hard),v=new Vector3();
@@ -46,7 +42,7 @@ export function applyModifiers(parts,stack,bounds=baseBounds(parts),source){
     pos.setXYZ(i,v.x,v.y,v.z);
    }
    // Only inflation reads the normals of an intermediate surface.
-   if(!source||order===active.length-1||active[order+1].type==='inflate')normals(g,groups);
+   if(order===active.length-1||active[order+1].type==='inflate')normals(g,groups);
   }
   pos.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
  }

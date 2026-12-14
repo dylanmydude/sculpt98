@@ -5,6 +5,8 @@ import {root} from './project.mjs';
 
 export async function prepareExports(){
  const common={absWorkingDir:root,bundle:true,write:false,metafile:true,platform:'browser',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}};
+ const worker=await build({...common,entryPoints:['src/editor/mesh-worker.js'],format:'iife',minify:true});
+ await fs.writeFile(path.join(root,'assets/mesh-worker.js'),worker.outputFiles[0].contents);
  const vanilla=await build({...common,entryPoints:['scripts/export-templates/entry.js'],format:'iife',globalName:'RibbonRuntime'});
  const react=await build({...common,entryPoints:['scripts/export-templates/react-entry.jsx'],format:'iife',globalName:'RibbonReact',jsx:'automatic'});
  const files={},dependencies={three:'0.187.0'},licenses={};

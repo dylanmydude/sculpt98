@@ -1,6 +1,6 @@
 import {validateClip} from '../animation/clip.js';
-import {gcd} from '../geometry/descriptors.js';
-import {configurationSchema,studioSchema,appearanceSchema,animationSchema,MAX_DOCUMENT_BYTES,MAX_DOCUMENT_DEPTH} from './definition.js';
+import {gcd,inflationConflict,openSurface} from '../geometry/descriptors.js';
+import {configurationSchema,studioSchema,appearanceSchema,animationSchema,advancedSchema,MAX_DOCUMENT_BYTES,MAX_DOCUMENT_DEPTH} from './definition.js';
 
 export class ConfigurationError extends Error {
   constructor(issues){super(issues.map(({path,message})=>`${path||'/'}: ${message}`).join('\n'));this.name='ConfigurationError';this.issues=issues;}
@@ -76,13 +76,13 @@ function inspect(value,schema,path,issues){
 export function validateConfiguration(value){
   plainData(value);
   if(bytes(JSON.stringify(value))>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
-  const issues=[];inspect(value,value?.schemaVersion==='1.3.0'?animationSchema:value?.schemaVersion==='1.2.0'?appearanceSchema:value?.schemaVersion==='1.1.0'?studioSchema:configurationSchema,'',issues);
+  const issues=[];inspect(value,value?.schemaVersion==='1.4.0'?advancedSchema:value?.schemaVersion==='1.3.0'?animationSchema:value?.schemaVersion==='1.2.0'?appearanceSchema:value?.schemaVersion==='1.1.0'?studioSchema:configurationSchema,'',issues);
   if(!issues.length){
-    if(value.schemaVersion==='1.3.0')validateClip(value,issues);
+    if(value.schemaVersion>='1.3.0')validateClip(value,issues);
     const generator=value.sculpture.generator,mods=value.sculpture.modifiers,ids=new Set();
     if(generator.type==='torus-knot'&&gcd(generator.params.p,generator.params.q)!==1)issues.push({path:'/sculpture/generator/params/q',message:'P and Q must be coprime for one knot'});
-    mods.forEach((m,i)=>{if(ids.has(m.id))issues.push({path:`/sculpture/modifiers/${i}/id`,message:'Modifier IDs must be unique'});ids.add(m.id);if(m.enabled&&m.type==='inflate'&&generator.type==='mobius')issues.push({path:`/sculpture/modifiers/${i}`,message:'Inflate is incompatible with a zero-thickness non-orientable Möbius strip; disable or remove it first'});});
-    if(generator.type==='mobius'&&value.sculpture.material.type==='glass'&&value.sculpture.material.params.transmission>0)issues.push({path:'/sculpture/material',message:'Transmissive glass requires an orientable closed surface; Möbius is zero-thickness and non-orientable. Use a non-transmissive material.'});
+    mods.forEach((m,i)=>{if(ids.has(m.id))issues.push({path:`/sculpture/modifiers/${i}/id`,message:'Modifier IDs must be unique'});ids.add(m.id);if(m.enabled&&m.type==='inflate'&&inflationConflict(generator.type))issues.push({path:`/sculpture/modifiers/${i}`,message:'Inflate is incompatible. '+inflationConflict(generator.type)+'. Disable or remove Inflate first.'});});
+    if(openSurface(generator.type)&&value.sculpture.material.type==='glass'&&value.sculpture.material.params.transmission>0)issues.push({path:'/sculpture/material',message:'Transmissive glass requires an orientable closed surface. '+(generator.type==='mobius'?'Möbius is non-orientable.':'Origami panels are open.')+' Use a non-transmissive material.'});
     const film=value.sculpture.material.params;
     if(film.filmMin>film.filmMax)issues.push({path:'/sculpture/material/params/filmMin',message:'Must not exceed filmMax'});
     const q=value.sculpture.transform.quaternion;
@@ -107,5 +107,5 @@ export function serializeConfiguration(value){
   const sorted=value=>Array.isArray(value)?value.map(sorted):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,sorted(value[key])])):value;
   return JSON.stringify(sorted(value),null,2)+'\n';
 }
-// Keep both supported profiles intact. Promotion to 1.1 is an explicit geometry command, never a lossy import migration.
+// Preserve published profiles on import. Only explicit commands promote a document.
 export function migrateConfiguration(value){return cloneConfiguration(value);}

@@ -1,5 +1,5 @@
 import {Quaternion} from 'three';
-import {GEOMETRIES,MODIFIERS} from '../geometry/descriptors.js';
+import {GEOMETRIES,MODIFIERS,openSurface} from '../geometry/descriptors.js';
 import {MATERIALS,ENVIRONMENTS} from '../appearance/descriptors.js';
 import {CONTROL_GROUPS} from '../settings.js';
 
@@ -17,7 +17,7 @@ export function targets(d){
   function fields(path,group,descriptors,id){
     for(const [k,f] of Object.entries(descriptors)){
       if(f.type!=='number'||!f.animatable||f.topology||['filmMin','filmMax'].includes(k))continue;
-      if(k==='transmission'&&g.type==='mobius')continue;
+      if(k==='transmission'&&openSurface(g.type))continue;
       add(path+'/'+k,group+' · '+f.label,f.min,f.max,1,id);
     }
   }
@@ -38,6 +38,7 @@ export function targets(d){
 
 export function morphConflict(a,b,modifiers=[]){
   if(a.type!==b.type||a.version!==b.version)return 'Use the same family and generator version for both shapes.';
+  if(GEOMETRIES[a.type]?.capabilities.implicit)return 'Field edits can change topology. Vertex morphs require a sphere, torus or interlocking rings. Animate the transform or modifiers instead.';
   if(!vertexFamilies.includes(a.type))return 'Vertex morphs require a sphere, torus or interlocking rings. Use parameter keys for this family.';
   if(modifiers.length)return 'Remove modifiers before creating a vertex morph.';
   if(Object.keys(a.resolution).some(k=>a.resolution[k]!==b.resolution[k]))return 'Both shapes need the same resolution.';

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon Sculpture — Sculpture studies</title>
+<link rel="stylesheet" href="../src/vendor/98.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{background:#008080;margin:10px}main{max-width:1480px;margin:auto;padding:4px}
+[hidden]{display:none!important}nav,.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:6px}
+nav a{color:black}nav strong{margin-left:auto;font:11px monospace}
+#sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#sheet a{background:#c0c0c0;text-decoration:none;color:black;min-width:0;display:block;padding:3px}
+#sheet a:is(:hover,:focus-visible){color:white;background:navy;outline:1px dotted white;outline-offset:-2px}
+#sheet canvas{border:2px inset white;display:block;background:#131625;width:100%;height:clamp(min(11vw,160px),calc((100dvh - 192px)/3),min(17vw,255px));object-fit:cover}
+.info{display:flex;gap:5px;align-items:center;padding:5px 3px 2px;flex-wrap:wrap}
+.num{font:11px monospace;background:navy;color:white;padding:1px 4px}small{font-size:11px;margin-left:auto}
+#scene{display:block;background:#101324;width:100%;height:calc(100dvh - 144px);min-height:360px;outline-offset:-4px}
+.tools{gap:6px}#seek{flex:1;min-width:100px}output{font:11px monospace}.status-bar{margin:4px 0 0}.status-bar-field{padding:5px}
+@media(max-width:950px){#sheet{grid-template-columns:repeat(3,minmax(0,1fr))}#sheet canvas{height:25vw}}
+@media(max-width:580px){body{margin:4px}#sheet{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet canvas{height:42vw}.info small{width:100%}nav strong{display:none}#scene{height:60dvh}.tools{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="window">
+<header class="title-bar"><div class="title-bar-text" id="title">Ribbon Sculpture — Sculpture studies</div><div class="title-bar-text">3D</div></header>
+<nav><a href="#sheet"><u>C</u>ontact sheet</a><a id="runtime" href="index.html">Standalone runtime</a><a href="../index.html">Editor</a><strong>15 STUDIES &nbsp; / &nbsp; 5 FAMILIES</strong></nav>
+<section id="sheet" aria-label="Sculpture studies"></section>
+<section id="detail" hidden>
+<canvas id="scene"></canvas>
+<div class="tools">
+<button id="prev">Previous</button><button id="play">Play</button><button id="next">Next</button>
+<label for="seek">Time</label><input type="range" id="seek" min="0" max="12" step=".01" value="0"><output id="time" for="seek"></output>
+</div>
+</section>
+<footer class="status-bar"><p class="status-bar-field" id="message" role="status">Rendering studies…</p><p class="status-bar-field" id="details">Select a study to play its 12-second loop.</p></footer>
+</main>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

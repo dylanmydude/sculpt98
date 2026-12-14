@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {Vector3} from 'three';
-import {GEOMETRIES,MODIFIERS,defaults,gcd} from '../src/geometry/descriptors.js';
+import {originalFamilies as GEOMETRIES,MODIFIERS,defaults,gcd} from '../src/geometry/descriptors.js';
 import {generateGeometry,geometryCapabilities} from '../src/geometry/generate.js';
 import {createDefaultConfiguration} from '../src/configuration/legacy.js';
 import {selectGeometry,addModifier} from '../src/configuration/geometry.js';

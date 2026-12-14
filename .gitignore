@@ -110,3 +110,4 @@ $RECYCLE.BIN/
 
 # Rebuilt offline export runtime catalog
 /assets/export-runtime.json
+/assets/mesh-worker.js

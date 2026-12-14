@@ -23,7 +23,7 @@ for(const [type,item] of Object.entries(MATERIALS)){
 for(const type of ['ribbon',...Object.keys(GEOMETRIES)]){
  const d=type==='ribbon'?base:selectGeometry(base,type),runtime=createSculpture(d),geometry=runtime.object.geometry,parts=runtime.diagnostics.parts;
  for(const material of Object.keys(MATERIALS)){
-  if(type==='mobius'&&material==='glass'){assert.throws(()=>selectMaterial(d,material),/closed surface/);continue;}
+  if(['origami','mobius'].includes(type)&&material==='glass'){assert.throws(()=>selectMaterial(d,material),/closed surface/);continue;}
   for(const finish of Object.keys(FINISHES)){const next=selectFinish(selectMaterial(d,material),finish);runtime.update(next);assert.equal(runtime.object.geometry,geometry);assert.equal(runtime.diagnostics.geometryBuilds,1);assert.equal(runtime.diagnostics.parts,parts);assert.deepEqual(runtime.document,next);assert.equal(runtime.baseMaterial.type,'MeshPhysicalMaterial');cases++;}
  }
  runtime.dispose();runtime.dispose();

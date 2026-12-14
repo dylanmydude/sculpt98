@@ -26,6 +26,7 @@
       <div class="panel-title">Sculpture library <span id="library-position">01 / 03</span></div>
       <div class="library-body">
         <label class="field-label" for="geometry-family">Geometry family</label><select id="geometry-family"></select>
+        <a class="appearance-gallery-link" href="demo/studio.html" target="_blank" rel="noopener">Sculpture studies</a>
         <fieldset id="geometry-preset-box" class="preset-box" hidden><legend>Built-in preset</legend><label for="geometry-preset">Family starting point</label><select id="geometry-preset"></select></fieldset>
         <button type="button" id="library-presets">Custom presets...</button>
         <div id="ribbon-library"><label class="field-label" for="variation">Geometry variation</label>
@@ -49,7 +50,7 @@
         <fieldset class="preset-box"><legend>Material library</legend><label for="material-family">Optical material</label><select id="material-family"></select><label for="material-preset">Material preset</label><select id="material-preset"></select><button type="button" id="brushed-aluminium">Brushed aluminium recipe</button><a class="appearance-gallery-link" href="demo/gallery.html" target="_blank" rel="noopener">Material &amp; lighting gallery</a></fieldset>
         <button type="button" id="reset" class="reset-button">Reset current study</button>
       </div>
-      <div class="panel-foot">11 GEOMETRY FAMILIES</div>
+      <div class="panel-foot">16 GEOMETRY FAMILIES</div>
     </aside>
 
     <section class="stage panel" id="viewport-panel" tabindex="-1" aria-label="Interactive ribbon sculpture">
@@ -65,6 +66,8 @@
       <div class="property-scroll">
         <details class="control-group" open><summary>Geometry <span>01</span></summary>
           <p class="hint" id="geometry-capability">Ribbon sweep · Closed surface</p><p class="hint" id="geometry-message" role="status"></p>
+          <div class="mesh-select" id="quality-row" hidden><label for="geometry-quality">Mesh quality</label><select id="geometry-quality"><option value="preview">Preview</option><option value="standard">Standard</option><option value="export">Export (slow)</option><option value="custom" disabled>Custom</option></select></div>
+          <div class="mesh-select" id="source-row" hidden><label for="geometry-source">Edit source</label><select id="geometry-source"></select></div>
           <div class="sliders" id="shape-controls"></div><div class="sliders" id="family-controls" hidden></div>
         </details>
         <details class="control-group" id="modifiers-panel"><summary>Modifiers <span id="modifier-count">0 / 8</span></summary><div class="modifier-toolbar"><label for="modifier-type">Add modifier</label><select id="modifier-type"></select><button type="button" id="modifier-add">Add</button></div><div id="modifier-stack"></div></details>

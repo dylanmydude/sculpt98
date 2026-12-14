@@ -92,11 +92,11 @@ export function createRenderSession({canvas,configuration,renderer:hostRenderer}
   return {
     canvas,scene,camera,renderer,sculpture,
     get document(){return cloneConfiguration(document);},
-    update(candidate){
+    update(candidate,build){
       assertLive();const next=cloneConfiguration(candidate);
       if(next.render.quality.antialias!==document.render.quality.antialias||next.render.quality.samples!==document.render.quality.samples)throw new Error('Antialias/sample changes require a new render session');
       const start=performance.now();const qualityChanged=next.render.quality.maxDpr!==document.render.quality.maxDpr||next.render.quality.maxPixels!==document.render.quality.maxPixels;
-      const changed=sculpture.update(next);if(changed.geometry)baseRadius=sculpture.bounds.radius;document=next;surface();if(qualityChanged)resize(width,height,requestedDpr);else fitCamera();updateMs=performance.now()-start;return changed;
+      const changed=sculpture.update(next,build);if(changed.geometry)baseRadius=sculpture.bounds.radius;document=next;surface();if(qualityChanged)resize(width,height,requestedDpr);else fitCamera();updateMs=performance.now()-start;return changed;
     },
     resize,draw,
     get diagnostics(){

@@ -26,7 +26,7 @@ export function createExportSnapshot(configuration,options={}){
  if(!Number.isFinite(o.time)||o.time<0||o.time>3600)throw new Error('Sample time must be 0–3600 seconds');
  if(!Number.isFinite(o.duration)||o.duration<=0||o.duration>60)throw new Error('Rotation clip duration must be >0–60 seconds');
  if(d.animation.tracks.length&&o.time>d.animation.duration)throw new Error('Sample time must be within the clip.');
- return freeze({configuration:cloneConfiguration(d),options:o,runtime:'M6-v1',engine:'three@0.187.0'});
+ return freeze({configuration:cloneConfiguration(d),options:o,runtime:'M7-v1',engine:'three@0.187.0'});
 }
 export function inspectExport(snapshot){
  const {configuration:d,options:o}=snapshot,mesh=['glb','gltf'].includes(o.target),entries=[];
@@ -35,6 +35,8 @@ export function inspectExport(snapshot){
  if(mesh){
   add('studio','/lighting','unsupported','Rectangular studio lights and PMREM reflections are omitted. Supply lighting/environment in the receiving viewer.');
   add('presentation','/render','unsupported','Background, bloom, AgX/exposure and interactive framing are omitted; the companion configuration records them.');
+  if(d.sculpture.material.type==='holographic')add('spectral-shader','/sculpture/material','approximate','The angular spectrum, dispersion and interference pattern require the runtime shader. Only the underlying physical material and finish can transfer.');
+  if(d.sculpture.material.type==='copper'&&o.policy!=='geometry-only')add('patina','/sculpture/material','bakeable','Seeded patina becomes fixed 256 px base colour and metallic-roughness textures. UV seams and resolution limit detail.');
   if(d.sculpture.material.type==='legacy-film')add('legacy-shader','/sculpture/material','approximate','Custom film grading and reflection gain are lost; standard physical fields only.');
   if(d.render.mode!=='lit')add('diagnostic','/render/mode','unsupported','Diagnostic display is omitted; the saved base material is exported.');
   if(!d.animation.tracks.length&&d.interaction.turntable&&d.interaction.motion&&!o.includeRotation)add('motion','/interaction/turntable','unsupported','Automatic movement is omitted; this is a static asset.');

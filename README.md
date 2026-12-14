@@ -1,10 +1,22 @@
 # Ribbon Sculpture
 
-A local procedural sculpture studio with eleven geometry families, ordered modifiers, physical materials and independent surface finishes. Vanilla JavaScript, native ES modules, custom geometry and `MeshPhysicalMaterial`. The interface uses a locally bundled 98.css stylesheet; there is no UI framework or external runtime asset.
+A local procedural sculpture studio with 16 geometry families, ordered modifiers, 11 optical materials and independent surface finishes. Vanilla JavaScript, native ES modules, custom geometry and `MeshPhysicalMaterial`. The interface uses a locally bundled 98.css stylesheet; there is no UI framework or external runtime asset.
+
+## Advanced surfaces (M7)
+
+Open [Sculpture studies](demo/studio.html) to compare 15 animated examples. Choose **Geometry family** in the editor to start from any of three presets each for liquid forms, inflated geometry, shells, gyroids and origami. **Mesh quality** sets the numeric resolution used by the editor and exports. Preview costs less during edits. Use **Edit source** for individual liquid positions and radii.
+
+**Oxidised copper** generates seeded colour and metallic-roughness maps. **Holographic** uses a view-dependent grating shader distinct from thin film. Each includes three recipes and works with the six independent finishes. [Profile 1.4](schemas/configuration-v1.4.schema.json) activates on these geometry or material selections. Earlier documents retain their version on import.
+
+- Field changes can alter connectivity. Liquid and gyroid shape tracks are unavailable. Their transforms and compatible modifiers can animate. Only the existing verified grids support vertex morphs.
+- Gyroids, shells and open origami reject Inflate. Transmissive glass requires a closed orientable surface. Extreme parameters and modifier stacks can intersect.
+- Code exports share the renderer. PNG captures one frame. GLB/glTF bakes evaluated surfaces, UVs and patina. It requires explicit acceptance of losses such as holographic diffraction, procedural animation, studio lighting and postprocessing. Chart and tangent seams can remain visible.
+
+See the local [library reference](docs/milestones/m7-reference.md), [compatibility matrices](docs/milestones/m7-compatibility.md) and [verification record](docs/milestones/m7.md).
 
 ## Install and run
 
-Requires **Node.js 22+** and npm. The only dependency is **Three.js 0.187.0**, pinned because the film shader extension uses that version's shader chunks.
+Requires **Node.js 22+** and npm. The only runtime dependency is **Three.js 0.187.0**, pinned because the film shader extension uses that version's shader chunks.
 
 ```sh
 npm install
@@ -62,7 +74,7 @@ src/
 assets/captures/       Three fallback views and comparison PNG
 scripts/               Local server, module checks and static exporter
 demo/                  Independent configuration-driven runtime demonstration
-schemas/               Published JSON Schemas (1.0 legacy, 1.1 geometry, 1.2 appearance, 1.3 animation)
+schemas/               Published JSON Schemas (1.0 legacy, 1.1 geometry, 1.2 appearance, 1.3 animation, 1.4 advanced surfaces)
 tests/                 Legacy/config/runtime/document tests and browser verification pages
 docs/                  Local guides and specifications (Git-ignored)
 THREE-LICENSE.txt      Preserved Three.js MIT notice
@@ -79,7 +91,7 @@ For a walkthrough of the controls and captures, see [Using the playground](docs/
 
 The [specification index](docs/specification/README.md) describes the approved expansion into multiple geometry families, independent modifiers/materials/finishes, animation, local document management and code/asset/media exports. Start with the [baseline assessment](docs/specification/baseline.md), [technical architecture](docs/specification/architecture.md), [configuration contract](docs/specification/configuration.md) and [roadmap with approval decisions](docs/specification/roadmap.md).
 
-M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** The library includes six basic shapes and five procedural families, with six ordered modifiers. **M4 is approved and complete:** physical materials, independent finishes, lighting, backgrounds and diagnostic modes. M5 code, mesh and current-view PNG exports are approved and complete. M6 authored animation is approved and complete. Complex geometry and video remain later milestones. Three.js remains the sole editor runtime dependency. See the local [M2 review package](docs/milestones/m2.md).
+M0 and M1 are approved and complete. **M2 is approved and complete.** **M3 is approved and complete.** M3 introduced six basic shapes, five procedural families and six ordered modifiers. **M4 is approved and complete:** physical materials, independent finishes, lighting, backgrounds and diagnostic modes. M5 code, mesh and current-view PNG exports are approved and complete. M6 authored animation is approved and complete. M7 is approved and complete. Video remains planned. Three.js remains the sole editor runtime dependency. See the local [M2 review package](docs/milestones/m2.md).
 
 ## Configuration and reusable runtime (M1)
 
@@ -138,7 +150,7 @@ The library adds **polished chrome, aluminium, gold, anodised titanium, glass (c
 - **Background & mode:** solid colour, gradient, environment or **Transparent (bloom-free)**; lit, clay, wireframe and normals. Diagnostic modes retain the underlying material, and returning to an opaque lit view restores saved bloom settings.
 - Appearance edits work with custom presets, autosave, JSON and undo/redo. Material, finish and lighting randomisation use independent frozen seed streams in the new profile. Geometry is not regenerated for appearance edits.
 
-The [v1.2 JSON Schema](schemas/configuration-v1.2.schema.json) adds these domains; 1.0/1.1 documents retain their profiles until an explicit appearance edit. The shared runtime reconstructs all four profiles without editor dependencies.
+The [v1.2 JSON Schema](schemas/configuration-v1.2.schema.json) adds these domains; 1.0/1.1 documents retain their profiles until an explicit appearance edit. The shared runtime reconstructs all five profiles without editor dependencies.
 
 Open **[/demo/gallery.html](demo/gallery.html)** for fixed-camera material, finish, lighting, background and mode comparisons, or **[/demo/](demo/)** for interactive reconstruction of 43 appearance examples alongside the existing geometry examples. Both pages ship in the static build.
 
@@ -161,7 +173,7 @@ See the local [export guide](docs/exports.md) and [M5 acceptance package](docs/m
 
 Expand **Animation** under the viewport. Select a preset and **Apply**, or use **Keys** to edit individual tracks. Scrubbing pauses playback. Frame numbers use a 30 fps reference grid. A drag pauses the clip, rotates it and commits one edit. Enable **Autoplay** to start on load where reduced motion permits. The playhead stays local to the current session.
 
-**Morph** stores a shape while you adjust the base. Parameter morphs keep the same family and topology. Vertex morphs require matching, unmodified sphere, torus or ring grids. The [1.3 schema](schemas/configuration-v1.3.schema.json) is used on explicit animation edits. Earlier documents keep their profiles on load.
+**Morph** stores a shape while you adjust the base. Parameter morphs keep the same family and topology. Vertex morphs require matching, unmodified sphere, torus or ring grids. An explicit animation edit requires at least [profile 1.3](schemas/configuration-v1.3.schema.json). Earlier documents keep their profiles on load.
 
 Visit `/demo/animation.html` for ten studies or `/demo/` for the standalone configuration reader. Code packages share the evaluator. GLB/glTF can carry transform and verified weight tracks. The fidelity report identifies unsupported curves. PNG uses the chosen clip time. Video remains outside this milestone.
 

@@ -1,3 +1,4 @@
+import {exhibits,exhibit} from './exhibits.js';
 import {studies,study} from './clips.js';
 import {createClock} from '../src/animation/clip.js';
 import {parseConfiguration,cloneConfiguration} from '../src/configuration/schema.js';
@@ -14,6 +15,7 @@ try{
   let configuration=parseConfiguration(await response.text());
   const legacy=cloneConfiguration(configuration),examples={...await (await fetch(new URL('./geometries.json',import.meta.url))).json(),...await (await fetch(new URL('./appearances.json',import.meta.url))).json()};
   const clock=createClock();
+  for(const item of exhibits)examples[item.id]=exhibit(item.id);
   for(const item of studies)examples['clip-'+item.id]=study(item.id);
   const selector=document.getElementById('fixture');for(const [key,example] of Object.entries(examples)){const option=document.createElement('option');option.value=key;option.textContent=example.metadata.name;selector.append(option);}
   session=createRenderSession({canvas,configuration});const motion=createLegacyMotion(configuration);
@@ -36,9 +38,10 @@ try{
     animate.disabled=!authored&&reduced.matches;animate.checked=authored?clock.playing:configuration.interaction.turntable;
     document.querySelector('label[for=animate]').textContent=authored?'Play animation':'Inspect 360°';
     canvas.setAttribute('aria-label',configuration.metadata.name+' reconstructed from complete configuration');document.getElementById('fallback').hidden=selector.value!=='legacy';requestDraw();}catch(error){status.textContent=error.message;}});
+  if(examples[location.hash.slice(1)]){selector.value=location.hash.slice(1);selector.dispatchEvent(new Event('change'));}
   const resize=()=>{session.resize(Math.max(1,viewport.clientWidth),Math.max(1,viewport.clientHeight),devicePixelRatio);requestDraw();};
   observer=new ResizeObserver(resize);observer.observe(viewport);
-  animate.checked=configuration.interaction.turntable;
+  if(!configuration.animation.tracks.length)animate.checked=configuration.interaction.turntable;
   listen(animate,'change',()=>{if(configuration.animation.tracks.length){if(animate.checked)clock.play();else clock.pause();requestDraw();return;}configuration=cloneConfiguration(configuration);configuration.interaction.turntable=animate.checked;configuration.interaction.motion=true;session.update(configuration);requestDraw();});
   const mediaChanged=()=>{if(configuration.animation.tracks.length){if(reduced.matches){clock.pause();animate.checked=false;}requestDraw();return;}animate.disabled=reduced.matches;if(reduced.matches){animate.checked=false;configuration=cloneConfiguration(configuration);configuration.interaction.turntable=false;configuration.interaction.motion=false;session.update(configuration);motion.rotation.freeze();}requestDraw();};
   listen(reduced,'change',mediaChanged);listen(document,'visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;last=0;if(!document.hidden)requestDraw();});

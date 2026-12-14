@@ -7,6 +7,9 @@ const base=(value,r,m=0)=>({color:color('Colour',value),roughness:rough(r),metal
 const film=(strength,ior,min,max)=>({iridescence:n('Iridescence',0,1,.01,strength),iridescenceIOR:n('Film IOR',1,2.5,.01,ior),filmMin:n('Film minimum',0,1200,5,min,'nm'),filmMax:n('Film maximum',0,1200,5,max,'nm')});
 const preset=(name,params={})=>({name,params});
 const material=(label,params,presets)=>({label,version:1,params,presets});
+const seed={type:'integer',label:'Texture seed',min:0,max:4294967295,step:1,default:1,units:'',animatable:false,export:'baked-map'};
+const baked=descriptor=>({...descriptor,animatable:false,export:'baked-map'});
+const optical=(...args)=>({...n(...args),export:'shader'});
 export const MATERIALS={
  chrome:material('Polished chrome',{...base('#f0f1f5',.07,1)},[preset('Mirror'),preset('Satin',{roughness:.24})]),
  aluminium:material('Aluminium',{...base('#d8dde4',.22,1),anisotropy:n('Anisotropy',0,1,.01,.55),anisotropyRotation:n('Anisotropy direction',-3.14,3.14,.01,0,'rad')},[preset('Machined'),preset('Soft silver',{roughness:.38,anisotropy:.2})]),
@@ -17,8 +20,33 @@ export const MATERIALS={
  rubber:material('Rubber',{...base('#272a30',.85),specularIntensity:reflect(.35)},[preset('Graphite'),preset('Vermilion',{color:'#a22f21',roughness:.7})]),
  pearlescent:material('Pearlescent',{...base('#ede2ee',.27,.08),...film(.85,1.35,220,650),clearcoat:coat(1),clearcoatRoughness:n('Clearcoat roughness',0,1,.01,.12),specularIntensity:reflect(1)},[preset('Nacre'),preset('Lavender',{color:'#b6a6d9',filmMin:350,filmMax:800})]),
  emissive:material('Emissive',{...base('#20252a',.3),emissive:color('Emission colour','#4fe8ff'),emissiveIntensity:n('Emission intensity',0,12,.1,3)},[preset('Ice light'),preset('Hot coral',{emissive:'#ff4824',emissiveIntensity:4})]),
+ copper:material('Oxidised copper',{
+  color:baked(color('Copper colour','#eb945f')),patinaColor:baked(color('Patina colour','#49b59f')),
+  coverage:baked(n('Patina coverage',0,1,.01,.48)),
+  corrosionScale:baked({...n('Corrosion scale',1,16,1,4),type:'integer'}),
+  variation:baked(n('Corrosion variation',0,1,.01,.76)),seed,
+  roughness:n('Overall roughness',0,1,.01,.85),metalness:metal(.98),
+  copperRoughness:baked(n('Copper roughness',0,1,.01,.27)),
+  patinaRoughness:baked(n('Patina roughness',0,1,.01,.97)),
+  patinaMetalness:baked(n('Patina metalness',0,1,.01,.06)),
+ },[
+  preset('Verdigris'),
+  preset('Fire gilded',{color:'#ffb46b',patinaColor:'#602919',coverage:.27,corrosionScale:8,variation:.9,copperRoughness:.16,seed:472}),
+  preset('Tidal relic',{color:'#b67445',patinaColor:'#36b5b2',coverage:.71,corrosionScale:2,variation:1,patinaRoughness:.89,seed:79}),
+ ]),
+ holographic:material('Holographic',{
+  ...base('#f5fbff',.19,.72),specularIntensity:reflect(1),
+  dispersionStrength:optical('Colour dispersion',0,4,.01,1.4),
+  angle:optical('Grating angle',-3.14,3.14,.01,.62,'rad'),
+  intensity:optical('Hologram intensity',0,1,.01,.96),
+  saturation:optical('Colour saturation',0,1,.01,.98),
+  patternScale:optical('Pattern scale',0,8,.01,.8),
+ },[
+  preset('Prism foil'),
+  preset('Opal mist',{color:'#f6d5ff',roughness:.31,metalness:.29,dispersionStrength:.74,saturation:.61,angle:-.96,patternScale:.23}),
+  preset('Laser etch',{color:'#abd8ff',roughness:.11,metalness:.88,dispersionStrength:2.35,angle:1.4,patternScale:4.8}),
+ ]),
 };
-const seed={type:'integer',label:'Texture seed',min:0,max:4294967295,step:1,default:1,units:'',animatable:false,export:'baked-map'};
 const finish=(label,intensity,scale,directional,extra={})=>({label,version:1,params:{intensity:n('Finish intensity',0,1,.01,intensity),scale:n('UV repeat scale',.25,16,.25,scale),...(directional?{orientation:n('Finish orientation',-3.14,3.14,.01,0,'rad')}:{}),seed,...extra}});
 export const FINISHES={
  polished:{label:'Polished',version:1,params:{roughnessAdjustment:n('Roughness adjustment',-.4,.4,.01,0)}},

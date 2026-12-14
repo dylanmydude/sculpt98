@@ -11,7 +11,7 @@ export const presets={
 
 export function authored(document){
   const d=cloneConfiguration(document);
-  d.schemaVersion=d.runtimeVersion='1.3.0';
+  if(d.schemaVersion<'1.3.0')d.schemaVersion=d.runtimeVersion='1.3.0';
   return d;
 }
 

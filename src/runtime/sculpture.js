@@ -17,6 +17,7 @@ export function createSculpture(configuration){
   let frame=document,extent,deform;
   function referenceBounds(d){
     if(!d.sculpture.modifiers.some(m=>m.enabled)||!d.animation.tracks.some(t=>t.target.startsWith('/sculpture/generator/')))return;
+    if(extent&&!differs(d.sculpture.generator,document.sculpture.generator))return extent;
     const reference=generateGeometry(d.sculpture.generator);
     try{return baseBounds(reference);}finally{reference.forEach(p=>p.geometry.dispose());}
   }
@@ -50,7 +51,7 @@ export function createSculpture(configuration){
     get diagnostics(){return {geometryBuilds,triangles:parts.reduce((n,p)=>n+(p.geometry.index?.count??p.geometry.attributes.position.count)/3,0),vertices:parts.reduce((n,p)=>n+p.geometry.attributes.position.count,0),parts:parts.length,...appearance.diagnostics,disposed};},
     get bounds(){if(parts.length===1)return mesh.geometry.boundingSphere.clone();const box=new Box3();for(const {geometry:g} of parts){g.computeBoundingBox();box.union(g.boundingBox);}return box.getBoundingSphere(new Sphere());},
     capabilities(){return {geometry:geometryCapabilities(document.sculpture.generator),material:document.sculpture.material.type+'@1',lighting:document.lighting.type+'@1',code:'shared-runtime',gltf:appearanceCapabilities(document).gltf,animation:'absolute-time-v1',appearance:appearanceCapabilities(document)};},
-    update(candidate){
+    update(candidate,build=buildParts){
       assertLive();const next=cloneConfiguration(candidate);
       // Base bounds drive modifiers and camera fit even when the sampled shape matches.
       const changed=shapeChanged(next.sculpture,document.sculpture)||
@@ -58,7 +59,7 @@ export function createSculpture(configuration){
         differs(next.sculpture.morph?.generator,document.sculpture.morph?.generator);
       const bounds=referenceBounds(next);
       // Construct successfully before replacing/disposal of the previous valid mesh.
-      const replacement=changed?buildParts(next.sculpture):null;
+      const replacement=changed?build(next.sculpture):null;
       if(replacement){const old=parts;parts=replacement;installParts(parts);for(const p of old)p.geometry.dispose();geometryBuilds++;}
       deform=undefined;extent=bounds;document=frame=next;surface();applyTransform();return {geometry:changed};
     },

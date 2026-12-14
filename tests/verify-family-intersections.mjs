@@ -1,7 +1,7 @@
 // Preset-only triangle intersection evidence, excluding vertex neighbours; not a printability proof.
 import assert from 'node:assert/strict';
 import {Vector3,Ray} from 'three';
-import {GEOMETRIES} from '../src/geometry/descriptors.js';
+import {originalFamilies as GEOMETRIES} from '../src/geometry/descriptors.js';
 import {selectGeometry} from '../src/configuration/geometry.js';
 import {createDefaultConfiguration} from '../src/configuration/legacy.js';
 import {generateGeometry} from '../src/geometry/generate.js';
