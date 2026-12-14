@@ -1,7 +1,7 @@
 import {MATERIALS,FINISHES,ENVIRONMENTS,defaults} from '../appearance/descriptors.js';
 import {cloneConfiguration} from './schema.js';
 import {createDefaultConfiguration,applyLegacyPreset} from './legacy.js';
-export function promoteAppearance(document){const d=cloneConfiguration(document);d.schemaVersion=d.runtimeVersion='1.2.0';return d;}
+export function promoteAppearance(document){const d=cloneConfiguration(document);if(d.schemaVersion<'1.2.0')d.schemaVersion=d.runtimeVersion='1.2.0';return d;}
 export function selectMaterial(document,type,preset=0){const d=promoteAppearance(document);if(type==='legacy-film')d.sculpture.material=createDefaultConfiguration().sculpture.material;else{const item=MATERIALS[type],p=item?.presets[preset];if(!p)throw new Error('Unknown material preset');d.sculpture.material={type,version:1,params:{...defaults(item.params),...p.params}};}return cloneConfiguration(d);}
 export function selectFinish(document,type){const item=FINISHES[type];if(!item)throw new Error('Unknown finish');const d=promoteAppearance(document);d.sculpture.finish={type,version:1,params:defaults(item.params)};return cloneConfiguration(d);}
 export function selectEnvironment(document,type){const d=promoteAppearance(document);d.lighting=type==='legacy-studio'?createDefaultConfiguration().lighting:{type,version:1,params:defaults(ENVIRONMENTS[type]?.params??{})};return cloneConfiguration(d);}

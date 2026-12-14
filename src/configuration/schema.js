@@ -1,5 +1,6 @@
+import {validateClip} from '../animation/clip.js';
 import {gcd} from '../geometry/descriptors.js';
-import {configurationSchema,studioSchema,appearanceSchema,MAX_DOCUMENT_BYTES,MAX_DOCUMENT_DEPTH} from './definition.js';
+import {configurationSchema,studioSchema,appearanceSchema,animationSchema,MAX_DOCUMENT_BYTES,MAX_DOCUMENT_DEPTH} from './definition.js';
 
 export class ConfigurationError extends Error {
   constructor(issues){super(issues.map(({path,message})=>`${path||'/'}: ${message}`).join('\n'));this.name='ConfigurationError';this.issues=issues;}
@@ -38,6 +39,11 @@ function plainData(value,path='',depth=0,seen=new Set(),budget={nodes:0}){
 // The serialized public schema is generated from the same definition, avoiding drift.
 function inspect(value,schema,path,issues){
   const issue=message=>issues.push({path,message});
+  if(schema.anyOf){
+    const variant=schema.anyOf.find(item=>Array.isArray(value)?item.minItems===value.length:item.type===typeof value);
+    if(!variant){issue('Expected a number, XYZ or XYZW vector');return;}
+    inspect(value,variant,path,issues);return;
+  }
   if(schema.oneOf){
     const selected=schema.oneOf.find(option=>option.properties?.type?.const===value?.type);
     if(!selected){issue('Unknown capability type');return;}
@@ -70,8 +76,9 @@ function inspect(value,schema,path,issues){
 export function validateConfiguration(value){
   plainData(value);
   if(bytes(JSON.stringify(value))>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
-  const issues=[];inspect(value,value?.schemaVersion==='1.2.0'?appearanceSchema:value?.schemaVersion==='1.1.0'?studioSchema:configurationSchema,'',issues);
+  const issues=[];inspect(value,value?.schemaVersion==='1.3.0'?animationSchema:value?.schemaVersion==='1.2.0'?appearanceSchema:value?.schemaVersion==='1.1.0'?studioSchema:configurationSchema,'',issues);
   if(!issues.length){
+    if(value.schemaVersion==='1.3.0')validateClip(value,issues);
     const generator=value.sculpture.generator,mods=value.sculpture.modifiers,ids=new Set();
     if(generator.type==='torus-knot'&&gcd(generator.params.p,generator.params.q)!==1)issues.push({path:'/sculpture/generator/params/q',message:'P and Q must be coprime for one knot'});
     mods.forEach((m,i)=>{if(ids.has(m.id))issues.push({path:`/sculpture/modifiers/${i}/id`,message:'Modifier IDs must be unique'});ids.add(m.id);if(m.enabled&&m.type==='inflate'&&generator.type==='mobius')issues.push({path:`/sculpture/modifiers/${i}`,message:'Inflate is incompatible with a zero-thickness non-orientable Möbius strip; disable or remove it first'});});

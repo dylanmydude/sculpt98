@@ -16,7 +16,7 @@ import {defineSculptureElement} from '../src/runtime/element.js';
 const report={checks:[],metrics:{},browser:navigator.userAgent},output=document.getElementById('results'),fixtures=document.getElementById('fixtures');
 const assert=(x,m)=>{if(!x)throw new Error(m);},record=(name,details)=>{report.checks.push({name,pass:true,details});output.textContent=JSON.stringify(report,null,2);};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function save(name,result){const files={};for(const [path,value] of Object.entries(result.files)){const data=typeof value==='string'?new TextEncoder().encode(value):value;let text='';for(let i=0;i<data.length;i+=32768)text+=String.fromCharCode(...data.subarray(i,i+32768));files[path]=btoa(text);}const b=new Uint8Array(await result.blob.arrayBuffer());let text='';for(let i=0;i<b.length;i+=32768)text+=String.fromCharCode(...b.subarray(i,i+32768));files['package.zip']=btoa(text);const response=await fetch('http://127.0.0.1:3024/fixtures',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,files})});assert(response.ok,'Fixture save '+name);}
+import {save} from './save-fixture.js';
 function pixels(s){s.draw();const gl=s.renderer.getContext(),size=s.diagnostics.width*s.diagnostics.height*4,a=new Uint8Array(size);gl.finish();gl.readPixels(0,0,s.diagnostics.width,s.diagnostics.height,gl.RGBA,gl.UNSIGNED_BYTE,a);return a;}
 function delta(a,b){let sum=0,max=0;assert(a.length===b.length,'Pixel dimensions');for(let i=0;i<a.length;i++){const n=Math.abs(a[i]-b[i]);sum+=n;max=Math.max(max,n);}return {mean:sum/a.length,max};}
 try{

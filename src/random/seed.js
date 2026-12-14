@@ -16,12 +16,12 @@ const controls=new Map(Object.values(CONTROL_GROUPS).flat().map(row=>[row[0],row
 export function randomizeConfiguration(document,scope,seed=document.random.seed){
   if(!['geometry','modifiers','material','finish','lighting','appearance','complete'].includes(scope))throw new Error('Unknown randomisation scope.');
   const next=cloneConfiguration(document);next.random.seed=validateSeed(seed);
-  if(['material','finish','lighting'].includes(scope))next.schemaVersion=next.runtimeVersion='1.2.0';
+  if(next.schemaVersion<'1.2.0'&&['material','finish','lighting'].includes(scope))next.schemaVersion=next.runtimeVersion='1.2.0';
   const patch={};
   for(const [domain,keys] of [['geometry',GEOMETRY],['appearance',APPEARANCE]]){
     if(scope!==domain&&scope!=='complete')continue;
     if(domain==='geometry'&&next.sculpture.generator.type!=='ribbon')continue;
-    if(domain==='appearance'&&next.schemaVersion==='1.2.0')continue;
+    if(domain==='appearance'&&next.schemaVersion>='1.2.0')continue;
     for(const key of keys){const [,,min,max,step]=controls.get(key),sample=seedStream(seed,domain,key)();patch[key]=Number(Math.min(max,min+Math.floor(sample*(Math.floor((max-min)/step+1e-8)+1))*step).toFixed(6));}
     if(domain==='geometry'){const types=['aperture','petal','orbit'];next.sculpture.generator.params.variation=types[Math.floor(seedStream(seed,domain,'variation')()*types.length)];}
     else {const lo=Math.min(patch.filmMin,patch.filmMax),hi=Math.max(patch.filmMin,patch.filmMax);patch.filmMin=lo;patch.filmMax=hi;patch.baseTint='#'+Math.floor(seedStream(seed,domain,'baseTint')()*0x1000000).toString(16).padStart(6,'0');}
@@ -33,7 +33,7 @@ export function randomizeConfiguration(document,scope,seed=document.random.seed)
   }
   if(['modifiers','complete'].includes(scope))for(const m of next.sculpture.modifiers)m.params=sampleParams(MODIFIERS[m.type].params,'modifier:'+m.id,m.type+'@1:');
   patchLegacySettings(next,patch);
-  if(next.schemaVersion==='1.2.0'){
+  if(next.schemaVersion>='1.2.0'){
     const all=['appearance','complete'].includes(scope),m=next.sculpture.material,l=next.lighting;
     if(all||scope==='material'){
       if(m.type==='legacy-film'){for(const key of Object.keys(m.params)){if(key==='baseTint')m.params[key]='#'+Math.floor(seedStream(seed,'appearance',key)()*0x1000000).toString(16).padStart(6,'0');else{const [,,min,max,step]=controls.get(key);m.params[key]=Number(Math.min(max,min+Math.floor(seedStream(seed,'appearance',key)()*(Math.floor((max-min)/step+1e-8)+1))*step).toFixed(6));}}}

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {root,inspectProject,walk} from './project.mjs';
-import {configurationSchema,studioSchema,appearanceSchema} from '../src/configuration/definition.js';
+import {configurationSchema,studioSchema,appearanceSchema,animationSchema} from '../src/configuration/definition.js';
 
 const {prepareExports}=await import('./prepare-exports.mjs');
 await prepareExports();
@@ -15,7 +15,8 @@ const schema=JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1
 if(JSON.stringify(schema)!==JSON.stringify(configurationSchema))throw new Error('Published schema differs from executable schema definition');
 if(JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1.1.schema.json'),'utf8')))!==JSON.stringify(studioSchema))throw new Error('M3 schema drift');
 if(JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1.2.schema.json'),'utf8')))!==JSON.stringify(appearanceSchema))throw new Error('M4 schema drift');
-const {modules,assets}=inspectProject(root,{entries:['index.html','demo/index.html','tests/browser.html','tests/documents.html','tests/geometry.html','tests/gallery.html','demo/gallery.html','tests/appearance.html','tests/appearance-bake.html','tests/appearance-lifecycle.html','tests/appearance-surfaces.html','tests/exports.html','tests/export-image.html','tests/export-ui.html']});
+if(JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'schemas/configuration-v1.3.schema.json'),'utf8')))!==JSON.stringify(animationSchema))throw new Error('M6 schema drift');
+const {modules,assets}=inspectProject(root,{entries:['index.html','demo/index.html','tests/browser.html','tests/documents.html','tests/geometry.html','tests/gallery.html','demo/gallery.html','demo/animation.html','tests/appearance.html','tests/appearance-bake.html','tests/appearance-lifecycle.html','tests/appearance-surfaces.html','tests/exports.html','tests/export-image.html','tests/export-ui.html','tests/animation.html']});
 const standalone=inspectProject(root,{entries:['demo/index.html']});
 if([...standalone.modules].some(file=>file.includes(path.join('src','editor'))||file.endsWith('/captures.js')))throw new Error('Standalone demo depends on editor');
 for(const file of modules){

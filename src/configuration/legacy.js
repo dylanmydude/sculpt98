@@ -53,7 +53,7 @@ export function fromLegacySettings(settings={},{variation=settings.variation??'a
 export function applyLegacyPreset(document,kind,name){
   const presets=kind==='shape'?SHAPE_PRESETS:kind==='material'?MATERIAL_PRESETS:null;
   if(!presets||!Object.hasOwn(presets,name))throw new Error('Unknown legacy preset');
-  const draft=cloneConfiguration(document);if(kind==='material'&&draft.schemaVersion==='1.2.0'){const base=createDefaultConfiguration();draft.sculpture.material=base.sculpture.material;draft.sculpture.finish=base.sculpture.finish;draft.lighting=base.lighting;draft.background=base.background;draft.render.mode='lit';draft.render.exposure=1;}patchLegacySettings(draft,presets[name]);validateConfiguration(draft);return draft;
+  const draft=cloneConfiguration(document);if(kind==='material'&&draft.schemaVersion>='1.2.0'){const base=createDefaultConfiguration();draft.sculpture.material=base.sculpture.material;draft.sculpture.finish=base.sculpture.finish;draft.lighting=base.lighting;draft.background=base.background;draft.render.mode='lit';draft.render.exposure=1;}patchLegacySettings(draft,presets[name]);validateConfiguration(draft);return draft;
 }
 export function selectLegacyVariation(document,name){
   if(!Object.hasOwn(VARIATIONS,name))throw new Error('Unknown ribbon variation');

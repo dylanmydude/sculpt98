@@ -13,7 +13,8 @@ import {legacySettings} from '../configuration/legacy.js';
 export function createRenderSession({canvas,configuration,renderer:hostRenderer}){
   const hostState=hostRenderer?{toneMapping:hostRenderer.toneMapping,exposure:hostRenderer.toneMappingExposure,colorSpace:hostRenderer.outputColorSpace,autoReset:hostRenderer.info.autoReset,clear:hostRenderer.getClearColor(new THREE.Color()),alpha:hostRenderer.getClearAlpha()}:null;
   let document=cloneConfiguration(configuration),renderer,composer,studio,sculpture,bloom,disposed=false;
-  let width=1,height=1,dpr=1,requestedDpr=1,frames=0,pendingQuery=null,queryActive=false,gpuExt;
+  // Frame the base document, independent of the last sampled procedural frame.
+  let baseRadius,width=1,height=1,dpr=1,requestedDpr=1,frames=0,pendingQuery=null,queryActive=false,gpuExt;
   let cpuTotal=0,gpuTotal=0,gpuSamples=0,updateMs=0;
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera();
   const viewEuler=new THREE.Euler(),look=new THREE.Vector3(),direction=new THREE.Vector3();
@@ -23,7 +24,7 @@ export function createRenderSession({canvas,configuration,renderer:hostRenderer}
     camera.position.fromArray(c.position);camera.up.fromArray(c.up);look.fromArray(c.target);
     if(c.framing==='fit'){
       const transform=document.sculpture.transform;
-      const radius=sculpture.bounds.radius*Math.max(...transform.scale);
+      const radius=baseRadius*Math.max(...transform.scale);
       const distance=Math.max(8.8,radius*1.06/Math.sin(THREE.MathUtils.degToRad(c.fov/2)))/Math.min(1,camera.aspect);
       direction.copy(camera.position).sub(look).normalize();camera.position.copy(look).addScaledVector(direction,distance);
     }
@@ -53,7 +54,7 @@ export function createRenderSession({canvas,configuration,renderer:hostRenderer}
   try{
     renderer=hostRenderer??new THREE.WebGLRenderer({canvas,antialias:document.render.quality.antialias,alpha:true,premultipliedAlpha:false,powerPreference:'high-performance'});
     renderer.info.autoReset=false;
-    studio=createEnvironment(renderer,scene);sculpture=createSculpture(document);scene.add(sculpture.object);
+    studio=createEnvironment(renderer,scene);sculpture=createSculpture(document);scene.add(sculpture.object);baseRadius=sculpture.bounds.radius;
     const target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:Math.min(document.render.quality.samples,renderer.capabilities.maxSamples)});
     composer=new EffectComposer(renderer,target);composer.addPass(new RenderPass(scene,camera));
     bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.16,.55,1.1);composer.addPass(bloom);composer.addPass(new OutputPass());
@@ -65,9 +66,18 @@ export function createRenderSession({canvas,configuration,renderer:hostRenderer}
     dpr=Math.min(pixelRatio,q.maxDpr,Math.sqrt(q.maxPixels/(w*h)));
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);composer.setPixelRatio(dpr);composer.setSize(w,h);fitCamera();
   }
-  function draw({orientation,time,motion=true}={}){
+  function draw({orientation,offset,time,motion=true}={}){
     assertLive();
-    if(time!==undefined)sculpture.evaluate(time,{motion});
+    if(time!==undefined){
+      sculpture.evaluate(time,{motion});
+      if(document.animation.tracks.length){
+        studio.update({...document,lighting:sculpture.sampledLighting});
+        scene.backgroundRotation.copy(scene.environmentRotation);
+        scene.backgroundIntensity=scene.environmentIntensity;
+        renderer.toneMappingExposure=sculpture.sampledExposure;
+      }
+    }
+    if(offset)sculpture.object.quaternion.premultiply(offset);
     if(orientation)sculpture.object.quaternion.fromArray(orientation);
     const gl=renderer.getContext();
     if(pendingQuery&&gl.getQueryParameter(pendingQuery,gl.QUERY_RESULT_AVAILABLE)){
@@ -86,7 +96,7 @@ export function createRenderSession({canvas,configuration,renderer:hostRenderer}
       assertLive();const next=cloneConfiguration(candidate);
       if(next.render.quality.antialias!==document.render.quality.antialias||next.render.quality.samples!==document.render.quality.samples)throw new Error('Antialias/sample changes require a new render session');
       const start=performance.now();const qualityChanged=next.render.quality.maxDpr!==document.render.quality.maxDpr||next.render.quality.maxPixels!==document.render.quality.maxPixels;
-      const changed=sculpture.update(next);document=next;surface();if(qualityChanged)resize(width,height,requestedDpr);else fitCamera();updateMs=performance.now()-start;return changed;
+      const changed=sculpture.update(next);if(changed.geometry)baseRadius=sculpture.bounds.radius;document=next;surface();if(qualityChanged)resize(width,height,requestedDpr);else fitCamera();updateMs=performance.now()-start;return changed;
     },
     resize,draw,
     get diagnostics(){

@@ -73,3 +73,17 @@ appearanceSchema.properties.sculpture.properties.finish={oneOf:Object.entries(FI
 appearanceSchema.properties.lighting={oneOf:[configurationSchema.properties.lighting,...Object.entries(ENVIRONMENTS).map(([type,d])=>descriptor(type,fields(d.params)))]};
 appearanceSchema.properties.background={oneOf:[object({type:constant('solid'),color}),object({type:constant('gradient'),top:color,bottom:color}),object({type:constant('environment')}),object({type:constant('transparent')})]};
 appearanceSchema.properties.render.properties.mode={enum:['lit','clay','wireframe','normals']};
+
+// M6 is opt-in. Older documents retain their exact schema and runtime versions.
+export const animationSchema=JSON.parse(JSON.stringify(appearanceSchema));
+animationSchema.$id='urn:ribbon-sculpture:configuration:1.3.0:m6';
+animationSchema.title='Ribbon Sculpture v1.3 — Authored animation';
+animationSchema.description='Track bindings, ordered times, normalized rotations and compatible endpoints also require semantic validation.';
+const profile=animationSchema.properties;
+profile.schemaVersion=profile.runtimeVersion=constant('1.3.0');
+const identifier={type:'string',pattern:'^[a-zA-Z][a-zA-Z0-9_-]{0,63}$'};
+const key=object({time:number(0,600),value:{anyOf:[number(-1e6,1e6),vector(3),vector(4,number(-1,1))]}});
+const track=object({id:identifier,target:{type:'string',maxLength:128},modifierId:identifier,
+  interpolation:{enum:['step','linear','smooth','slerp']},keyframes:{type:'array',minItems:1,maxItems:2048,items:key}},['modifierId']);
+profile.animation=object({duration:number(.1,600),loop:{type:'boolean'},rate:number(.05,10),autoplay:{type:'boolean'},tracks:{type:'array',maxItems:64,items:track}});
+profile.sculpture.properties.morph=object({weight:number(0,1),generator:{oneOf:profile.sculpture.properties.generator.oneOf.filter(s=>['sphere','torus','rings'].includes(s.properties.type.const))}});

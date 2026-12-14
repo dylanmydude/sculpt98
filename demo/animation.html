@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon Sculpture — Motion studies</title>
+<link rel="stylesheet" href="../src/vendor/98.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<style>
+main.window{max-width:1080px}h1{color:white;font:700 13px Arial;margin:0}section{display:grid;grid-template-columns:210px 1fr;gap:10px}
+#list{display:flex;flex-direction:column;background:white;padding:3px;gap:1px}
+#list button{background:white;text-align:left;box-shadow:none;padding:6px 9px}
+#list button[aria-pressed=true]{color:white;background:#000080}
+#list small{display:block;margin-top:3px;font-size:10px;opacity:.84}
+#viewport{margin:0;height:clamp(360px,65vh,680px)}
+nav,.bar{display:flex;align-items:center;gap:8px;padding:5px 0}nav a{margin-left:auto}input[type=range]{flex:1}
+#label{font-weight:bold}output{font:12px monospace}footer{margin-top:6px}
+@media(max-width:690px){section{display:flex;flex-direction:column-reverse}#list{display:grid;grid-template-columns:1fr 1fr}nav{flex-wrap:wrap}#viewport{height:45vh;min-height:225px}}
+</style></head>
+<body><main class="window"><header class="title-bar"><h1>Ribbon Sculpture — Motion studies</h1></header>
+<div class="window-body">
+<nav><span id="label"></span><a href="index.html">Standalone runtime</a><a href="../index.html">Editor</a></nav>
+<section><div id="list" class="sunken-panel" aria-label="Animation studies"></div>
+<div><div id="viewport" class="ready"><canvas></canvas></div>
+<div class="bar"><button id="play">Play</button><button id="restart">Restart</button>
+<input id="time" type="range" min="0" step="any" aria-label="Clip time in seconds"><output id="stamp"></output></div></div></section>
+<footer class="status-bar"><span id="status" class="status-bar-field" role="status"></span><span class="status-bar-field">Drag to pause and rotate</span></footer>
+</div></main><script type="module" src="animation.js"></script></body></html>
