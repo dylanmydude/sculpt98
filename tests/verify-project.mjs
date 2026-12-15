@@ -10,6 +10,16 @@ try{
   write('src/main.js',"import './nested/child.js';\nconst load=()=>import( './nested/child.js' );\nconst data=new URL('../data.json',import.meta.url);");write('src/nested/child.js','export const x=1;');write('data.json','{}');
   for(const name of ['aperture','petal','orbit','comparison'])write(`assets/captures/${name}.png`);
   const check=()=>inspectProject(root,{entries:['index.html']});assert.equal(check().modules.size,2);
+  const html=check().html;
+  write('index.html',html+'<a href="https://example.org/" target="_blank" rel="noopener noreferrer">Repository</a>');
+  assert.equal(check().modules.size,2);
+  for(const tag of ['<script src="https://example.org/script.js"></script>',"<link rel='stylesheet' href='https://example.org/style.css'>",'<img src="https://example.org/icon.png">']){
+    write('index.html',html+tag);
+    assert.throws(check,/Non-local runtime asset/);
+  }
+  write('index.html',html+'<a href="./missing.html">Missing</a>');
+  assert.throws(check,/Missing asset/);
+  write('index.html',html);
   assert.deepEqual(importsOf("export {x} from './x.js';\nimport './y.js';\nimport( './z.js' );"),['./y.js','./x.js','./z.js']);
   for(const [name,broken]of [['src/nested/child.js',"import './missing.js';"],['src/unreachable.js',"import './missing.js';"],['style.css','body {background:url(./missing.png)}'],['style.css','@import "./missing.css";'],['data.json','{bad'],['src/nested/child.js','import(variable);'],['src/nested/child.js',"import '../../../../../outside.js';"]]){
     const file=path.join(root,name),previous=fs.existsSync(file)?fs.readFileSync(file):null;write(name,broken);assert.throws(check,undefined,name);if(previous)fs.writeFileSync(file,previous);else fs.unlinkSync(file);

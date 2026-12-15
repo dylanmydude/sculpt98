@@ -62,7 +62,13 @@ export function inspectProject(directory,{entries=['index.html','demo/index.html
     // Check every owned source module, including modules not yet reachable from an entry.
     if(entry==='index.html')for(const owned of walk(path.join(directory,'src')))if(/\.m?js$/.test(owned))visit(owned,map,file,visited);
     for(const match of html.matchAll(/<script type="module" src="([^"]+)"/g))visit(relative(match[1],file),map,file,visited);
-    for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g))asset(relative(match[1],file));
+    for(const [,tag,attributes] of html.matchAll(/<([a-z][\w-]*)\b([^>]*)>/gi)){
+      for(const [,name,,url] of attributes.matchAll(/\s(src|href)\s*=\s*(["'])(.*?)\2/gi)){
+        // HTTPS navigation is user-initiated. Every runtime resource must stay local.
+        if(tag.toLowerCase()==='a'&&name.toLowerCase()==='href'&&url.startsWith('https://'))continue;
+        asset(relative(url,file));
+      }
+    }
   }
   for(const name of ['aperture','petal','orbit','comparison'])asset(local(path.join(directory,'assets/captures',name+'.png')));
   return {html:pages.get('index.html'),pages,modules,assets};
