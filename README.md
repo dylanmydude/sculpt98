@@ -4,6 +4,8 @@
 
 <p align="center"><strong>Generate. Sculpt. Animate. Export.</strong></p>
 
+<p align="center"><a href="https://sculpt98.pages.dev/"><strong>Live demo · sculpt98.pages.dev</strong></a></p>
+
 Sculpt98 is a browser-based studio for procedural 3D sculpture. Fold a ribbon, carve a gyroid or build a chain of interlocking rings. Give it a surface, light it, then take the result into a website, a 3D tool or a video. The Windows 98 interface wraps a Three.js renderer. Your studies stay on your device.
 
 ![Sculpt98 editor showing the iridescent Aperture ribbon, sculpture library, seed controls and property inspector](assets/readme/studio.jpg)
