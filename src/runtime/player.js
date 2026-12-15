@@ -9,11 +9,12 @@ export function mountSculpture(canvas,configuration,{interactive=true,automatic=
   const win=canvas.ownerDocument.defaultView,page=canvas.ownerDocument,events=new win.AbortController(),reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
   const motion=createLegacyMotion(config),rotation=motion.rotation;
   const clock=createClock(),authored=()=>config.animation.tracks.length>0;
+  function label(){canvas.setAttribute('aria-label',config.metadata.name+(interactive?'. Drag or use arrow keys to rotate.':''));}
   function resetClip(){
+    label();
     clock.configure(config.animation,true,automatic&&!reduced.matches);
     motion.reset(authored()?[0,0,0,1]:config.sculpture.transform.quaternion);
   }
-  resetClip();
   const previous={tabIndex:canvas.tabIndex,label:canvas.getAttribute('aria-label'),touch:canvas.style.touchAction};
   const on=(target,type,fn,options={})=>target.addEventListener(type,fn,{...options,signal:events.signal});
   const enabled=()=>!authored()&&automatic&&config.interaction.motion&&!reduced.matches;
@@ -30,7 +31,7 @@ export function mountSculpture(canvas,configuration,{interactive=true,automatic=
   function resize(w=canvas.clientWidth,h=canvas.clientHeight,dpr=win.devicePixelRatio){if(!disposed){session.resize(Math.max(1,w),Math.max(1,h),dpr);request();}}
   function dispose(){if(disposed)return;disposed=true;clock.pause();events.abort();win.cancelAnimationFrame(frame);frame=0;observer?.disconnect();if(drag!==null&&canvas.hasPointerCapture(drag))canvas.releasePointerCapture(drag);drag=null;session?.dispose();canvas.tabIndex=previous.tabIndex;canvas.style.touchAction=previous.touch;if(previous.label===null)canvas.removeAttribute('aria-label');else canvas.setAttribute('aria-label',previous.label);}
   try{
-    session=createRenderSession({canvas,configuration:config,renderer});canvas.tabIndex=interactive?0:-1;canvas.setAttribute('aria-label',config.metadata.name+(interactive?'. Drag or use arrow keys to rotate.':''));if(interactive)canvas.style.touchAction='none';
+    session=createRenderSession({canvas,configuration:config,renderer});canvas.tabIndex=interactive?0:-1;resetClip();if(interactive)canvas.style.touchAction='none';
     on(canvas,'pointerdown',e=>{if(!interactive||e.button!==0||!e.isPrimary||drag!==null)return;e.preventDefault();canvas.focus({preventScroll:true});drag=e.pointerId;x=e.clientX;y=e.clientY;canvas.setPointerCapture(drag);dragStart=motion.orientation();clock.pause();rotation.start();request();});
     on(canvas,'pointermove',e=>{if(!interactive)return;if(drag===e.pointerId){rotation.drag(e.clientX-x,e.clientY-y);x=e.clientX;y=e.clientY;}else if(drag===null){if(authored())return;const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)/Math.max(1,r.width)*2-1;py=(e.clientY-r.top)/Math.max(1,r.height)*2-1;}request();});
     for(const type of ['pointerup','pointercancel','lostpointercapture'])on(canvas,type,e=>{if(e.pointerId===drag)finish(type==='pointercancel');});

@@ -2,6 +2,7 @@ import {cloneConfiguration,parseConfiguration,serializeConfiguration} from '../c
 import {createDefaultConfiguration} from '../configuration/legacy.js';
 import {MAX_DOCUMENT_BYTES} from '../configuration/definition.js';
 import {randomizeConfiguration,validateSeed} from '../random/seed.js';
+import {mountRandomiser} from './randomiser.js';
 import {createLocalStore,presetName,MAX_PRESETS,STORAGE_KEY,RECOVERY_KEY} from './storage.js';
 
 /** Local editor services. Nothing in this module is required by the sculpture runtime. */
@@ -27,7 +28,13 @@ export function mountDocuments(page,state,{listen,beforeAction=()=>{},restored=(
     $('preset-create').disabled=presets.length>=MAX_PRESETS;$('preset-duplicate').disabled||=presets.length>=MAX_PRESETS;
   }
   function selected(){const p=presets.find(p=>p.id===$('custom-presets').value);if(!p)throw new Error('Select a saved preset.');return p;}
-  function apply(document,label){beforeAction();state.commit();state.replace(document,label);restored();}
+  function apply(document,label){
+    beforeAction();state.commit();
+    const previous=state.document;
+    state.replace(document,label);
+    // Identical replays have no revision or history event to reset the clock.
+    restored({restart:label==='Randomise All'&&state.document===previous});
+  }
   function download(text,name,type='application/json'){
     const url=win.URL.createObjectURL(new win.Blob([text],{type}));urls.add(url);const anchor=page.createElement('a');anchor.href=url;anchor.download=name;page.body.append(anchor);anchor.click();anchor.remove();win.setTimeout(()=>{win.URL.revokeObjectURL(url);urls.delete(url);},1000);
   }
@@ -50,7 +57,7 @@ export function mountDocuments(page,state,{listen,beforeAction=()=>{},restored=(
     const target=event.target;if(target.isContentEditable||target.matches('textarea,input:not([type=range]):not([type=checkbox]):not([type=button])'))return;
     const key=event.key.toLowerCase();if(key!=='z'&&key!=='y')return;event.preventDefault();beforeAction();if(key==='y'||event.shiftKey)state.redo();else state.undo();restored();
   });
-  listen($('export-json'),'click',guard(()=>{beforeAction();state.commit();download(serializeConfiguration(state.document),'ribbon-sculpture.json');$('status').textContent='Configuration JSON download requested.';}));
+  listen($('export-json'),'click',guard(()=>{beforeAction();state.commit();download(serializeConfiguration(state.document),'sculpt98.json');$('status').textContent='Configuration JSON download requested.';}));
   listen($('import-json'),'click',guard(()=>{beforeAction();state.commit();closeMenus();$('configuration-file').click();}));
   listen($('configuration-file'),'change',async()=>{
     const file=$('configuration-file').files[0],generation=++importGeneration,revision=state.revision;if(!file)return;
@@ -65,6 +72,7 @@ export function mountDocuments(page,state,{listen,beforeAction=()=>{},restored=(
   listen($('preset-duplicate'),'click',guard(()=>createPreset(selected().document,$('preset-name').value),'preset-message'));
   listen($('preset-rename'),'click',guard(()=>{const p=selected(),name=presetName($('preset-name').value);presets=presets.map(item=>item===p?{...p,name,document:{...cloneConfiguration(p.document),metadata:{...p.document.metadata,name}}}:item);refreshPresets(p.id);schedule();$('preset-message').textContent='Preset renamed.';},'preset-message'));
   listen($('preset-delete'),'click',guard(()=>{const id=selected().id;confirm(`Delete “${selected().name}” from this browser’s preset library? This cannot be undone.`,()=>{presets=presets.filter(p=>p.id!==id);refreshPresets();schedule();$('preset-message').textContent='Preset deleted.';});},'preset-message'));
+  const unmountRandomiser=mountRandomiser(page,state,{listen,apply});
   listen($('random-dialog-open'),'click',guard(()=>{$('random-seed').value=state.document.random.seed;$('random-message').textContent='';open('random-dialog');}));
   function seed(){if($('random-seed').value.trim()==='')throw new Error('Enter a seed.');return validateSeed(Number($('random-seed').value));}
   listen($('seed-apply'),'click',guard(()=>{const value=seed();state.edit(d=>{d.random.seed=value;},'Set seed');$('random-message').textContent='Seed updated. Geometry and appearance are unchanged.';},'random-message'));
@@ -73,14 +81,14 @@ export function mountDocuments(page,state,{listen,beforeAction=()=>{},restored=(
   listen($('storage-reload'),'click',()=>confirm('Replace this tab’s work with the saved library and clear undo history?',()=>loadSaved()));
   listen($('storage-keep'),'click',()=>confirm('Replace the saved library with this tab’s document and presets?',()=>{store.keepLocal();schedule();flush();}));
   listen($('storage-retry'),'click',()=>{pending=true;flush();});
-  listen($('storage-recovery'),'click',guard(()=>{if(store.recovery===null)throw new Error('No original saved data is available.');download(store.recovery,'ribbon-sculpture-recovery.txt','text/plain');},'storage-message'));
-  listen($('factory-reset'),'click',()=>confirm('Remove this browser’s Ribbon Sculpture saves, recovery copy and custom presets, reset the sculpture, and clear undo history? Export JSON first if you need a copy. This cannot be undone.',()=>{beforeAction();if(persistence)store.factoryReset();presets=[];state.reset(createDefaultConfiguration());restored();refreshPresets();schedule();flush();$('status').textContent='Factory reset complete.';}));
+  listen($('storage-recovery'),'click',guard(()=>{if(store.recovery===null)throw new Error('No original saved data is available.');download(store.recovery,'sculpt98-recovery.txt','text/plain');},'storage-message'));
+  listen($('factory-reset'),'click',()=>confirm('Remove this browser’s Sculpt98 saves, recovery copy and custom presets, reset the sculpture, and clear undo history? Export JSON first if you need a copy. This cannot be undone.',()=>{beforeAction();if(persistence)store.factoryReset();presets=[];state.reset(createDefaultConfiguration());restored();refreshPresets();schedule();flush();$('status').textContent='Factory reset complete.';}));
   listen($('confirm-dialog'),'close',()=>{const action=confirmAction;confirmAction=null;if($('confirm-dialog').returnValue==='confirm')guard(action,'status')();});
   for(const button of page.querySelectorAll('[data-close-dialog]'))listen(button,'click',()=>button.closest('dialog').close('cancel'));
   for(const command of page.querySelectorAll('.menu-popup button:not([data-menu-action])'))listen(command,'click',closeMenus);
   listen(win,'storage',event=>{if(!persistence||![STORAGE_KEY,RECOVERY_KEY,null].includes(event.key)||!store.notice())return;win.clearTimeout(timer);message('Another tab changed local storage. Saving paused: File → Local storage → Reload saved or Keep local.');});
   history();
   return {flush,get presets(){return JSON.parse(JSON.stringify(presets));},get status(){return saveMessage;},
-    dispose(){if(disposed)return;if(state.inTransaction)state.cancel();flush();disposed=true;importGeneration++;win.clearTimeout(timer);unsubscribe();for(const url of urls)win.URL.revokeObjectURL(url);urls.clear();for(const dialog of page.querySelectorAll('dialog[open]'))dialog.close('cancel');confirmAction=null;},
+    dispose(){if(disposed)return;if(state.inTransaction)state.cancel();flush();disposed=true;importGeneration++;win.clearTimeout(timer);unsubscribe();unmountRandomiser();for(const url of urls)win.URL.revokeObjectURL(url);urls.clear();for(const dialog of page.querySelectorAll('dialog[open]'))dialog.close('cancel');confirmAction=null;},
   };
 }

@@ -17,5 +17,8 @@ const zip=await zipFiles(files),data=new DataView(await zip.arrayBuffer());asser
 const cancel=new AbortController();cancel.abort();await assert.rejects(zipFiles(files,{signal:cancel.signal}),{name:'AbortError'});
 const mid=new AbortController();await assert.rejects(zipFiles(files,{signal:mid.signal,progress:()=>mid.abort()}),{name:'AbortError'});
 const c=JSON.parse(await fs.readFile(new URL('../assets/export-runtime.json',import.meta.url),'utf8'));assert(c.runtime.includes('mountSculpture'));assert(c.react.includes('SculptureCanvas'));assert(!Object.keys(c.files).some(p=>p.includes('/editor/')||p.includes('/exports/')));assert(c.licenses['@react-three/fiber']);
-d.metadata.name='</script><script>alert(1)</script>';const html=singleHTML(createExportSnapshot(d),c);assert(!html.includes(d.metadata.name));assert(!/(?:src|href)=["']https?:/.test(html));assert(codePreview(createExportSnapshot(d,{target:'react'})).includes('SculptureCanvas'));
+d.metadata.name='</script><script>alert(1)</script>';const html=singleHTML(createExportSnapshot(d),c);
+assert(html.includes('<title>Sculpt98')&&html.includes('RibbonRuntime.mountSculpture'));
+assert.equal(JSON.parse(c.reactLock).name,'sculpt98-consumer');
+assert(!html.includes(d.metadata.name));assert(!/(?:src|href)=["']https?:/.test(html));assert(codePreview(createExportSnapshot(d,{target:'react'})).includes('SculptureCanvas'));
 console.log('PASS: export snapshots, strict/explicit fidelity, target/bounds checks, ZIP/manifest hashes, cancellation, source graph and HTML escaping.');

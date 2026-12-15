@@ -10,14 +10,14 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,
 .title-bar-text{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.1px}
 .title-suffix{font-weight:400;font-size:11px}
 .title-version{color:#e6e7ff;font:10px "Pixelated MS Sans Serif",Arial,sans-serif;letter-spacing:.4px;padding-right:5px}
-.app-icon{display:inline-block;width:16px;height:16px;border:2px solid #fff;background:linear-gradient(135deg,#ec83fa 0 28%,#3bd4e9 28% 52%,#332060 52% 78%,#c1a8ff 78%);box-shadow:1px 1px #000;image-rendering:pixelated}
+.app-icon,.wordmark{display:block;image-rendering:pixelated}
 .menu-bar{display:flex;align-items:center;gap:2px;min-height:30px;padding:2px 5px;border-bottom:1px solid #808080;position:relative;z-index:10}
 .menu{position:relative}
 .menu summary{padding:5px 10px;list-style:none;cursor:pointer;user-select:none}
 .menu summary::-webkit-details-marker{display:none}
 .menu[open]>summary,.menu summary:hover{background:#0a246a;color:#fff}
-.menu-popup{position:absolute;left:0;top:100%;min-width:174px;padding:3px;background:var(--surface);box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px gray,inset 2px 2px #dfdfdf,2px 2px 0 #5a5a5a}
-.menu-popup button,.menu-popup a{display:block;width:100%;min-width:0;height:23px;min-height:0;padding:3px 18px;border:0;background:transparent;box-shadow:none;text-align:left;text-decoration:none;color:#111;white-space:nowrap}
+.menu-popup{width:max-content;min-width:0;border:0;color:inherit;padding:3px;background:var(--surface);box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px gray,inset 2px 2px #dfdfdf,2px 2px 0 #5a5a5a}
+.menu-popup button,.menu-popup a{display:block;width:100%;min-width:0;height:auto;min-height:23px;padding:3px 18px;border:0;background:transparent;box-shadow:none;text-align:left;text-decoration:none;color:#111;white-space:normal;overflow-wrap:anywhere}
 .menu-popup button:hover,.menu-popup a:hover,.menu-popup button:focus-visible,.menu-popup a:focus-visible{background:#0a246a;color:#fff;outline:0}
 .menu-spacer{flex:1}
 .menu-caption{font:10px monospace;color:#555;letter-spacing:.8px;padding-right:8px}
@@ -108,7 +108,7 @@ button:disabled,input:disabled,select:disabled{cursor:default}
 .dialog-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:5px}
 .dialog-actions button{min-width:75px}
 #preset-message:empty,#random-message:empty{display:none}
-@media(max-width:600px){#save-status{flex:auto}.menu summary{padding:5px 8px}.menu-popup{min-width:165px}.menu-popup button{padding:3px 8px}}
+@media(max-width:600px){#save-status{flex:auto}.menu summary{padding:5px 8px}.menu-popup button{padding:3px 8px}}
 
 [hidden]{display:none!important}
 .mesh-select{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 8px}
@@ -150,3 +150,109 @@ button:disabled,input:disabled,select:disabled{cursor:default}
 #anim-marks{position:absolute;left:10px;right:10px;top:3px;pointer-events:none}
 #anim-marks i{position:absolute;background:#0a246a;width:6px;height:6px;transform:translateX(-3px) rotate(45deg)}
 @media(max-width:820px){.stage:has(#timeline[open]){height:auto;min-height:0}.stage:has(#timeline[open]) #viewport{flex:none;height:44svh;min-height:250px}.timeline-inner{max-height:none}}
+
+/* Export controls stay in the modal, with the command row always reachable. */
+.export-dialog{color:var(--ink);border:0}
+.export-dialog .title-bar button{min-width:20px;min-height:18px;padding:0}
+.export-dialog [hidden]{display:none!important}
+.export-dialog fieldset{min-width:0}
+.export-dialog p{overflow-wrap:anywhere}
+.export-dialog .video-grid{display:grid;grid-template-columns:104px minmax(0,1fr) 100px minmax(0,1fr);gap:7px 10px;align-items:center}
+.video-grid+.video-grid{margin-top:8px}
+.export-dialog .video-grid input[type=number],.video-grid select{height:24px;min-width:0;width:100%}
+#export-spin-row,#export-speed{grid-column:span 2}
+#export-speed:empty{display:none}
+#export-estimate{margin-bottom:0;font:12px/1.6 monospace;color:#001052}
+#export-video{display:block;max-width:100%;width:100%;max-height:34vh;background:#070810;scroll-margin-bottom:55px}
+#export-meter{width:100%;height:16px;accent-color:#000080}
+#export-progress{font-weight:bold}
+.export-dialog .export-body{scroll-padding-bottom:54px}
+@media(max-width:680px){
+ .export-dialog .video-grid{grid-template-columns:100px minmax(0,1fr)}
+ .export-dialog{width:calc(100vw - 10px);max-height:98dvh}
+ .export-dialog .export-body{max-height:calc(98dvh - 40px);padding:6px;scroll-padding-bottom:100px}
+ .export-actions{bottom:-6px;padding:5px 0}
+ .export-dialog fieldset{padding:7px}
+}
+@media(max-height:400px){.export-actions{position:static}}
+.menu-help{padding:5px 9px;text-decoration:none}
+.menu-help:hover,.menu-help:focus-visible{background:#0a246a;color:white}
+@media(max-width:420px){.menu-caption{display:none}.menu-help{padding:5px}}
+
+/* The picker and menus use layout-viewport coordinates, outside panel clipping. */
+.menu-popup,.colour-picker{position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain}
+.colour-picker{width:264px;border:0;padding:3px;color:var(--ink);background:var(--surface);font:inherit}
+.colour-picker::backdrop{background:transparent}
+.colour-picker .title-bar button{min-width:18px;min-height:18px;padding:0}
+.colour-picker .title-bar-text{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.colour-body{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+.colour-plane{position:relative;height:clamp(76px,18dvh,132px);touch-action:none;cursor:crosshair;overflow:hidden;box-shadow:var(--sunken);background-image:linear-gradient(transparent,#000),linear-gradient(to right,#fff,transparent)}
+.colour-plane i{position:absolute;width:10px;height:10px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px black,inset 0 0 0 1px black;border-radius:50%;pointer-events:none}
+.colour-hue{display:flex;gap:8px;align-items:center}
+.colour-hue input[type=range]{flex:1;min-width:0;margin:0;height:20px;background:linear-gradient(to right,red,#ff0,lime,cyan,blue,#f0f,red) center/100% 12px no-repeat}
+.colour-hue input::-webkit-slider-runnable-track{box-shadow:none;background:transparent}
+.colour-hue input::-moz-range-track{box-shadow:none;background:transparent}
+.colour-values{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:5px}
+.colour-values label{display:grid;min-width:0;gap:3px}
+.colour-values input{width:100%;min-width:0;height:23px;padding:3px 4px;font:12px monospace}
+.colour-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.colour-actions span{flex:1;min-width:32px;height:24px;box-shadow:var(--sunken)}
+.colour-actions button{min-width:52px;padding:0 6px}
+.dialog-body,.appearance-select{grid-template-columns:minmax(0,1fr)}
+.export-dialog select,.studio-dialog select{max-width:100%;min-width:0}
+@media(max-width:270px){
+ .colour-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .colour-values label:first-child{grid-column:1/-1}
+ .colour-actions span{flex-basis:100%}
+ .colour-actions button{min-width:0;flex:1}
+}
+
+/* Let supporting desktop browsers anchor single-select lists in the top layer.
+   Preserve platform pickers for touch devices and the presets list box. */
+@supports (appearance:base-select) and selector(select::picker(select)){
+ @media (pointer:fine){
+  select:not([size]),select:not([size])::picker(select){appearance:base-select}
+  select:not([size]){border-radius:0;align-items:center;white-space:nowrap;overflow:hidden}
+  select:not([size])::picker-icon,select:not([size]) option::checkmark{display:none}
+  select:not([size])::picker(select){
+   position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;
+   max-inline-size:calc(100dvw - 12px);max-block-size:min(45dvh,320px);
+   border:1px solid #000;border-radius:0;background:white;color:var(--ink);overflow:auto;
+  }
+  select:not([size]) option{padding:4px 6px;overflow-wrap:anywhere;white-space:normal}
+  select:not([size]) option:is(:focus,:hover,:checked){color:white;background:var(--blue)}
+  select:not([size]) option:disabled{background:white;color:#777}
+ }
+}
+
+/* Always-visible generation and seed replay. Only the optional locks fold away. */
+.random-tools{display:flex;align-items:center;flex:none;flex-wrap:wrap;gap:7px;padding:5px 10px;border-top:1px solid white;border-bottom:1px solid #808080;box-shadow:0 1px white}
+.random-tools button{min-width:0;padding:3px 9px;min-height:25px}
+#randomise-all{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:bold;padding:5px 12px}
+.dice{display:inline-grid;place-items:center;width:15px;height:15px;background:white;border:1px solid #111;box-shadow:1px 1px #555}
+.dice:after{content:"";width:3px;height:3px;background:var(--blue);box-shadow:-4px -4px var(--blue),4px 4px var(--blue),-4px 4px var(--blue),4px -4px var(--blue)}
+#studio-replay,#studio-locks{display:flex;align-items:center;gap:6px;margin:0}
+#studio-replay{padding-left:3px}
+#studio-seed{width:92px;min-width:0;height:24px;padding:3px 5px;font:12px monospace}
+#studio-seed[aria-invalid=true]{outline:1px solid maroon}
+#studio-locks{flex-wrap:wrap;gap:7px 13px;padding:3px 0 3px 12px;margin-left:4px;border-left:1px solid #808080;box-shadow:inset 1px 0 white}
+#studio-locks>span{display:inline-flex;align-items:center;min-height:21px}
+#studio-locks label{white-space:nowrap;cursor:pointer}
+#studio-locks input:disabled+label{cursor:help;color:#494949}
+#toggle-locks{display:none}
+@media(max-width:1020px){
+ #toggle-locks{display:block;margin-left:auto}
+ #toggle-locks[aria-expanded=false]+#studio-locks{display:none}
+ #toggle-locks[aria-expanded=true]{box-shadow:var(--sunken);background:#dfdfdf}
+ #studio-locks{width:100%;border:0;margin:0;box-shadow:none;padding:0}
+ #studio-locks strong{display:none}
+}
+@media(max-width:460px){
+ .random-tools{padding:5px 7px;gap:5px}
+ #studio-replay{order:1;flex:1 1 100%;padding:0}
+ #studio-replay input{flex:1}
+ #studio-replay button,#toggle-locks{min-width:72px}
+ #randomise-all{flex:1}
+ #studio-locks{order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+ #studio-locks>span{min-height:25px}
+}

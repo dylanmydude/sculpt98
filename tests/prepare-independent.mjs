@@ -24,7 +24,7 @@ await fs.writeFile(path.join(dest,'verification/animated.html'),`<!doctype html>
 const formats=['three','html','single-html','react','component'];
 await fs.writeFile(path.join(dest,'motion.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>M6 animated exports</title>
 <style>body{background:#008080;font:14px Arial;padding:12px}main{background:silver;border:3px outset white;max-width:1024px;margin:auto;padding:5px}h1{background:navy;color:white;font-size:16px;padding:6px;margin:0}iframe{display:block;width:100%;height:55vh;border:0}nav,p{padding:6px}a{color:navy}nav{line-height:2}</style>
-<main><h1>Ribbon Sculpture — Animated exports</h1>
+<main><h1>Sculpt98 — Animated exports</h1>
 <nav>${formats.map(f=>'<a href="m6-'+f+'/" target="example">'+f+'</a> &nbsp; <a download href="m6-'+f+'/package.zip">[ZIP]</a>').join(' &nbsp; | &nbsp; ')}</nav>
 <iframe title="Animated sculpture" name="example" src="m6-three/"></iframe>
 <p>Drag to pause and rotate. Select a format above to restart. Autoplay respects reduced motion.</p>
@@ -36,9 +36,48 @@ await fs.writeFile(path.join(dest,'verification/studio.html'),`<!doctype html><m
 <h1>Advanced surfaces</h1><pre id="results">Running…</pre><script type="module" src="studio.js"></script>`);
 await fs.writeFile(path.join(dest,'studio.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>M7 sculpture studies</title>
 <style>body{background:#008080;font:14px Arial;padding:12px}main{background:silver;border:3px outset white;max-width:1024px;margin:auto;padding:5px}h1{background:navy;color:white;font-size:16px;padding:6px;margin:0}iframe{display:block;width:100%;height:55vh;border:0}nav,p{padding:6px}a{color:navy}nav{line-height:2}</style>
-<main><h1>Ribbon Sculpture — Advanced surfaces</h1>
+<main><h1>Sculpt98 — Advanced surfaces</h1>
 <nav>${formats.map(f=>'<a href="m7-'+f+'/" target="example">'+f+'</a> &nbsp; <a download href="m7-'+f+'/package.zip">[ZIP]</a>').join(' &nbsp; | &nbsp; ')}</nav>
 <iframe title="Animated sculpture" name="example" src="m7-three/"></iframe>
 <p>Drag to pause and rotate. Select a format above to restart. Autoplay respects reduced motion.</p>
 <p>Approximate assets · No shader diffraction, studio lighting or animated shape keys. See fidelity.json in each ZIP.<br> ${['liquid','inflated','shell','gyroid','origami'].flatMap(k=>['glb','gltf'].map(ext=>'<a href="m7-'+k+'-'+ext+'/package.zip">'+k+' '+ext+'</a>')).join(' · ')}</p>
 <p><a href="verification/studio.html">Run code checks</a> · <a href="verification/viewer.html?advanced">Independent viewer</a> · <a href="m7-liquid-png-0/sculpture.png">0 s PNG</a> · <a href="m7-liquid-png-3/sculpture.png">3 s PNG</a></p></main></html>`);
+
+// Keep generated clips, posters, and this review-only page off the production host.
+const movies=[];
+for(const [key,name,description] of [
+ ['mercury','Mercury orbit','Liquid forms · Holographic · Twist'],
+ ['nautilus','Nautilus','Shell · Oxidised copper · Hammered'],
+ ['pleats','Pleated fan','Origami · Holographic · Animated fold']
+]){
+ const dir='m8-'+key;
+ let video;
+ try{video=JSON.parse(await fs.readFile(path.join(dest,dir,'fidelity.json'),'utf8')).video;}
+ catch(error){if(error.code==='ENOENT')continue;throw error;}
+ const {width,height}=video.settings;
+ const codec=video.container==='mp4'?'H.264':video.codec==='vp8'?'VP8':'VP9';
+ const type=video.container==='mp4'?'MP4':'WebM',url=dir+'/sculpture.'+video.container;
+ movies.push(`<article class="window">
+  <div class="title-bar"><div class="title-bar-text">${name}</div><span>${codec}</span></div>
+  <video controls playsinline muted loop preload="metadata" poster="${dir}/ref-0.png" src="${url}" aria-label="${name} video"></video>
+  <div class="details"><strong>${description}</strong>
+  <p>${width} × ${height} · ${video.fps} fps · ${video.duration} s · ${video.frames} frames</p>
+  <div class="actions"><a download="${key}.${video.container}" href="${url}">Save ${type} (${(video.bytes/1024**2).toFixed(1)} MiB)</a><a download="${key}.zip" href="${dir}/package.zip">Package</a><a href="${dir}/fidelity.json">Report</a></div></div>
+ </article>`);
+}
+if(movies.length){
+ await fs.cp(path.join(root,'src/vendor'),path.join(dest,'video-style'),{recursive:true});
+ await fs.writeFile(path.join(dest,'movies.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Video gallery — Sculpt98</title><link rel="stylesheet" href="video-style/98.css">
+ <style>body{background:#008080;color:#101010;margin:0;padding:14px}main{max-width:1330px;margin:auto}
+ .title-bar{padding:6px;align-items:center;color:white}.title-bar-text{font-size:13px}
+ header{margin-bottom:12px}h1.title-bar-text{margin:0}.details{padding:10px;font-size:12px}
+ section{display:grid;grid-template-columns:1.6fr 1fr 1.08fr;gap:12px}article{min-width:0}
+ video{width:100%;height:clamp(300px,52vh,570px);display:block;background:#070810;object-fit:contain}
+ .actions{display:flex;flex-wrap:wrap;gap:6px}.actions a{display:inline-block;padding:6px 9px;color:black;text-decoration:none;border:2px outset white;background:silver}
+ a:focus-visible{outline:2px dotted navy}p{line-height:1.45}footer{margin-top:12px;padding:8px}
+ @media(max-width:970px){section{grid-template-columns:1fr}video{height:auto;max-height:60vh}}</style></head>
+ <body><main><header class="window"><div class="title-bar"><h1 class="title-bar-text">Sculpt98 — Video gallery</h1><span>1.0.0 RC1</span></div>
+ <div class="details">Select Play to inspect each loop. Save a movie or choose Package for the video, editable configuration, checksums and export report.</div></header>
+ <section>${movies.join('')}</section><footer class="window"><div class="details">WebCodecs · Silent, opaque video · Frame-by-frame rendering · Preview playback depends on browser support.</div></footer></main></body></html>`);
+}

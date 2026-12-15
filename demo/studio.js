@@ -37,7 +37,7 @@ function route(){
  const old=index;index=exhibits.findIndex(e=>e.id===location.hash.slice(1));
  const item=exhibits[index];
  sheet.hidden=!!item;$('detail').hidden=!item;
- $('title').textContent='Ribbon Sculpture — '+(item?item.name:'Sculpture studies');
+ $('title').textContent='Sculpt98 — '+(item?item.name:'Sculpture studies');
  $('runtime').href='index.html'+(item?'#'+item.id:'');
  if(!item){
   player?.pause();cancelAnimationFrame(frame);

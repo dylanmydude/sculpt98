@@ -1,4 +1,5 @@
 import {Quaternion} from 'three';
+import {recipe} from '../random/sampling.js';
 import {presets,preset,authored,clearClip,makeTrack,retime,vertexClip} from '../animation/author.js';
 import {createClock,targets,read,ROTATION,WEIGHT,sample,seamless,vertexFamilies} from '../animation/clip.js';
 import {geometryCapabilities} from '../geometry/generate.js';
@@ -97,9 +98,10 @@ export function mountTimeline(page,state,{listen,requestDraw,reduced,beforeActio
     if(tab==='morph')note(implicit?'Field changes can alter topology. Animate transforms, modifiers, lighting or optics instead.':'Store the end shape, edit the base, then choose a morph. '+(vertexFamilies.includes(family)?'Vertex mode requires matching grids and no modifiers.':'Vertex mode supports spheres, tori and rings only.'));
   }
   function sync(d,previous,event){
-    const a=d.animation,reset=!previous||event?.kind==='reset'||['Load preset','Import','Animation preset','Vertex morph','Parameter morph'].includes(event?.label);
+    const generated=event?.label==='Randomise All'||(!previous&&d.metadata.presetSource===recipe);
+    const a=d.animation,reset=generated||!previous||event?.kind==='reset'||['Load preset','Import','Animation preset','Vertex morph','Parameter morph'].includes(event?.label);
     clock.configure(a,reset,!reduced.matches);
-    if(reset&&active())panel.open=true;
+    if(reset&&!generated&&active())panel.open=true;
     seamlessFlag=seamless(a);
     $('scrub').max=$('at').max=$('duration').value=a.duration;
     $('frame').max=Math.ceil(a.duration*30);

@@ -1,3 +1,5 @@
+import {mountMenu} from './popup.js';
+import {mountColourPicker} from './colour.js';
 import {meshJobs} from './mesh-jobs.js';
 import {mountTimeline} from './timeline.js';
 import {buildParts} from '../animation/morph.js';
@@ -180,7 +182,9 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
 
   function beginWheel(){if(!state.inTransaction)state.begin('Rotate');win.clearTimeout(wheelTimer);wheelTimer=win.setTimeout(()=>state.commit(),180);}
   function beforeDocumentAction(){if(capturing)throw new Error('Wait for the current capture to finish.');finishDrag();win.clearTimeout(wheelTimer);}
-  function restoreDocumentView(){if($('static').checked&&(state.document.schemaVersion>='1.2.0'||state.document.sculpture.generator.type!=='ribbon'||state.document.sculpture.modifiers.some(m=>m.enabled))&&!graphicsLost){$('static').checked=false;staticMode();}motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;scrollProgress=0;$('shapePreset').value='custom';$('materialPreset').value='custom';updateLabels();syncSelection();showProgress();requestDraw();}
+  function restoreDocumentView({restart=false}={}){
+    if(restart)timeline.clock.configure(state.document.animation,true,!reduced.matches);
+    if($('static').checked&&(state.document.schemaVersion>='1.2.0'||state.document.sculpture.generator.type!=='ribbon'||state.document.sculpture.modifiers.some(m=>m.enabled))&&!graphicsLost){$('static').checked=false;staticMode();}motion.reset(state.document.sculpture.transform.quaternion);pointerX=pointerY=0;scrollProgress=0;$('shapePreset').value='custom';$('materialPreset').value='custom';updateLabels();syncSelection();showProgress();requestDraw();}
   function bindCanvas(){
     canvasEvents?.abort();canvasEvents=new win.AbortController();
     const on=(event,fn)=>canvas.addEventListener(event,fn,{signal:canvasEvents.signal});
@@ -189,7 +193,9 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     on('pointerleave',()=>{if(dragPointer===null){pointerX=pointerY=0;requestDraw();}});
     on('keydown',e=>{if(e.key==='Escape'&&dragPointer!==null){e.preventDefault();finishDrag(true);return;}const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!delta||$('static').checked||dragPointer!==null)return;e.preventDefault();if(!state.inTransaction)state.begin('Rotate');beginRotation();rotation.drag(...delta);rotation.end();pointerX=pointerY=0;commitOrientation();requestDraw();});
     on('keyup',()=>state.commit());on('blur',()=>state.commit());
-    on('webglcontextlost',e=>{e.preventDefault();graphicsLost=true;$('static').checked=true;$('static').disabled=true;$('capture').disabled=true;$('motion').disabled=true;staticMode();$('status').textContent='Graphics context unavailable. Showing the saved sculpture.';});
+    on('webglcontextlost',e=>{e.preventDefault();graphicsLost=true;
+      for(const input of page.querySelectorAll('.random-tools input,.random-tools button'))input.disabled=true;
+      $('static').checked=true;$('static').disabled=true;$('capture').disabled=true;$('motion').disabled=true;staticMode();$('status').textContent=$('poster').hasAttribute('src')?'Graphics context unavailable. Showing the saved sculpture.':'Graphics context unavailable. No saved preview for this sculpture. Reload to try again.';});
   }
   function prepareSession(next,previous){
     if(next.sculpture.morph&&JSON.stringify([next.sculpture.generator,next.sculpture.morph])!==JSON.stringify([previous.sculpture.generator,previous.sculpture.morph])){
@@ -241,10 +247,8 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     });
     listen($('variation'),'change',()=>setVariation($('variation').value));
     for(const button of page.querySelectorAll('[data-shape]'))listen(button,'click',()=>{setVariation(button.dataset.shape);$('viewport-panel').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});});
-    for(const menu of page.querySelectorAll('.menu')){
-      listen(menu,'toggle',()=>{if(menu.open)for(const other of page.querySelectorAll('.menu'))if(other!==menu)other.open=false;});
-      listen(menu,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});
-    }
+    const picker=mountColourPicker(page,state,{listen,signal:events.signal,beforeAction:beforeDocumentAction,restore:restoreDocumentView});
+    for(const menu of page.querySelectorAll('.menu'))mountMenu(page,menu,listen,events.signal);
     for(const command of page.querySelectorAll('[data-menu-action]'))listen(command,'click',()=>{const target=$(command.dataset.menuAction);if(!target.disabled)target.click();const menu=command.closest('.menu');menu.open=false;menu.querySelector('summary').focus();syncMenus();});
     for(const link of page.querySelectorAll('.menu-popup a'))listen(link,'click',()=>{link.closest('.menu').open=false;page.querySelector(link.getAttribute('href'))?.focus({preventScroll:true});});
     listen(page,'click',event=>{if(!event.target.closest('.menu'))for(const menu of page.querySelectorAll('.menu'))menu.open=false;});
@@ -260,9 +264,10 @@ export function mountEditor(page,{reducedMotion,isHidden,requestFrame,cancelFram
     });
     exportsUI=mountExports(page,{listen,getTime:()=>timeline.clock.time,getConfiguration:()=>{beforeDocumentAction();state.commit();timeline.pause();applyPending();const snapshot=cloneConfiguration(state.document);if(!timeline.active())snapshot.sculpture.transform.quaternion=rotation.current.toArray();snapshot.camera.position=session.camera.position.toArray();snapshot.camera.framing='fixed';return snapshot;}});
     bindCanvas();listen(viewport,'wheel',wheelViewport,{passive:false});
-    listen(win,'pointerup',()=>state.commit());
-    listen(win,'blur',()=>{finishDrag();state.commit();});listen(win,'scroll',updateScroll,{passive:true});
-    listen(page,'visibilitychange',()=>{finishDrag();state.commit();documents.flush();caf(frame);frame=0;lastTime=0;timeline.clock.suspend();if(!hidden())requestDraw();});
+    // Keep all preview gestures in one colour transaction until the picker closes.
+    listen(win,'pointerup',()=>{if(!picker.open)state.commit();});
+    listen(win,'blur',()=>{finishDrag();if(!picker.open)state.commit();});listen(win,'scroll',()=>{if(!picker.open)updateScroll();},{passive:true});
+    listen(page,'visibilitychange',()=>{finishDrag();if(!picker.open)state.commit();documents.flush();caf(frame);frame=0;lastTime=0;timeline.clock.suspend();if(!hidden())requestDraw();});
     listen(reduced,'change',onReduced);listen(win,'pagehide',dispose,{once:true});
     onReduced();updateLabels();syncSelection();resize();
   }catch(error){

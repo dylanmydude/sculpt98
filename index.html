@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ribbon Sculpture — Studio</title>
+<title>Sculpt98 — Generate. Sculpt. Animate. Export.</title>
+<meta name="application-name" content="Sculpt98">
+<meta name="description" content="Sculpt98 is a local procedural 3D studio. Generate. Sculpt. Animate. Export. Create interactive code, 3D models, stills and video in your browser.">
+<meta name="theme-color" content="#008080">
+<link rel="icon" type="image/svg+xml" href="assets/sculpture.svg">
 <meta name="capture-mode" content="server">
 <link rel="stylesheet" href="src/vendor/98.css">
 <link rel="stylesheet" href="src/style.css">
@@ -11,16 +15,30 @@
 <body>
 <main class="window app-window" id="top">
   <header class="title-bar">
-    <div class="title-bar-text"><span class="app-icon" aria-hidden="true"></span> Ribbon Sculpture <span class="title-suffix">— 3D Material Studio</span></div>
-    <span class="title-version">FORM STUDY 004 · THREE.JS R187</span>
+    <div class="title-bar-text"><img class="app-icon" src="assets/sculpture.svg" alt="" width="20" height="20"><img class="wordmark" src="assets/wordmark.svg" alt="Sculpt98" width="110" height="24"><span class="title-suffix">Generate. Sculpt. Animate. Export.</span></div>
+    <span class="title-version">1.0.0 RC1 · THREE.JS R187</span>
   </header>
   <nav class="menu-bar" aria-label="Application menu">
     <details class="menu"><summary>File</summary><div class="menu-popup"><button type="button" id="import-json">Open configuration...</button><button type="button" id="export-json">Save configuration as...</button><button type="button" id="export-open">Export sculpture...</button><hr><button type="button" id="preset-manager">Custom presets...</button><button type="button" data-menu-action="capture">Save three views...</button><hr><button type="button" id="storage-manager">Local storage...</button><button type="button" id="factory-reset">Factory reset...</button></div></details>
     <details class="menu"><summary>Edit</summary><div class="menu-popup"><button type="button" id="undo" disabled>Undo · Ctrl+Z</button><button type="button" id="redo" disabled>Redo · Ctrl+Shift+Z</button><hr><button type="button" id="random-dialog-open">Seeded randomisation...</button></div></details>
     <details class="menu"><summary>View</summary><div class="menu-popup"><button type="button" data-menu-action="turntable">Inspect 360°</button><button type="button" data-menu-action="static">Toggle static preview</button><button type="button" data-menu-action="motion">Toggle motion</button></div></details>
     <details class="menu"><summary>Window</summary><div class="menu-popup"><a href="#library">Sculptures</a><a href="#viewport-panel">Viewport</a><a href="#properties">Properties</a></div></details>
-    <span class="menu-spacer"></span><span class="menu-caption">RIBBON.EXE</span>
+    <a class="menu-help" href="demo/help.html" target="_blank" rel="noopener" aria-label="Help and export instructions (new tab)">Help</a>
+    <span class="menu-spacer"></span><span class="menu-caption">SCULPT98.EXE</span>
   </nav>
+  <section class="random-tools" aria-label="Global randomisation">
+    <button id="randomise-all" type="button" title="Create a new sculpture with a fresh seed"><span class="dice" aria-hidden="true"></span>Randomise All</button>
+    <form id="studio-replay">
+      <label for="studio-seed">Seed</label>
+      <input type="text" inputmode="numeric" id="studio-seed" autocomplete="off" spellcheck="false" aria-describedby="replay-hint">
+      <button type="submit" title="Recreate this seed with the current locks">Replay</button>
+      <span id="replay-hint" hidden>Enter 0 to 4294967295. Replay uses the locked values. Clear locks to recreate a full randomisation.</span>
+    </form>
+    <button type="button" id="toggle-locks" aria-controls="studio-locks" aria-expanded="false">Locks (0)</button>
+    <div id="studio-locks" role="group" aria-label="Keep these settings when randomising">
+      <strong>Lock</strong>
+    </div>
+  </section>
   <div class="workspace playground">
     <aside class="library panel" id="library" tabindex="-1" aria-label="Sculpture library">
       <div class="panel-title">Sculpture library <span id="library-position">01 / 03</span></div>
@@ -53,7 +71,7 @@
       <div class="panel-foot">16 GEOMETRY FAMILIES</div>
     </aside>
 
-    <section class="stage panel" id="viewport-panel" tabindex="-1" aria-label="Interactive ribbon sculpture">
+    <section class="stage panel" id="viewport-panel" tabindex="-1" aria-label="Interactive sculpture viewport">
       <div class="panel-title stage-top"><span><span class="view-icon" aria-hidden="true"></span> Perspective / <span id="sculpture-name">01 / Aperture</span></span><span id="mode-label">LIVE 3D</span></div>
       <div id="viewport"><img id="poster" src="assets/captures/aperture.png" alt="An original lavender and cyan folded ribbon sculpture with an open centre."><canvas id="scene" tabindex="0" aria-label="Ribbon sculpture. Drag to rotate, or use arrow keys when focused." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas></div>
       <div class="stage-bottom"><span id="gesture">Drag to rotate · Scroll to turn</span><span>TURN <span id="progress">0%</span></span></div>

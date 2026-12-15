@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="440" height="96" viewBox="0 0 55 12" shape-rendering="crispEdges">
+  <title>Sculpt98</title>
+  <defs>
+    <path id="sculpt" d="M2 1h5v1H3v2h3v1h1v2H6v1H1V7h4V5H2V4H1V2h1z M9 3h4v1h-3v3h3v1H9V7H8V4h1z M14 3h2v4h2V3h2v5h-5V7h-1z M21 1h2v7h-2z M24 3h5v1h1v3h-1v1h-3v2h-2z M26 4v3h2V4z M32 1h2v2h2v1h-2v3h2v1h-3V7h-1V4h-1V3h1z"/>
+    <path id="numbers" fill-rule="evenodd" d="M39 1h5v1h1v5h-1v1h-5V7h4V5h-4V4h-1V2h1z M40 2v2h3V2z M47 1h5v1h1v2h-1v1h1v2h-1v1h-5V7h-1V5h1V4h-1V2h1z M48 2v2h3V2z M48 5v2h3V5z"/>
+  </defs>
+  <g stroke="#10134b" stroke-width="1.5" fill="#10134b">
+    <use xlink:href="#sculpt"/><use xlink:href="#numbers"/>
+    <use xlink:href="#sculpt" x="1" y="1"/><use xlink:href="#numbers" x="1" y="1"/>
+  </g>
+  <use xlink:href="#sculpt" fill="#548dec" y="1"/>
+  <use xlink:href="#numbers" fill="#e566ad" y="1"/>
+  <use xlink:href="#sculpt" fill="#fff"/>
+  <use xlink:href="#numbers" fill="#ffed80"/>
+</svg>

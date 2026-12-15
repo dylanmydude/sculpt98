@@ -11,7 +11,7 @@ export function createCaptureStore(document=globalThis.document){
       if(download){
         if(urls.has(name))URL.revokeObjectURL(urls.get(name));
         const address=URL.createObjectURL(blob);urls.set(name,address);
-        const link=document.createElement('a');link.href=address;link.download=`ribbon-${name}.png`;
+        const link=document.createElement('a');link.href=address;link.download=`sculpt98-${name}.png`;
         document.body.append(link);link.click();link.remove();
       }else{
         const response=await fetch(new URL(`capture?name=${name}`,document.baseURI),{method:'POST',headers:{'Content-Type':'image/png'},body:blob});

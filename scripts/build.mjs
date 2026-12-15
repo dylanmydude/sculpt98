@@ -7,7 +7,12 @@ await prepareExports();
 const {pages,modules}=inspectProject(root);
 await fs.rm(dist,{recursive:true,force:true});
 await fs.mkdir(dist,{recursive:true});
-for(const folder of ['src','assets','demo','schemas'])await fs.cp(path.join(root,folder),path.join(dist,folder),{recursive:true});
+for(const folder of ['src','demo','schemas'])await fs.cp(path.join(root,folder),path.join(dist,folder),{recursive:true});
+// Ship only runtime assets. README images and local captures stay out of the static site.
+for(const file of [
+  'sculpture.svg','wordmark.svg','export-runtime.json','mesh-worker.js','video-muxer.js','mediabunny-license.txt',
+  'captures/aperture.png','captures/petal.png','captures/orbit.png','captures/comparison.png',
+])await fs.cp(path.join(root,'assets',file),path.join(dist,'assets',file));
 for(const file of modules){
   const relative=path.relative(root,file);
   if(!relative.startsWith('node_modules/three/'))continue;

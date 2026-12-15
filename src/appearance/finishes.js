@@ -7,6 +7,19 @@ export function finishPixels(type,seed=1,{density=24,length=.35}={}){
  const size=FINISH_TEXTURE_SIZE,heights=new Float32Array(size*size),normal=new Uint8Array(size*size*4),roughness=new Uint8Array(size*size*4);
  const random=(x,y,k=0)=>(lattice(x,y,k,seed)+1)/2;
  const cells=7;
+ // The scratch profile separates into X and Y terms. Preserve double precision
+ // and the original accumulation order, evaluating each axis once per texel row.
+ const profiles=[];
+ if(type==='scratched')for(let k=0;k<density;k++){
+  const x=new Float64Array(size),y=new Float64Array(size);
+  const cx=random(k,0),cy=random(k,1);
+  for(let i=0;i<size;i++){
+   const u=(i+.5)/size,dx=Math.abs(fract(u-cx+.5)-.5),dy=Math.abs(fract(u-cy+.5)-.5);
+   x[i]=.35*Math.exp(-dx*dx/.000025);
+   y[i]=Math.max(0,1-dy/(length/2));
+  }
+  profiles.push({x,y});
+ }
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const u=(x+.5)/size,v=(y+.5)/size;let h=0;
   if(type==='brushed'){h=.5+.2*Math.sin(u*2*Math.PI*47+random(0,0)*6)+.13*Math.sin(u*2*Math.PI*83)+.06*Math.sin((u*97+v*2)*Math.PI*2);}
@@ -16,7 +29,7 @@ export function finishPixels(type,seed=1,{density=24,length=.35}={}){
    h=.5-.35*Math.cos(Math.min(1,distance)*Math.PI);
   }else if(type==='scratched'){
    h=.6;
-   for(let k=0;k<density;k++){const dx=Math.abs(fract(u-random(k,0)+.5)-.5),dy=Math.abs(fract(v-random(k,1)+.5)-.5);h-=.35*Math.exp(-dx*dx/0.000025)*Math.max(0,1-dy/(length/2));}
+   for(const line of profiles)h-=line.x[x]*line.y[y];
   }else if(type==='sandblasted')h=.5+.3*lattice(x,y,0,seed);
   else if(type==='ribbed')h=.5+.4*Math.cos(u*Math.PI*2*8+random(0,0)*Math.PI*2);
   else throw new Error('Unknown mapped finish');

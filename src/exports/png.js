@@ -18,8 +18,10 @@ export async function exportPNG(snapshot,context={}){
   // Copy in the same task: the runtime deliberately does not preserve its drawing buffer.
   const image=document.createElement('canvas');image.width=o.width;image.height=o.height;image.getContext('2d').drawImage(canvas,0,0);
   const blob=await new Promise((resolve,reject)=>image.toBlob(v=>v?resolve(v):reject(new Error('PNG encoder returned no data')),'image/png'));
+  // Retire both canvases and the GPU allocation before hashing and zipping a large image.
+  image.width=image.height=1;session.dispose();session=null;canvas.width=canvas.height=1;
   await checkpoint(context,'Preparing image preview');report.image={width:o.width,height:o.height,bytes:blob.size,alpha:config.background.type==='transparent',framing:config.camera.framing};
-  const result=await finishPackage({'sculpture.png':new Uint8Array(await blob.arrayBuffer()),'configuration.json':configurationText(snapshot),'README.txt':'Current-view PNG. Read fidelity.json for transparent bloom-free and raster-glass limits. A companion configuration records the camera and appearance.\n'},report,{three:'0.187.0'},context);
+  const result=await finishPackage({'sculpture.png':new Uint8Array(await blob.arrayBuffer()),'configuration.json':configurationText(snapshot),'README.txt':'Sculpt98 PNG of the current view. Read fidelity.json for transparent bloom-free and raster-glass limits. A companion configuration records the camera and appearance.\n'},report,{three:'0.187.0'},context);
   return {...result,image:blob};
  }finally{session?.dispose();canvas.width=canvas.height=1;}
 }

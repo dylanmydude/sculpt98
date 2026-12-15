@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help — Sculpt98</title>
+<link rel="icon" type="image/svg+xml" href="../assets/sculpture.svg">
+<link rel="icon" href="../assets/sculpture.svg">
+<link rel="stylesheet" href="../src/vendor/98.css">
+<style>
+body{background:#008080;margin:10px;color:#111}
+main{max-width:740px;margin:auto}
+article{margin:6px;background:white;padding:8px 16px;font:14px/1.5 Arial,sans-serif}
+h1,h2{font:bold 16px Arial,sans-serif;color:#000080;margin:16px 0 4px}
+h1{font-size:22px}p{margin:4px 0 10px}a{color:#000080}
+</style>
+</head>
+<body><main class="window">
+<div class="title-bar"><div class="title-bar-text">Sculpt98 Help</div><span>1.0.0 RC1</span></div>
+<article class="sunken-panel">
+<h1>Sculpt98</h1>
+<p><strong>Generate. Sculpt. Animate. Export.</strong></p>
+<p>Start with a built-in study or open your own file. Sculpt98 can open existing Ribbon Sculpture documents. Presets and autosaves are available on the same browser profile and origin.</p>
+<h2>Make a sculpture</h2>
+<p>Choose a family and a preset on the left. Drag the sculpture to turn it, or focus the viewport and press the arrow keys. The right panel scrolls independently. Start with Preview mesh quality on slower devices.</p>
+<p>Use Edit to undo or redo. Local saves belong to this browser and site. Use <b>File → Save configuration as</b> for a portable JSON backup. Open it again with <b>File → Open configuration</b>. Keep a backup before resetting or clearing site storage.</p>
+<h2>Randomise a sculpture</h2>
+<p>Choose <b>Randomise All</b> for a new shape, surface, lighting, camera and motion. Undo restores the previous sculpture in one step. To repeat an unlocked result, clear all locks, enter its seed and press <b>Replay</b> or Enter. Try 265 for a titanium knot. Seeds run from 0 through 4294967295.</p>
+<p>Check a lock to keep that setting. On small screens, expand <b>Locks</b>. Animation also keeps settings required by its tracks. Replay uses those current values. Locks clear on reload, so keep a preset or save the complete JSON for edited or locked results. Use <b>Edit → Seeded randomisation</b> for the original scoped commands.</p>
+<h2>Animate</h2>
+<p>Expand Animation below the viewport. Apply a preset and use the time slider to inspect the result. Some shapes can change topology, so only compatible tracks and morphs are offered. Reduced motion suppresses automatic playback. <a href="studio.html">Explore the fifteen studies</a>.</p>
+<h2>Export a movie</h2>
+<p>Open <b>File → Export sculpture → Animated video</b>. Choose a supported codec, aspect, resolution, frame rate and bitrate. A larger bitrate usually preserves more surface detail. Select an opaque background first. For an unkeyed study, check Rotate for video to add a turntable.</p>
+<p>Set start and end in clip seconds. Video length defaults to the selected range at the authored speed. Changing length retimes that range. The end is excluded so matching endpoints can loop. Check the seam in the preview. A step or an abrupt change of speed can still be visible.</p>
+<p>Choose <b>Prepare export</b>. Keep this tab open, or use Cancel job to discard it. Save the movie alone or download the ZIP for the editable configuration and report. Movies are silent and opaque. Encoder availability varies by device. Try 720p, a shorter range or a different codec if a job fails.</p>
+<h2>Choose a portable format</h2>
+<p><b>Code and interactive HTML</b> preserve the shared renderer. Extract the ZIP and serve its folder over local HTTP or HTTPS. React Three Fiber is for consuming projects. The single HTML option contains inline scripts and requires a compatible browser policy.</p>
+<p><b>GLB and glTF</b> bake the mesh. Review each loss before accepting approximations. Studio lighting, diffraction and some animation tracks require code or video. Check normals, seams and shading in your destination viewer.</p>
+<p><b>PNG</b> captures one frame up to 4096 pixels per side, subject to memory and GPU limits. Transparent output suspends bloom. Glass cannot refract a future page background.</p>
+<p>WebGL 2 is required for live rendering. Use a secure origin for video, clipboard and packaged downloads. All processing stays on the device.</p>
+<p><a href="../THREE-LICENSE.txt">Three.js</a> · <a href="../src/vendor/LICENSE-98CSS.txt">98.css</a> · <a href="../src/vendor/LICENSE-font-regular.txt">Regular font</a> · <a href="../src/vendor/LICENSE-font-bold.txt">Bold font</a> · <a href="../assets/mediabunny-license.txt">Mediabunny licence and source</a></p>
+</article></main></body></html>

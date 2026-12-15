@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Sculpt98</title>
+  <path fill="#10134b" d="M0 0h16v16H0z"/>
+  <path fill="#6246ca" d="M4 3h7v2H6v1H5v1H4v1H2V5h1V4h1zM3 12h7v-1h1v-1h3v2h-1v1h-1v1h-2v1H3z"/>
+  <path fill="#5be7ff" d="M4 1h7v2H6v1H5v1H4v2H1V4h1V3h1V2h1z"/>
+  <path fill="#fff" d="M4 1h6v1H4zM3 2h1v1H3zM2 3h1v1H2z"/>
+  <path fill="#aa83ff" d="M1 5h3v1h3v1h4v1h2v1h1v2h-3v-1H8V9H5V8H2V7H1z"/>
+  <path fill="#ff85d9" d="M11 9h3v2h-1v1h-1v1H2v-2h8v-1h1z"/>
+  <path fill="#ffe2ff" d="M2 11h8v1H2zM11 9h2v1h-2zM4 6h3v1H4z"/>
+  <path fill="#fff47a" d="M13 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/>
+  <path fill="#fff" d="M13 3h1v1h-1z"/>
+</svg>

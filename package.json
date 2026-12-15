@@ -1,6 +1,6 @@
 {
-  "name": "ribbon-sculpture",
-  "version": "0.1.0",
+  "name": "sculpt98",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,10 +10,11 @@
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs --preview",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs && node tests/verify-exports.mjs && node tests/verify-animation.mjs && node tests/verify-implicit.mjs && node tests/verify-folded.mjs && node tests/verify-optics.mjs && node tests/verify-advanced.mjs",
+    "check": "node scripts/check.mjs && node tests/verify-geometry.mjs && node tests/verify-intersections.mjs && node tests/verify-rotation.mjs && node tests/verify-configuration.mjs && node tests/verify-runtime.mjs && node tests/verify-project.mjs && node tests/verify-documents.mjs && node tests/verify-families.mjs && node tests/verify-family-intersections.mjs && node tests/verify-appearance.mjs && node tests/verify-exports.mjs && node tests/verify-animation.mjs && node tests/verify-implicit.mjs && node tests/verify-folded.mjs && node tests/verify-optics.mjs && node tests/verify-advanced.mjs && node tests/verify-video.mjs && node tests/verify-studio-random.mjs",
     "test": "npm run check"
   },
   "dependencies": {
+    "mediabunny": "1.66.7",
     "three": "0.187.0"
   },
   "devDependencies": {

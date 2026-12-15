@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randomise All — 36 seeds</title>
+<link rel="stylesheet" href="../src/vendor/98.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<style>
+body{background:#008080;padding:10px;margin:0}
+main{max-width:1720px;margin:auto}
+p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 9px;margin:3px}
+#results{flex:1;min-width:15em}
+canvas{display:block;width:100%;height:auto}
+</style>
+</head>
+<body><main class="window">
+<div class="title-bar"><div class="title-bar-text">Sculpt98 — Randomise All</div></div>
+<p><span id="results" role="status">Preparing the shared renderer…</span>
+<a href="../index.html">Editor</a><a id="save" download="randomise-all.png">Save contact sheet</a></p>
+<canvas id="sheet" aria-label="36 generated sculptures, each labelled with its seed"></canvas>
+<details><summary>Seed index</summary><ol id="index"></ol></details>
+</main><script type="module" src="random-gallery.js"></script></body></html>

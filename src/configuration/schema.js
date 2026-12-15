@@ -19,16 +19,17 @@ function plainData(value,path='',depth=0,seen=new Set(),budget={nodes:0}){
   if(typeof value!=='object')fail(path,'Expected JSON data');
   if(seen.has(value))fail(path,'Cyclic/shared object references are not document data');
   if(!Array.isArray(value)&&![Object.prototype,null].includes(Object.getPrototypeOf(value)))fail(path,'Expected a plain object');
-  if(Reflect.ownKeys(value).some(key=>typeof key==='symbol'))fail(path,'Symbol keys are not document data');
+  const keys=Reflect.ownKeys(value);
+  if(keys.some(key=>typeof key==='symbol'))fail(path,'Symbol keys are not document data');
   seen.add(value);
   if(Array.isArray(value)&&value.length>2048)fail(path,'Array exceeds collection limit');
-  const keys=Object.keys(value);
-  if(Reflect.ownKeys(value).length!==keys.length+(Array.isArray(value)?1:0))fail(path,'Non-enumerable properties are not document data');
+  if(Array.isArray(value))keys.splice(keys.indexOf('length'),1);
   if(Array.isArray(value)&&(keys.length!==value.length||keys.some((key,i)=>key!==String(i))))fail(path,'Sparse or extended arrays are not document data');
   for(const key of keys){
     const child=path+'/'+escapePath(key);
     if(['__proto__','prototype','constructor'].includes(key))fail(child,'Forbidden property name');
     const property=Object.getOwnPropertyDescriptor(value,key);
+    if(!property.enumerable)fail(child,'Non-enumerable properties are not document data');
     if(!Object.hasOwn(property,'value'))fail(child,'Accessors are not document data');
     plainData(property.value,child,depth+1,seen,budget);
   }
@@ -73,9 +74,10 @@ function inspect(value,schema,path,issues){
     }
   }
 }
-export function validateConfiguration(value){
+function validatedJSON(value){
   plainData(value);
-  if(bytes(JSON.stringify(value))>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
+  const json=JSON.stringify(value);
+  if(bytes(json)>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');
   const issues=[];inspect(value,value?.schemaVersion==='1.4.0'?advancedSchema:value?.schemaVersion==='1.3.0'?animationSchema:value?.schemaVersion==='1.2.0'?appearanceSchema:value?.schemaVersion==='1.1.0'?studioSchema:configurationSchema,'',issues);
   if(!issues.length){
     if(value.schemaVersion>='1.3.0')validateClip(value,issues);
@@ -93,9 +95,10 @@ export function validateConfiguration(value){
     if(Math.hypot(...d)<1e-9||Math.hypot(...c.up)<1e-9||Math.hypot(...cross)<1e-9)issues.push({path:'/camera',message:'Position, target and up must define a valid view'});
   }
   if(issues.length)throw new ConfigurationError(issues);
-  return value;
+  return json;
 }
-export function cloneConfiguration(value){validateConfiguration(value);return JSON.parse(JSON.stringify(value));}
+export function validateConfiguration(value){validatedJSON(value);return value;}
+export function cloneConfiguration(value){return JSON.parse(validatedJSON(value));}
 export function parseConfiguration(text){
   if(typeof text!=='string')fail('','Expected JSON text');
   if(bytes(text)>MAX_DOCUMENT_BYTES)fail('','Document exceeds 1 MiB');

@@ -5,6 +5,16 @@ import {root} from './project.mjs';
 
 export async function prepareExports(){
  const common={absWorkingDir:root,bundle:true,write:false,metafile:true,platform:'browser',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}};
+ // Ship only the muxing API. Keep it outside the editor startup graph and exported code packages.
+ const muxer=await build({...common,format:'esm',minify:true,stdin:{resolveDir:root,contents:
+   "export {Output,BufferTarget,WebMOutputFormat,Mp4OutputFormat,EncodedPacket,EncodedVideoPacketSource} from 'mediabunny';"},
+   banner:{js:'/*! Mediabunny 1.66.7 · MPL-2.0 · see mediabunny-license.txt for licence and source */'}});
+ await fs.writeFile(path.join(root,'assets/video-muxer.js'),muxer.outputFiles[0].contents);
+ const license=await fs.readFile(path.join(root,'licenses/mediabunny.txt'),'utf8');
+ const installed=await fs.readFile(path.join(root,'node_modules/mediabunny/LICENSE'),'utf8');
+ if(license.replaceAll('\r\n','\n')!==installed.replaceAll('\r\n','\n'))throw new Error('Check the tracked Mediabunny licence against the installed version.');
+ await fs.writeFile(path.join(root,'assets/mediabunny-license.txt'),
+   'Mediabunny 1.66.7 by Vanilagy. Bundled from unmodified package sources.\nSource: https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.7.tgz\n\n'+license);
  const worker=await build({...common,entryPoints:['src/editor/mesh-worker.js'],format:'iife',minify:true});
  await fs.writeFile(path.join(root,'assets/mesh-worker.js'),worker.outputFiles[0].contents);
  const vanilla=await build({...common,entryPoints:['scripts/export-templates/entry.js'],format:'iife',globalName:'RibbonRuntime'});
